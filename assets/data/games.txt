@@ -1,0 +1,2722 @@
+0000||1|Aventura|DHG games
+A22J|2001|||NDcube
+A23J|2001|||NDcube
+A24J|2001|||NDcube
+A25J|2001|||NDcube
+A26J|2001|||NDcube
+A27J|2001|||NDcube
+A29J|2003|2|Plataforma|Klein Computer Entertainment
+A2AE||4|Esportes|Konami Computer Entertainment Osaka
+A2AJ|2002|4|Esportes|Konami Computer Entertainment Osaka
+A2AP||4|Esportes|Konami
+A2BJ||2|Plataforma|Taito
+A2CE|2003|1|Plataforma|Konami Computer Entertainment Tokyo
+A2CJ|2003|1|Plataforma|Konami Computer Entertainment Tokyo
+A2CP|2003|1|Plataforma|Konami Computer Entertainment Tokyo
+A2DJ|2002|1|Tiro|Rideon Incorporated
+A2FE|2002|2|Corrida|OutLook Entertainment
+A2FP|2002|2|Corrida|OutLook Entertainment
+A2GE|2002|1|Corrida|MTO
+A2GJ|2002|1|Corrida|MTO
+A2GP||1|Corrida|MTO
+A2HJ|2002|2|Luta|Treasure
+A2IJ|2002|1||Interactive Imagination
+A2JJ|2002|2|Esportes|Konami Computer Entertainment Tokyo
+A2KE|2002|1|Plataforma|Game Titan
+A2LE||1|Esportes|Powerhead Games
+A2ME|2001|1|Esportes|Budcat
+A2NE|2003|4|Plataforma|Dimps / Sonic Team
+A2NJ|2002|4|Plataforma|Dimps / Sonic Team
+A2NP|2003|4|Plataforma|Dimps / Sonic Team
+A2OJ|2002|2|Luta|Daft
+A2PJ|2003|4|Corrida|Will
+A2QE|2002|4|Simulação|Tecmo
+A2QJ|2002|4|Simulação|Tecmo
+A2RE|2003||Ação|DC Studios
+A2RP|||Ação|DC Studios
+A2SE|2002|1|Plataforma|Digital Eclipse
+A2SP||1|Plataforma|Digital Eclipse
+A2TE|2003|4|Pinball|Ignition Entertainment
+A2TP|2003|4|Pinball|Ignition Entertainment
+A2UJ|2003|4|RPG|HAL Laboratory
+A2VJ|2003|2|Aventura|MTO
+A2WE|2002|1|Aventura|Helixe
+A2WP||1|Aventura|Helixe
+A2XE||1|Corrida|Tiertex Design Studios
+A2YE|2004|1|Tiro|Titus Interactive Studio
+A2ZJ|2002|1|Esportes|Boom
+A39J|2003|1||Success
+A3AC||1|Plataforma|Nintendo R&D2
+A3AE|2002|1|Plataforma|Nintendo R&D2
+A3AJ|2002|1|Plataforma|Nintendo R&D2
+A3AP|2002|1|Plataforma|Nintendo R&D2
+A3BE|2002|1|Plataforma|Ubisoft ???
+A3BP|2002|1|Plataforma|Ubisoft ???
+A3CE|2003|1|Corrida|Graphic State Games
+A3CP|2003|1|Corrida|Graphic State Games
+A3DE||1|Esportes|Konami
+A3DJ|2002|1|Esportes|Konami Computer Entertainment Osaka
+A3EJ|2002|4|Ação|AI
+A3GJ|2002|4|Aventura|Capcom Production Studio 4
+A3HJ|2002|1|Aventura|Tonkin House
+A3IJ|2003|4|Plataforma|Konami
+A3JJ|2004|4|Aventura|Capcom Production Studio 4
+A3KE||2|Luta|Ignition Entertainment
+A3KP|2003|2|Luta|Ignition Entertainment
+A3ME|2002|2|Plataforma|Capcom
+A3MJ|2002|2|Plataforma|Capcom
+A3MP||2|Plataforma|Capcom
+A3NJ|2004|1|Estratégia|
+A3OJ|2002|1|Simulação|M2
+A3PE|2002|2|Coletânea|Codefire
+A3PP||2|Coletânea|Codefire
+A3QE|2005|1|Ação|Möbius Entertainment
+A3QP|2004|1|Ação|Möbius Entertainment
+A3RE|2002|1|Plataforma|3d6 Games
+A3RP||1|Plataforma|3d6 Games
+A3TE|2002|1|Plataforma|Cinemaware
+A3UJ|2006|4|RPG|Brownie Brown
+A3VE|2003|4|Pinball|Sonic Team / Jupiter
+A3VP||4|Pinball|Sonic Team / Jupiter
+A3WJ|2002|4|Aventura|AI
+A3XE|2003|2|RPG|Capcom Production Studio 2
+A3XJ|2003|2|RPG|Capcom Production Studio 2
+A3XP||2|RPG|Capcom Production Studio 2
+A3ZE||2|Esportes|Prograph
+A4AE||2|Corrida|Altron
+A4AX||2|Corrida|Altron
+A4BE|2004|1|Caça e pesca|Ignition Entertainment
+A4CE|2002|1|Quebra-cabeça|Black Hammer Game
+A4DE||2|Esportes|Konami
+A4DJ|2002|2|Esportes|Konami
+A4DP||2|Esportes|Konami
+A4GE|2005|2|Luta|Eighting
+A4GJ|2003|1|Luta|
+A4KJ|2003|1|Aventura|Nekogumi
+A4LJ|2002|||
+A4MP|2002|1|Ação|Jester Interactive
+A4ND||1|Estratégia|Tose
+A4NE|2003|1|Estratégia|Tose
+A4NJ|2003|1|Estratégia|Tose
+A4NP||1|Estratégia|Tose
+A4PJ|2003|||
+A4RE|2003||Corrida|Mass Media
+A4RP|2003||Corrida|Mass Media
+A4SJ||1|Plataforma|Digital Eclipse
+A4VJ|2001||Esportes|KCE Studios
+A4WJ|2003|1|RPG|AI
+A4XJ|2003|1|RPG|AI
+A52J|2001|||
+A53J|2001|1||
+A54J|2001|1||
+A55D|2002|1|Perguntas|Hothouse Creations
+A55F|2002|1|Perguntas|Hothouse Creations
+A55H||1|Perguntas|Hothouse Creations
+A55I||1|Perguntas|Hothouse Creations
+A55P|2002|1|Perguntas|Hothouse Creations
+A55S||1|Perguntas|Hothouse Creations
+A55U||1|Perguntas|Hothouse Creations
+A56J|2002|1|Estratégia|
+A57J|2002|1|Caça e pesca|DA1
+A59J|2002|1|Esportes|
+A5AE||1|Ação|Argonaut Games
+A5BJ|2002|4|Tabuleiro|Square
+A5CE|2003|1|Estratégia|Full Fat
+A5CP||1|Estratégia|Full Fat
+A5DE||2|Esportes|Konami
+A5DJ|2003|2|Esportes|Konami
+A5DP||2|Esportes|Konami
+A5GJ|2003|1|RPG|Zero One
+A5KJ|2002|1|RPG|Natsume
+A5ME|2003|1|Esportes|Handheld Games
+A5NE|2003|2|Plataforma|Rare
+A5NJ|2003|2|Plataforma|Rare
+A5NP||2|Plataforma|Rare
+A5PJ|2003|2|Esportes|Diamond Head
+A5QJ||1|RPG|Natsume
+A5SJ||1|Simulação|Ubisoft ???
+A5TJ|2003|1|RPG|Atlus
+A5UE|2003|1|Música|Art
+A5UP||1|Música|Art
+A5WE||1|Plataforma|Magellan Interactive
+A5WF|2003|1|Plataforma|Magellan Interactive
+A62E|2003|2|Plataforma|Inti Creates
+A62J|2003|2|Plataforma|Inti Creates
+A62P||2|Plataforma|Inti Creates
+A63J|2002|1|Estratégia|Pacific Century Cyber Works
+A64J|2002|4|Tabuleiro|Kamui
+A6BE|2003|2|RPG|Capcom Production Studio 2
+A6BJ|2002|2|RPG|Capcom Production Studio 2
+A6BP||2|RPG|Capcom Production Studio 2
+A6CJ|2002|1|Aventura|Konami
+A6DE|2002|4|Esportes|Konami
+A6DJ|2002|4|Esportes|Konami
+A6DP|2003|4|Esportes|Konami
+A6GJ|2003|1|RPG|KCE Studios
+A6ME|2003|1|Plataforma|Capcom
+A6MP||1|Plataforma|Capcom
+A6OE|2003|1|Estratégia|Capcom
+A6OJ|2003|1|Estratégia|Capcom
+A6OP||1|Estratégia|Capcom
+A6RE|2004|4|Corrida|Electronics Application
+A6SJ|2003|||
+A6TP|2003|2|Plataforma|Digital Eclipse
+A73J|2003|1|Esportes|INTENSE
+A7AE|2006|1|Luta|Aspect
+A7AJ|2003|1|Luta|Aspect
+A7GJ|2003|1|RPG|KCE Studios
+A7HE|2002|1|Plataforma|
+A7HJ|2002|1|Plataforma|
+A7IJ|2002|1|Aventura|KiKi
+A7KE|2002|4|Plataforma|HAL Laboratory
+A7KJ|2002|4|Plataforma|HAL Laboratory
+A7KP||4|Plataforma|HAL Laboratory
+A7ME|2002|1|Simulação|Elo Interactive
+A7OE||2|Tiro|JV Games
+A7SP|2002|2|Plataforma|Bit Managers
+A82J|2003||Simulação|Digital Kids
+A83J|2002|1|Estratégia|Culture Brain
+A84J|2003|2|Aventura|AlphaDream / Graphic Research
+A84P|2004|2|Aventura|AlphaDream / Graphic Research
+A85J|2003|4|Tabuleiro|Tomy
+A86J|2003|4|Pinball|Sonic Team / Jupiter
+A87J|2002|1|Simulação|
+A88C||4|RPG|AlphaDream
+A88E|2003|4|RPG|AlphaDream
+A88J|2003|4|RPG|AlphaDream
+A88P|2003|4|RPG|AlphaDream
+A89E|2004|2|Cartas|Inti Creates
+A89J||2|Cartas|Inti Creates
+A89P||2|Cartas|Inti Creates
+A8BE|2003|1|RPG|Natsume
+A8BP|2002|1|RPG|Natsume
+A8BS||1|RPG|Natsume
+A8CJ|2002|4|Cartas|NDcube
+A8DJ|2003|2|Aventura|AI
+A8EJ|2003|1||Natsume
+A8GJ|2003||RPG|
+A8HE|2002|1|Caça e pesca|ImageBuilder
+A8LJ|2004|2|Esportes|Micott & Basara
+A8MJ|2003|1|Quebra-cabeça|Namco
+A8NJ|2003|1|RPG|Konami Computer Entertainment ???
+A8OJ|2003|1|Estratégia|
+A8PJ|2002|1|Esportes|ParityBit
+A8QE|2003|1|Aventura|Pocket Studios
+A8QP||1|Aventura|Pocket Studios
+A8RJ|2003|4|Esportes|
+A8SE|2003|2|Plataforma|Dimps
+A8SP|2003|2|Plataforma|Dimps
+A8TJ|2003|1|RPG|
+A8VJ|2002|2|RPG|
+A8YJ|2002|2|Esportes|Parity Bit
+A8ZJ|2003||Quebra-cabeça|
+A9AE|2004|4|Corrida|AIA
+A9AP|2003|4|Corrida|AIA
+A9BE|2003|1|RPG|Natsume
+A9BP|2002|1|RPG|Natsume
+A9BS||1|RPG|Natsume
+A9CE||2|Tiro|Light & Shadow Production
+A9CP|2003|2|Tiro|Light & Shadow Production
+A9DE|2002|4|Ação|Torus Games
+A9DP||4|Ação|Torus Games
+A9GE|2004|2|Esportes|Ignition Entertainment
+A9GP|2003|2|Esportes|Ignition Entertainment
+A9HJ|2003|1|RPG|Tose
+A9KJ|2003|4||
+A9LJ|2003|4|Esportes|
+A9ME|2002|4|Corrida|Adeline Software
+A9MP||4|Corrida|Adeline Software
+A9NE|2003|1|Aventura|Doki Denki
+A9NX|2003|1|Aventura|Doki Denki
+A9PJ|2003|1|Estratégia|Kaga Tech
+A9QC||4|Ação|Eighting
+A9QJ|2002|4|Ação|Eighting
+A9RE|2003|1|Corrida|Magic Pockets
+A9RP||1|Corrida|Magic Pockets
+A9SJ|2003|1|Briga de rua|MTO
+A9TJ|2003|1|RPG|Now Production
+AA2C|2006|2|Plataforma|Nintendo R&D2
+AA2E||2|Plataforma|Nintendo R&D2
+AA2J|2001|2|Plataforma|Nintendo R&D2
+AA2P|2002|2|Plataforma|Nintendo R&D2
+AA3E|2002|1|Esportes|Creations
+AA4J|2002|1|RPG|Success
+AA5J|2002|1|RPG|Success
+AA6E|2002|4|Tiro|Red Storm Entertainment
+AA6P||4|Tiro|Red Storm Entertainment
+AA7E|2003|4|Esportes|Acclaim Studios Manchester
+AA9E|2004|2|Cartas|Mistic Software
+AA9J|2003|||
+AA9P||2|Cartas|Mistic Software
+AABE|2001|4|Caça e pesca|Starfish
+AABJ|2001|4|Caça e pesca|Starfish
+AABP||4|Caça e pesca|Starfish
+AADJ|2001|1|Plataforma|Ubisoft ???
+AAEE|2002|1|Plataforma|Altron
+AAEP||1|Plataforma|Altron
+AAGJ|2002|1|Simulação|Ruby Party
+AAHE|2002|1|Plataforma|Digital Illusions
+AAHP||1|Plataforma|Digital Illusions
+AAIJ|2002|1|RPG|AI
+AAJJ|2003|1|Aventura|Marvelous Entertainment
+AAKE|2002|1|Luta|Mobile 21
+AAKJ|2002|1|Luta|Mobile 21
+AAKP|2002|1|Luta|Mobile 21
+AALJ|2001|1|Briga de rua|Epoch
+AAME|2001|1|Ação|Konami Computer Entertainment Kobe
+AAMJ|2001|1|Ação|Konami Computer Entertainment Kobe
+AAMP||1|Ação|Konami Computer Entertainment Kobe
+AANJ|2002|1|Simulação|Jupiter
+AAOE|2002|1|Plataforma|Atomic Planet Entertainment
+AAOJ|2002|1|Plataforma|Atomic Planet Entertainment
+AAOP||1|Plataforma|Atomic Planet Entertainment
+AAPJ|2002||Plataforma|Open Sesame
+AAQE||1|Tabuleiro|Awesome Developments
+AAQP|2003|1|Tabuleiro|Awesome Developments
+AARE|2002|2|Briga de rua|3d6 Games
+AARP||2|Briga de rua|3d6 Games
+AASJ|2001|1|Esportes|
+AATJ|2002|4|Esportes|Natsume
+AAUJ|2003|1|RPG|Atlus
+AAVE|2002|2|Coletânea|Digital Eclipse
+AAVP||2|Coletânea|Digital Eclipse
+AAWE|2002|2|Tiro|Konami
+AAWJ|2002|2|Tiro|Konami
+AAWP|2003|2|Tiro|Konami
+AAXJ|2002|1|Coletânea|Culture Brain
+AAYE||2|Corrida|Powerhead Games
+AAZJ|2002|1|Plataforma|MTO
+AB2E|2002|2|RPG|Capcom
+AB2J|2001|2|RPG|Capcom
+AB2P||2|RPG|Capcom
+AB3E||2|Esportes|Full Fat
+AB4E|2006|2|RPG|Flight Plan
+AB4J|2003|2|RPG|Flight Plan
+AB6P||2|Luta|Lost Boys Games
+AB7J|2001|1|Aventura|
+AB8J|2002|2|RPG|AI
+AB9E|2002|2|Luta|Vivid Image
+AB9J|2002|2|Luta|Vivid Image
+ABCJ|2001|1|Estratégia|Graphic Research
+ABDE|2003|4|Quebra-cabeça|Nobilis
+ABDJ||4|Quebra-cabeça|Nobilis
+ABDP||4|Quebra-cabeça|Nobilis
+ABEE|2002|2|Luta|Cave Barn Studios
+ABEP||2|Luta|Cave Barn Studios
+ABFE|2001|2|RPG|Capcom
+ABFJ|2001|2|RPG|Capcom
+ABFP|2001|2|RPG|Capcom
+ABFX|2001|2|RPG|Capcom
+ABGJ|2001||Ação|Culture Brain
+ABIJ|2002|1|RPG|AI
+ABJE|2002|1|Aventura|Revolution Software
+ABJP||1|Aventura|Revolution Software
+ABKE||4|Tiro|JV Games
+ABME|2001|2|Quebra-cabeça|Taito
+ABMJ|2001|2|Quebra-cabeça|Taito
+ABMP||2|Quebra-cabeça|Taito
+ABNE||1|Esportes|Digital Creations
+ABOE||2|Esportes|Digital Fiction
+ABPE|2002|1|Esportes|Smilebit
+ABQE|2002|1|Esportes|Yoko Entertainment
+ABQP||1|Esportes|Yoko Entertainment
+ABRE|2002|4|Plataforma|Hudson Soft
+ABSE|2001|4|Quebra-cabeça|Hudson Soft
+ABSJ|2001|4|Quebra-cabeça|Hudson Soft
+ABTE|2001|1|Plataforma|Ubi Soft Montreal
+ABTP||1|Plataforma|Ubi Soft Montreal
+ABUE||2|Tabuleiro|Cosmigo
+ABVP|2002|1|Plataforma|Shin'en Multimedia
+ABWE|2002||Tiro|Runecraft
+ABYE|2002|2|Música|
+ABYP||2|Música|
+ABYX||2|Música|
+ABYY||2|Música|
+ABZE|2001|1|Esportes|OutLook Entertainment
+AC2J|2002|2|Esportes|Smilebit
+AC4J|2003|1||FortyFive
+AC5E|2003|2|RPG|Multimedia Intelligence Transfer
+AC5J|2002|2|RPG|Multimedia Intelligence Transfer
+AC6D||1|Ação|Hyperspace Cowgirls
+AC6E|2002|1|Ação|Hyperspace Cowgirls
+AC6F|2002|1|Ação|Hyperspace Cowgirls
+AC6P||1|Ação|Hyperspace Cowgirls
+AC7E|2004|2|Ação|Light & Shadow Production
+AC7P||2|Ação|Light & Shadow Production
+AC8E|2003|2|Plataforma|Vicarious Visions
+AC8J|2003|2|Plataforma|Vicarious Visions
+AC8P||2|Plataforma|Vicarious Visions
+AC9E|2004|4|Tabuleiro|Monkeystone
+ACAE||2|Corrida|MTO
+ACBE|2002|4|Corrida|Ancient
+ACBJ|2001|4|Corrida|Ancient
+ACCE|2002|1|Plataforma|Nobilis
+ACCP|2002|1|Plataforma|Nobilis
+ACEE|2003|4|Esportes|Aqua Pacific
+ACEP||4|Esportes|Aqua Pacific
+ACFE|2001|4|Corrida|Graphic State
+ACGE|2001|2|Quebra-cabeça|
+ACGJ|2002|2|Quebra-cabeça|
+ACGP|2001|2|Quebra-cabeça|
+ACHE||1|Ação|Konami Computer Entertainment Tokyo
+ACHJ|2002|1|Ação|Konami Computer Entertainment Tokyo
+ACHP|2002|1|Ação|Konami Computer Entertainment Tokyo
+ACIJ|2002|4|Ação|Now Production
+ACJJ|2002|1|Plataforma|Capcom
+ACKE|2002|2|Esportes|Game Brains
+ACLJ|2002|1||Indieszero
+ACME|2002|2|Esportes|Ubisoft ???
+ACMP||2|Esportes|Ubisoft ???
+ACOJ|2002|1|Estratégia|
+ACPE|2001|1|Cassino|Pipe Dream Interactive
+ACQE|2002|1|Plataforma|Vicarious Visions
+ACQP|2002|1|Plataforma|Vicarious Visions
+ACRE|2001|4|Estratégia|Sonic Team
+ACRJ||4|Estratégia|Sonic Team
+ACRP||4|Estratégia|Sonic Team
+ACSE|2002|1|Plataforma|Planet Interactive
+ACSP||1|Plataforma|Planet Interactive
+ACTX|2002|1|Simulação|Elo Interactive
+ACTY|2002|1|Simulação|Elo Interactive
+ACUJ|2002|1|Plataforma|Vicarious Visions
+ACVE|2002|4|RPG|Red Entertainment
+ACVJ|2001|4|RPG|Red Entertainment
+ACXE|2002|4|Briga de rua|Human Soft
+ACYD||2|Tabuleiro|Ubisoft ???
+ACYE|2002|2|Tabuleiro|Ubisoft ???
+ACYF|2002|2|Tabuleiro|Ubisoft ???
+ACYP||2|Tabuleiro|Ubisoft ???
+ACZP|2002|1|Briga de rua|Virtucraft
+AD2J|2001|2|Estratégia|Namco
+AD2P|2004|2|Estratégia|Namco
+AD3E||1|Plataforma|RFX Interactive
+AD4E|2002|1|RPG|Pronto Games
+AD4P||1|RPG|Pronto Games
+AD5J|2002|4||Namco
+AD6E|2002|2|Esportes|Hokus Pokus
+AD6P||2|Esportes|Hokus Pokus
+AD7P|2002|4|Esportes|Bit Managers
+AD9E|2002|4|Tiro|Torus Games
+AD9P||4|Tiro|Torus Games
+ADAE||4|Ação|Graphic State Games
+ADBE||4|Estratégia|Doki Denki Studios
+ADBJ|2002|4|Estratégia|Doki Denki Studios
+ADBP||4|Estratégia|Doki Denki Studios
+ADDJ|2001|1|Aventura|Epoch
+ADEJ|2001|1|Ação|Tose
+ADFE|2001|2|Esportes|Million
+ADFJ|2001|2|Esportes|Million
+ADFP||2|Esportes|Million
+ADHE|2002|1|Estratégia|Crawfish Interactive
+ADHP||1|Estratégia|Crawfish Interactive
+ADIE|2002|1|Tiro|EA ???
+ADKE||1|Plataforma|Ubisoft ???
+ADKP||1|Plataforma|Ubisoft ???
+ADLE|2001|1|Plataforma|Virtucraft
+ADLP||1|Plataforma|Virtucraft
+ADME||4|Ação|
+ADNE|2001|1|Plataforma|Konami Computer Entertainment ???
+ADNJ|2001|1|Plataforma|Konami Computer Entertainment ???
+ADNP|2001|1|Plataforma|Konami Computer Entertainment ???
+ADOJ|2002|1|RPG|Suzak
+ADPJ|2002|4|Tabuleiro|
+ADQE||2|RPG|Asmik
+ADQJ|2001|2|RPG|Asmik
+ADQP||2|RPG|Asmik
+ADRJ|2001|4|Ação|Mobile 21
+ADSJ|2001|2|Estratégia|
+ADUE|2002|1|Corrida|Sennari Interactive
+ADUP||1|Corrida|Sennari Interactive
+ADVE|2001|4|Corrida|Crawfish Interactive
+ADVP||4|Corrida|Crawfish Interactive
+ADWE||1|Corrida|Smartdog
+ADXE|2002|2|Quebra-cabeça|Virtucraft
+ADXP||2|Quebra-cabeça|Virtucraft
+ADYJ|2002|1|Tabuleiro|Global A
+ADZE|2002|2|Cartas|ImaginEngine
+AE2E|2002|1|RPG|Capcom Production Studio 2
+AE2J|2001|1|RPG|Capcom Production Studio 2
+AE3E|2002|1|Plataforma|Climax Group
+AE3P||1|Plataforma|Climax Group
+AE7E|2003|4|Estratégia|Intelligent Systems
+AE7J|2003|4|Estratégia|Intelligent Systems
+AE7X||4|Estratégia|Intelligent Systems
+AE7Y||4|Estratégia|Intelligent Systems
+AEAJ|2002|2|RPG|GameKids
+AECJ|2002|||
+AEDP|2003|2|Corrida|Tiertex Design Studios
+AEEE|2002|2|Tiro|Crawfish Interactive
+AEEP||2|Tiro|Crawfish Interactive
+AEGE|2002|1|Plataforma|Magic Pockets
+AEGP||1|Plataforma|Magic Pockets
+AEHJ|2003|2|Coletânea|
+AEJE||1|Plataforma|Shiny Entertainment
+AEKJ|2003|1|Aventura|Sims
+AELP|2001|1|Esportes|Aqua Pacific
+AEME|2002|2|Quebra-cabeça|HotGen
+AEMJ|2002|2|Quebra-cabeça|HotGen
+AEMP||2|Quebra-cabeça|HotGen
+AENE|2004|2|Tiro|Climax Group
+AENP||2|Tiro|Climax Group
+AEPP||4|Quebra-cabeça|Capcom
+AERE|2002|1||Handheld Games
+AESE|2001|4|Tiro|369 Interactive
+AESP||4|Tiro|369 Interactive
+AETE|2001|1|Aventura|Fluid Studios
+AETP||1|Aventura|Fluid Studios
+AEVE||1|Plataforma|Digital Eclipse
+AEWJ|2002|2|Esportes|Konami Computer Entertainment Tokyo
+AEXE|2003|2|Luta|Marvelous Entertainment
+AEXJ|2003|2|Luta|Marvelous Entertainment
+AEYE|2002|1|Plataforma|Digital Eclipse
+AEYP|2003|1|Plataforma|Digital Eclipse
+AF3J|2003|1|Aventura|Fuuki
+AF4J|2003|4|Tabuleiro|Global A
+AF5E|2004|1|RPG|Amusement Vision
+AF5J|2004|1|RPG|Amusement Vision
+AF5P||1|RPG|Amusement Vision
+AF6E|2003|1|Plataforma|Helixe
+AF7J|2002|2|Estratégia|
+AF8E||2|Corrida|Magic Pockets
+AF8X||2|Corrida|Magic Pockets
+AF9J|2001|2|Esportes|
+AFAJ|2002|2|Tabuleiro|Ruby Party
+AFBE|2002|4|Plataforma|Konami Computer Entertainment ???
+AFBJ|2003|4|Plataforma|Konami Computer Entertainment ???
+AFBP||4|Plataforma|Konami Computer Entertainment ???
+AFCJ||1|Plataforma|Capcom
+AFEC||1|Estratégia|Intelligent Systems
+AFEJ|2002|1|Estratégia|Intelligent Systems
+AFFE|2001|2|Luta|Suntek
+AFFJ|2001|2|Luta|Suntek
+AFFP||2|Luta|Suntek
+AFGE|2003|1|Plataforma|Hokus Pokus
+AFGP||1|Plataforma|Hokus Pokus
+AFHE|2003|1|Tiro|Awesome
+AFHP||1|Tiro|Awesome
+AFJE||2|Esportes|EA ???
+AFLP|2002|4|Esportes|Athletic Design
+AFMJ|2002|4|Esportes|Garden
+AFNJ|2003|1|Simulação|MTO
+AFOE||2|Estratégia|Pipe Dream Interactive
+AFPE||4|Variado|Vaill
+AFPJ|2001|4|Variado|Vaill
+AFQE|2002|1|Quebra-cabeça|Konami Computer Entertainment ???
+AFQP||1|Quebra-cabeça|Konami Computer Entertainment ???
+AFRE|2001|1|Corrida|Konami Computer Entertainment ???
+AFRP||1|Corrida|Konami Computer Entertainment ???
+AFSE|2001|1|Plataforma|H2O Interactive
+AFSP||1|Plataforma|H2O Interactive
+AFTE||4|Simulação|Virtucraft
+AFUJ|2002|1|Quebra-cabeça|Fuuki
+AFVE|2002|1|Plataforma|Altron
+AFWJ|2002|2|Esportes|Spike
+AFXE|2003|2|RPG|Square Enix
+AFXJ|2003|2|RPG|Square Enix
+AFXP||2|RPG|Square Enix
+AFYE|2002|2|Esportes|Spike
+AFZC||4|Corrida|NDcube
+AFZE|2001|4|Corrida|NDcube
+AFZJ|2001|4|Corrida|NDcube
+AG2J|2002|2|Tabuleiro|Konami Computer Entertainment Japan
+AG4E|2002|1|Luta|WayForward Technologies
+AG4J|2003|1|Luta|WayForward Technologies
+AG4P||1|Luta|WayForward Technologies
+AG5E|2002|1|Plataforma|Affect
+AG6J|2003|2||Konami Computer Entertainment Tokyo
+AG7J|2001|2|Corrida|MTO
+AG8E|2002|1|Plataforma|Tiertex Design Studios
+AG9J|2002|1|Esportes|Smilebit
+AGAE|2001|1|Tiro|Mobile 21
+AGAJ|2002|1|Tiro|Mobile 21
+AGAP||1|Tiro|Mobile 21
+AGBJ|2001|||
+AGCJ|2001|1|Quebra-cabeça|Compile
+AGDE|2003|4|RPG|Atelier Double
+AGDJ|2002|4|RPG|Atelier Double
+AGEE|2003|1|Briga de rua|NAPS Team
+AGEP|2002|1|Briga de rua|NAPS Team
+AGFD||2|RPG|Camelot Software Planning
+AGFE|2003|2|RPG|Camelot Software Planning
+AGFF|2003|2|RPG|Camelot Software Planning
+AGFI||2|RPG|Camelot Software Planning
+AGFJ|2002|2|RPG|Camelot Software Planning
+AGFS||2|RPG|Camelot Software Planning
+AGGE|2002|2|Plataforma|Magic Pockets
+AGGP||2|Plataforma|Magic Pockets
+AGHJ|2002|1|Plataforma|Natsume
+AGIJ||2|Plataforma|Natsume
+AGKJ|2001||Estratégia|Will
+AGLC||1|RPG|AlphaDream
+AGLJ|2002|1|RPG|AlphaDream
+AGMJ|2001|2|Esportes|Konami Computer Entertainment Nagoya
+AGNJ|2002|1||Konami Computer Entertainment ???
+AGOJ|2002|2|Esportes|Inti Creates
+AGPE||1|Plataforma|Flying Tiger Development
+AGQP|2002|1|Plataforma|Denki
+AGRE|2001|2|Esportes|Konami Computer Entertainment Nagoya
+AGRJ|2001|2|Esportes|Konami Computer Entertainment Nagoya
+AGRP||2|Esportes|Konami Computer Entertainment Nagoya
+AGSD||2|RPG|Camelot Software Planning
+AGSE|2001|2|RPG|Camelot Software Planning
+AGSF|2002|2|RPG|Camelot Software Planning
+AGSI||2|RPG|Camelot Software Planning
+AGSJ|2001|2|RPG|Camelot Software Planning
+AGSS||2|RPG|Camelot Software Planning
+AGTJ|2001|2|Corrida|Vision Works
+AGUE|2002|1|Ação|Taniko
+AGVJ|2002|1|Ação|Artoon
+AGWE|2001|2|Corrida|MTO
+AGWP||2|Corrida|MTO
+AGXE|2002|2|Luta|Arc System Works
+AGXJ|2002|2|Luta|Arc System Works
+AGXP||2|Luta|Arc System Works
+AGZJ|2002|1|Estratégia|Marvelous Entertainment
+AH2E||2|Esportes|HotGen
+AH3E|2003|2|Aventura|Pax Softonica
+AH3J|2002|2|Aventura|Pax Softonica
+AH3P||2|Aventura|Pax Softonica
+AH4E|2002|4|Plataforma|Tose
+AH4P||4|Plataforma|Tose
+AH5J|2002|2|Esportes|Hudson Soft
+AH6E||1|Pinball|Paragon 5
+AH7J|2001|2|Estratégia|MTO
+AH8E|2002|1|Corrida|Saffire
+AH8P|2002|1|Corrida|Saffire
+AH9E|2002|1|Aventura|Saffire
+AH9J||1|Aventura|Saffire
+AH9P||1|Aventura|Saffire
+AHAJ|2002||Simulação|Digital Kids
+AHBJ|2001|2|Estratégia|Culture Brain
+AHCJ|2002|1|Aventura|
+AHEJ|2001|||
+AHHE|2002|2|Esportes|Möbius Entertainment
+AHIJ|2002|4|Quebra-cabeça|Capcom
+AHJE|2005|1|Plataforma|ITE Media
+AHJP||1|Plataforma|ITE Media
+AHKJ|2001|1|Tabuleiro|Konami Computer Entertainment Japan
+AHLE|2003|1|Aventura|Pocket Studios
+AHLP||1|Aventura|Pocket Studios
+AHMJ|2001|4|Tabuleiro|Success
+AHNE|2002|2|Corrida|
+AHNP||2|Corrida|
+AHOE||2|Esportes|HotGen
+AHOX||2|Esportes|HotGen
+AHPE|2001|1|Quebra-cabeça|Pukka Games
+AHPP||1|Quebra-cabeça|Pukka Games
+AHPX||1|Quebra-cabeça|Pukka Games
+AHQJ|2002|1|Ação|Sunrise Interactive
+AHRE|2001|1|Aventura|Griptonite Games
+AHRJ|2002|1|Aventura|Griptonite Games
+AHSJ|2001|1|Quebra-cabeça|Hudson Soft
+AHUE|2003|4|RPG|Nex Entertainment
+AHUJ|2003|4|RPG|Nex Entertainment
+AHUP||4|RPG|Nex Entertainment
+AHVJ|2002|1|Estratégia|
+AHWE|2001|2|Corrida|Altron
+AHWJ|2002|2|Corrida|Altron
+AHWP||2|Corrida|Altron
+AHXJ||2|Esportes|Möbius Entertainment
+AHZJ|2002|1|Aventura|Tose
+AI2E|2003|1|Tiro|Shin'en Multimedia
+AI2P|2003|1|Tiro|Shin'en Multimedia
+AI3E||1|Tiro|Shin'en Multimedia
+AI7J|2002|1|Estratégia|
+AI8E|2003|2|Corrida|Möbius Entertainment
+AI8P||2|Corrida|Möbius Entertainment
+AI9J|2002|1|Aventura|Jorudan
+AIAE|2002|1|Plataforma|Artificial Mind & Movement
+AIAJ||1|Plataforma|Artificial Mind & Movement
+AIAP||1|Plataforma|Artificial Mind & Movement
+AIBJ|2001|2|RPG|Capcom
+AICJ|2002|3|Estratégia|
+AIDE||2|Tiro|Torus Games
+AIDF||2|Tiro|Torus Games
+AIDJ|2002|2|Tiro|Torus Games
+AIEJ|2002|4|Tabuleiro|Konami Computer Entertainment ???
+AIFE|2003|1|Plataforma|Cinegroupe
+AIFP||1|Plataforma|Cinegroupe
+AIGE|2001|3|Plataforma|Magic Pockets
+AIGP||3|Plataforma|Magic Pockets
+AIHE|2003|1|Ação|M4
+AIHP||1|Ação|M4
+AIKP|2001|2|Ação|Studio 3
+AILE|2002|2|Esportes|Full Fat
+AILP||2|Esportes|Full Fat
+AINJ|2002|2|Corrida|Sammy Studios
+AIOE||1|Plataforma|Torus Games
+AIPE|2002|4|Ação|Now Production
+AIPJ|2002|4|Ação|Now Production
+AIPP||4|Ação|Now Production
+AIRP||4|Corrida|Bit Managers
+AISP||2|Esportes|Konami Computer Entertainment ???
+AIVP|2002|2|Tiro|Lost Boys Games
+AIYJ|2003|1|Tabuleiro|WinkySoft
+AJ2J|2002|1|Esportes|Konami Computer Entertainment Osaka
+AJ3E|2001|2|Simulação|Konami Computer Entertainment ???
+AJ3J|2001|2|Simulação|Konami Computer Entertainment ???
+AJ3P||2|Simulação|Konami Computer Entertainment ???
+AJ4E|2002|1|Plataforma|Super Empire
+AJ4P||1|Plataforma|Super Empire
+AJ6J|2003|1|Plataforma|Capcom
+AJ8J|2003|1|Ação|KAZe
+AJ9J|2002|1|RPG|Banpresoft
+AJAE|2002|1|Corrida|Unique Development Studios
+AJAP||1|Corrida|Unique Development Studios
+AJCE||1|Briga de rua|Torus Games
+AJCF|2001|1|Briga de rua|Torus Games
+AJDE|2005|1|Plataforma|Creature Labs
+AJDP||1|Plataforma|Creature Labs
+AJEJ|2002|1|Estratégia|Jorudan
+AJFE|2003|1|Quebra-cabeça|Visual Impact
+AJFP||1|Quebra-cabeça|Visual Impact
+AJGD||1|Plataforma|Digital Eclipse
+AJGE||1|Plataforma|Digital Eclipse
+AJGF|2002|1|Plataforma|Digital Eclipse
+AJHE|2007||Simulação|Jorudan
+AJHJ|2002|1|Estratégia|Nekogumi
+AJJE||4|Plataforma|Game Titan
+AJKJ|2002|2|Esportes|Konami Computer Entertainment ???
+AJLE|2001|1|Plataforma|Saffire
+AJLP||1|Plataforma|Saffire
+AJME||1|Esportes|GFX Construction
+AJNE|2001|4|Plataforma|Human Soft
+AJNX||4|Plataforma|Human Soft
+AJOJ|2002|||
+AJPJ|2001|2|Esportes|Konami Computer Entertainment Osaka
+AJQE|2001|1|Ação|Konami Computer Entertainment ???
+AJQJ|2001|1|Ação|Konami Computer Entertainment ???
+AJQP||1|Ação|Konami Computer Entertainment ???
+AJRE|2003|4|Esportes|Vicarious Visions
+AJRP||4|Esportes|Vicarious Visions
+AJSJ|2001|2|Quebra-cabeça|
+AJTE||1|Plataforma|Virtucraft
+AJUJ|2002|1|Cassino|Sammy Studios
+AJWJ|2001|2|Esportes|Konami Computer Entertainment ???
+AJXD||1|Aventura|Human Soft
+AJXE||1|Aventura|Human Soft
+AJYE|2007|1|Ação|Artificial Mind & Movement
+AJZJ|2002|4|RPG|AI
+AK2E|2003|2|Esportes|ShunDa
+AK2J|2002|2|Esportes|ShunDa
+AK3E|2002|1|Quebra-cabeça|Iridon Interactive
+AK4J|2001|1|Esportes|Jupiter
+AK5J|2001|1|Esportes|Jupiter
+AK6E||1|Plataforma|Telegames
+AK7J|2002|1|RPG|Namco
+AK8E|2002|1|Plataforma|Natsume
+AK8P||1|Plataforma|Natsume
+AK9E|2002|2|Plataforma|Natsume
+AK9P||2|Plataforma|Natsume
+AKAJ|2002|2||Studio Saizensen
+AKBE|2001|2|Esportes|Sennari Interactive
+AKCE|2002|2|Coletânea|Konami Computer Entertainment ???
+AKCJ|2002|2|Coletânea|Konami Computer Entertainment ???
+AKCP|2002|2|Coletânea|Konami Computer Entertainment ???
+AKDJ|2002|1|RPG|Kadokawa Games
+AKEJ|2002|1|Ação|Konami Computer Entertainment Japan
+AKFE|2003|2|Esportes|Sennari Interactive
+AKGE|2002|2|Estratégia|Kemco
+AKGJ|2001|2|Estratégia|Kemco
+AKGP||2|Estratégia|Kemco
+AKIJ||1|Ação|Altron
+AKKE|2001|1|Ação|Titus Interactive Studio
+AKKP||1|Ação|Titus Interactive Studio
+AKLE|2001|1|Plataforma|Now Production
+AKLJ||1|Plataforma|Now Production
+AKLP||1|Plataforma|Now Production
+AKMJ|2001|4|Tabuleiro|Athena
+AKOE|2002|2|Luta|Artoon
+AKOJ||2|Luta|Artoon
+AKOP||2|Luta|Artoon
+AKPJ|2001|4|Tabuleiro|Konami Computer Entertainment Tokyo
+AKQE|2002|1|Plataforma|Planet Interactive
+AKQP||1|Plataforma|Planet Interactive
+AKRC||4|Raciocínio|Eighting
+AKRJ|2001|4|Raciocínio|Eighting
+AKRP||4|Raciocínio|Eighting
+AKSE||1|Música|Powerhead Games
+AKTJ|2001|1|Aventura|Access
+AKUJ|2002|4||Happy-Smile
+AKVJ|2002|2|Luta|Daft
+AKWE|2001|2|Corrida|Konami Computer Entertainment ???
+AKWJ|2001|2|Corrida|Konami Computer Entertainment ???
+AKWP||2|Corrida|Konami Computer Entertainment ???
+AKXD||1|Plataforma|Digital Eclipse
+AKXE||1|Plataforma|Digital Eclipse
+AKXF|2002|1|Plataforma|Digital Eclipse
+AKYJ|2002|1|Esportes|Konami Computer Entertainment ???
+AKZJ|2002|1|Aventura|Chunsoft
+AL2E|2001|2|Casual|Silicon Dreams Studio
+AL2P|2001|2|Casual|Silicon Dreams Studio
+AL3J|2002|||Studio Saizensen
+AL4E|2003|2|RPG|Multimedia Intelligence Transfer
+AL4J|2002|2|RPG|Multimedia Intelligence Transfer
+AL9E|2002|1|Ação|Ubisoft ???
+AL9P|2002|1|Ação|Ubisoft ???
+ALAE|2002|1|Plataforma|Full Fat
+ALAP||1|Plataforma|Full Fat
+ALBE|2001|1|Ação|Saffire
+ALBP||1|Ação|Saffire
+ALCE|2002|1|Esportes|Handheld Games
+ALDE|2001|1|Plataforma|RFX Interactive
+ALDP||1|Plataforma|RFX Interactive
+ALEE|2003|1|Plataforma|Vicarious Visions
+ALEP||1|Plataforma|Vicarious Visions
+ALFE|2003|1|RPG|Webfoot Technologies
+ALFJ|2004|1|RPG|Webfoot Technologies
+ALFP||1|RPG|Webfoot Technologies
+ALGE|2002|1|RPG|Webfoot Technologies
+ALGP||1|RPG|Webfoot Technologies
+ALHJ|2001|1|Aventura|Marvelous Entertainment
+ALIE||1||Pocket Studios
+ALJE|2003|1|Simulação|Jaleco
+ALLP|2001|2|Plataforma|Wizard Software
+ALMJ|2002|1|Esportes|Smilebit
+ALNE|2002|2|RPG|Game Arts
+ALNJ|2002|2|RPG|Game Arts
+ALOE|2002|1|RPG|Pocket Studios
+ALOP||1|RPG|Pocket Studios
+ALPE||2|RPG|Griptonite Games
+ALPJ||2|RPG|Griptonite Games
+ALQJ|2002|2|RPG|Amedio
+ALRE|2001|4|Corrida|Pocket Studios
+ALRP||4|Corrida|Pocket Studios
+ALSE||2|Esportes|Tiertex Design Studios
+ALTE|2002|1|Plataforma|Digital Eclipse
+ALTP||1|Plataforma|Digital Eclipse
+ALUE|2002|4|Ação|Realism / Creations
+ALUP|2003|4|Ação|Realism / Creations
+ALVE|2003|1|Plataforma|Blizzard Classic Arcade
+ALVP||1|Plataforma|Blizzard Classic Arcade
+ALXP|2002|1|Plataforma|Tiertex Design Studios
+AM2P||1|RPG|Capcom Production Studio 2
+AM3E||1|Ação|Pocket Studios
+AM4E|2002|4|Esportes|Visual Impact
+AM4J|2002|4|Esportes|Visual Impact
+AM4P||4|Esportes|Visual Impact
+AM5E|2001|2|Luta|Virtucraft
+AM5P||2|Luta|Virtucraft
+AM6E|2002|2|Esportes|Virtucraft
+AM7J|2002|1|Quebra-cabeça|WinkySoft
+AM8E|2002|2|Tiro|Digital Eclipse
+AM8P||2|Tiro|Digital Eclipse
+AM9P||2|Esportes|Virtucraft
+AMAC||4|Plataforma|Nintendo R&D2
+AMAE|2001|4|Plataforma|Nintendo R&D2
+AMAJ|2001|4|Plataforma|Nintendo R&D2
+AMBJ|2001|1|Simulação|Mobile 21
+AMCJ|2002|||
+AMEE||1|Tiro|Pocket Studios
+AMFE|2001|4|Simulação|Tecmo
+AMFJ|2002|4|Simulação|Tecmo
+AMGE|2001|2|Caça e pesca|Konami Computer Entertainment Osaka
+AMGJ|2001|2|Caça e pesca|Konami Computer Entertainment Osaka
+AMGP|2002|2|Caça e pesca|Konami Computer Entertainment Osaka
+AMHE|2002|4|Ação|Hudson Soft
+AMHJ|2002|4|Ação|Hudson Soft
+AMHP|2003|4|Ação|Hudson Soft
+AMIE|2002|1|Plataforma|David A. Palmer Productions
+AMIP||1|Plataforma|David A. Palmer Productions
+AMJJ|2001|4||Kemco
+AMKC||4|Corrida|Intelligent Systems
+AMKE|2001|4|Corrida|Intelligent Systems
+AMKJ|2001|4|Corrida|Intelligent Systems
+AMKP||4|Corrida|Intelligent Systems
+AMLE|2001|1|Tabuleiro|Pipe Dream Interactive
+AMMJ|2001|1|RPG|Hudson Soft
+AMNJ|2001|1|RPG|Mobile21
+AMOJ|2001|5|Tabuleiro|Mobile 21
+AMPJ|2001|1|Tabuleiro|
+AMQE|2001|1|Corrida|Angel
+AMQP|2002|1|Corrida|Angel
+AMRE|2002|4|Corrida|Konami Computer Entertainment ???
+AMRJ|2002|4|Corrida|Konami Computer Entertainment ???
+AMRP||4|Corrida|Konami Computer Entertainment ???
+AMSJ|2001|2|Tabuleiro|
+AMTC||1|Plataforma|Nintendo R&D1
+AMTE|2002|1|Plataforma|Nintendo R&D1
+AMTJ|2003|1|Plataforma|Nintendo R&D1
+AMTP|2002|1|Plataforma|Nintendo R&D1
+AMUJ|2001|2|Simulação|Alpha Unit
+AMVJ|2001|2|RPG|Brownie Brown
+AMWE|2002|1|Pinball|Digital Eclipse
+AMWP|2002|1|Pinball|Digital Eclipse
+AMXD||1|Plataforma|Natsume
+AMXE||1|Plataforma|Natsume
+AMXJ|2002|1|Plataforma|Natsume
+AMXX||1|Plataforma|Natsume
+AMXY||1|Plataforma|Natsume
+AMYE|2002|4|Ação|Hudson Soft
+AMYJ|2002|4|Ação|Hudson Soft
+AMYP|2003|4|Ação|Hudson Soft
+AN2J|2002|1|Aventura|
+AN3E||2|Quebra-cabeça|MTO
+AN3J|2002|2|Estratégia|
+AN3X||2|Quebra-cabeça|MTO
+AN4E|2002|4|Esportes|Exient
+AN5J|2002|1|Caça e pesca|Tose
+AN6E|2005|1|Plataforma|Now Production
+AN6J|2002|1|Plataforma|Now Production
+AN7J|2002|2|Esportes|Namco
+AN8E||1|RPG|Namco
+AN8J|2003|1|RPG|Namco
+AN8P||1|RPG|Namco
+AN9J|2002||RPG|Alfa System
+ANAJ|2001||RPG|Natsume
+ANBJ|2001|1|Estratégia|iNiS
+ANCE|2002|2|Estratégia|PuzzleKings
+ANCJ|2002|2|Estratégia|PuzzleKings
+ANCP|2002|2|Estratégia|PuzzleKings
+ANDE|2001|1|Aventura|Handheld Games
+ANFJ|2002||RPG|Konami Computer Entertainment ???
+ANHE|2002|1|Corrida|Crawfish Interactive
+ANIP|2005|2|Plataforma|Warthog Games
+ANJE|2002|4|Esportes|Budcat
+ANKE|2002|1|Esportes|OutLook Entertainment
+ANLE|2002|2|Esportes|Budcat
+ANME|2001|1|Coletânea|Mass Media
+ANMJ|2001|1|Coletânea|Mass Media
+ANMP||1|Coletânea|Mass Media
+ANNJ|2003|2|Esportes|
+ANOJ|2002|1|Estratégia|
+ANPF|2002|2|Estratégia|Genki
+ANPJ|2001|2|Estratégia|Genki
+ANQE|2002|4|Corrida|Crawfish Interactive
+ANQP||4|Corrida|Crawfish Interactive
+ANRE|2003|2|Corrida|DC Studios
+ANSJ|2003|||
+ANTJ|2002|4|Tabuleiro|Kaga Tech
+ANUE|2002|2|Corrida|Magic Pockets
+ANVJ|2004|4|Simulação|Chunsoft
+ANWJ|2002|2|Plataforma|Taito
+ANXE|2003|1|Plataforma|Hudson Soft
+ANXP||1|Plataforma|Hudson Soft
+ANYJ|2002|2|Esportes|Now Production
+ANZP||2|Corrida|Magic Pockets
+AO2J|2002|4|Coletânea|
+AO3E|2003|12|Tiro|Taniko
+AO3P|2003|12|Tiro|Taniko
+AO4E|2003|1|Ação|Ubisoft ???
+AO4P||1|Ação|Ubisoft ???
+AO7J|2002|1|RPG|
+AO7K||1|RPG|
+AOBP|2002|2|Plataforma|Bit Managers
+AOCJ|2002|1|Aventura|Marvelous
+AODJ|2002|1|Aventura|
+AOEE|2003|1|Corrida|Möbius Entertainment
+AOEX|2003|1|Corrida|Möbius Entertainment
+AOGE|2006|1|RPG|
+AOGJ|2002|1|RPG|
+AOGP||1|RPG|
+AOHJ|2002|2|Estratégia|
+AOIE|2003|1|Briga de rua|Tose
+AOIP|2003|1|Briga de rua|Tose
+AOKJ|2001|4|Tabuleiro|Mobile 21
+AOME|2003|1|Corrida|Jupiter
+AOMJ|2003|1|Corrida|Jupiter
+AOMP|2003|1|Corrida|Jupiter
+AONE|2004|2|Plataforma|Taito
+AONP||2|Plataforma|Taito
+AOPJ|2002|1|Ação|
+AORJ|2003|1|RPG|
+AOSE|2008|1|Briga de rua|Natsume
+AOSJ|2002|1|Briga de rua|Natsume
+AOTE|2003|2|Casual|Dice
+AOTP||2|Casual|Dice
+AOWE|2003|2|Plataforma|Digital Eclipse
+AOWP||2|Plataforma|Digital Eclipse
+AP3J|2001|2|Esportes|Diamond Head
+AP4J|2002|1|Esportes|Diamond Head
+AP5E|2002|1|Aventura|Vicarious Visions
+AP5P||1|Aventura|Vicarious Visions
+AP6J|2002|1||Artoon
+AP7P||1|Plataforma|SuperEmpire Interactive
+AP8D||1|Aventura|Helixe
+AP8E|2001|1|Aventura|Helixe
+AP8F|2002|1|Aventura|Helixe
+AP8P||1|Aventura|Helixe
+AP8S||1|Aventura|Helixe
+AP9P||1|Música|Jester Interactive
+APBE||2|Plataforma|Artoon
+APBJ|2001|2|Plataforma|Artoon
+APCE|2001|1|Ação|Mass Media
+APCJ|2002|1|Ação|Mass Media
+APCP||1|Ação|Mass Media
+APDE|2002|4|Pinball|
+APDP||4|Pinball|
+APEE|2002|1|Plataforma|SuperEmpire Interactive
+APFE||1|Plataforma|Pipe Dream Interactive
+APGE|2002|1|Esportes|Full Fat
+APGP|2002|1|Esportes|Full Fat
+APHE|2001|1|Plataforma|Titus Interactive Studio
+APIP|2002|4|Plataforma|Warthog Games
+APJJ|2003|1|RPG|Will
+APKE|2002|1|Ação|Altron
+APLP|2002|1|Pinball|Binary9 Studios
+APME|2001||Ação|Planet Interactive
+APMP|||Ação|Planet Interactive
+APNJ|2001|1|Raciocínio|
+APOE||4|Plataforma|Magic Pockets
+APPE|2002|2|Ação|Crawfish Interactive
+APPP||2|Ação|Crawfish Interactive
+APRD||1|Plataforma|Vicarious Visions
+APRE||1|Plataforma|Vicarious Visions
+APRF|2001|1|Plataforma|Vicarious Visions
+APTE|2001|3|Tiro|Sennari Interactive
+APTP||3|Tiro|Sennari Interactive
+APUJ|2002|2|Aventura|
+APWE||1|Briga de rua|Natsume
+APXE|2001|1|Tiro|Kemco
+APXJ||1|Tiro|Kemco
+APXP||1|Tiro|Kemco
+APYE|2002|4|Quebra-cabeça|Sonic Team
+APYJ|2001|4|Quebra-cabeça|Sonic Team
+APYP||4|Quebra-cabeça|Sonic Team
+APZP|2002|1|Pinball|Rebellion
+AQ2J|2002|4|Corrida|Electronics Application
+AQ2P|2003|4|Corrida|Electronics Application
+AQ3E|2002|1|Plataforma|Vicarious Visions
+AQAE|2004|4|Corrida|Electronics Application
+AQAJ|2002|2|Estratégia|Access
+AQAP|||Corrida|Electronics Application
+AQBP||4|Tabuleiro|Runecraft
+AQCJ|2002|2|Estratégia|Access
+AQDE|2003|1|Briga de rua|Ubi Soft Shanghai
+AQDP||1|Briga de rua|Ubi Soft Shanghai
+AQDS||1|Plataforma|Art
+AQHE|2003|1|Plataforma|WayForward Technologies
+AQME|2003|2|Plataforma|Klein Computer Entertainment
+AQMP|2003|2|Plataforma|Klein Computer Entertainment
+AQPD||1|Plataforma|Art
+AQPE||1|Plataforma|Art
+AQPF|2003|1|Plataforma|Art
+AQPI||1|Plataforma|Art
+AQRE||2|Corrida|Tantalus Interactive
+AQRP||2|Corrida|Tantalus Interactive
+AQTE|2003|1|Plataforma|Digital Eclipse
+AQTP||1|Plataforma|Digital Eclipse
+AQWE|2002|2|Coletânea|Tose
+AQWJ||2|Coletânea|Tose
+AQWP||2|Coletânea|Tose
+AQXE|2003|1|Plataforma|Mass Media
+AQXP||1|Plataforma|Mass Media
+AR2E|2001|1|Esportes|Crawfish Interactive
+AR2P||1|Esportes|Crawfish Interactive
+AR3E||4|Tiro|Torus Games
+AR4E|2002|1|Plataforma|Helixe
+AR5E||2|Plataforma|
+AR5F|2002|2|Plataforma|
+AR6E|2002|4|Tiro|Ubisoft ???
+AR6P||4|Tiro|Ubisoft ???
+AR7J|2001|2|Corrida|MTO
+AR8E|2002|2|Esportes|Virtucraft
+AR9E|2002|1|Aventura|Crawfish Interactive
+AR9P||1|Aventura|Crawfish Interactive
+ARAJ|2002|2|Luta|Tomy
+ARBE||4|Tiro|Lucky Chicken
+ARCE||1|Simulação|
+ARDE||2|Briga de rua|Creations
+AREE|2001|1|Ação|Capcom Production Studio 2
+AREJ|2001|1|Ação|Capcom Production Studio 2
+AREP|2001|1|Ação|Capcom Production Studio 2
+ARFE|2001|2|Esportes|Crawfish Interactive
+ARFP|2001|2|Esportes|Crawfish Interactive
+ARGE||1|Plataforma|Software Creations
+ARGF|2001|1|Plataforma|Software Creations
+ARGS||1|Plataforma|Software Creations
+ARHJ|2001|2||Konami Computer Entertainment ???
+ARIJ|2002|4|Luta|Konami Computer Entertainment ???
+ARJJ|2002|1|Luta|Noise
+ARKE||1|Plataforma|Helixe
+ARKF|2001|1|Plataforma|Helixe
+ARME||1|Briga de rua|Torus Games
+ARNJ|2002|1|Aventura|Koei
+AROP||2|Esportes|Virtucraft
+ARPE|2002|4|RPG|Red 5 Software
+ARPJ|2001|4|RPG|Red 5 Software
+ARQE|2002|1|Ação|ImaginEngine
+ARQP|2002|1|Ação|ImaginEngine
+ARSP|2002||Luta|Warthog Games
+ARUE|2002|4|Luta|Crawfish Interactive
+ARVJ|2002|||
+ARWP|2001|4|Luta|Crawfish Interactive
+ARXE||2|Quebra-cabeça|Ninai Games
+ARYE|2001|1|Plataforma|Digital Eclipse
+ARYP||1|Plataforma|Digital Eclipse
+ARZJ|2002|1|Plataforma|Inti Creates
+AS2E|2002|1|Plataforma|David A. Palmer Productions
+AS2X||1|Plataforma|David A. Palmer Productions
+AS3E||2|Esportes|HotGen
+AS4E|2002|4|Corrida|Prolific
+AS5E|2002|4|Esportes|DC Studios
+AS6P||2|Esportes|Crawfish Interactive
+AS8E|2002|4|Tiro|Graphic State Games
+AS8P||4|Tiro|Graphic State Games
+ASAE||1|Tiro|DC Studios
+ASBJ|2001|4|Aventura|Capcom Production Studio 4
+ASCD||1|Esportes|Natsume
+ASCE||1|Esportes|Natsume
+ASDE||1|Aventura|Software Creations
+ASDX|2001|1|Aventura|Software Creations
+ASEE|2001|1|Plataforma|Vicarious Visions
+ASEJ|2002|1|Plataforma|Vicarious Visions
+ASFJ|2001|||
+ASGE|2002|1|Corrida|
+ASGP||1|Corrida|
+ASHJ|2001|1|Raciocínio|Konami Computer Entertainment Tokyo
+ASIE|2003|1|Simulação|Griptonite Games
+ASKJ|2001|1||
+ASLE||2|Plataforma|Creations
+ASLF|2002|2|Plataforma|Creations
+ASMJ|2001|4|Tabuleiro|Warashi
+ASNJ|2001|1||Groove Box Japan
+ASOE|2002|4|Plataforma|Dimps / Sonic Team
+ASOJ|2001|4|Plataforma|Dimps / Sonic Team
+ASOP||4|Plataforma|Dimps / Sonic Team
+ASPE||1|Plataforma|Climax Group
+ASQE|2001|2|Quebra-cabeça|Rebellion
+ASQP|2001|2|Quebra-cabeça|Rebellion
+ASRJ|2001|1|RPG|
+ASSE||1|Esportes|Möbius Entertainment
+ASTC||1|Plataforma|Tose
+ASTJ|2002|1|Plataforma|Tose
+ASUE|2003|1|Luta|Mistic Software
+ASUP|2003|1|Luta|Mistic Software
+ASVJ|2001||Tabuleiro|
+ASWE|2001|1|Aventura|HotGen
+ASWX||1|Aventura|HotGen
+ASXJ|2001|1|Estratégia|Koei
+ASYE|2001|1|Plataforma|Digital Eclipse
+ASYP||1|Plataforma|Digital Eclipse
+ASZE|2002|1|Plataforma|WayForward Technologies
+ASZP||1|Plataforma|WayForward Technologies
+AT2J|2001|1|RPG|Chunsoft
+AT3D||4|Esportes|Vicarious Visions
+AT3E|2002|4|Esportes|Vicarious Visions
+AT3F|2002|4|Esportes|Vicarious Visions
+AT4E|2002|2|Tiro|RFX Interactive
+AT4P||2|Tiro|RFX Interactive
+AT5E||4|Esportes|Rebellion
+AT5X||4|Esportes|Rebellion
+AT6E|2002|4|Esportes|Vicarious Visions
+AT7F|2002|1|Plataforma|3D Light Team
+AT7P||1|Plataforma|3D Light Team
+AT8P|2002|4|Esportes|Kaolink
+AT9E|2003|4|Corrida|Hypnotix
+ATAE|2001|1|Quebra-cabeça|GameVision
+ATAP||1|Quebra-cabeça|GameVision
+ATBJ|2002|||
+ATCE|2001|2|Corrida|Vision Works
+ATCP||2|Corrida|Vision Works
+ATCX||2|Corrida|Vision Works
+ATDJ|2002|1|RPG|
+ATEE|2002|4|Ação|Now Production
+ATEP||4|Ação|Now Production
+ATFP|2001|2|Esportes|Anco
+ATGE||2|Tiro|Fluid Studios
+ATHD||2|Esportes|Vicarious Visions
+ATHE|2001|2|Esportes|Vicarious Visions
+ATHF|2001|2|Esportes|Vicarious Visions
+ATHJ||2|Esportes|Vicarious Visions
+ATIJ|2002|4|Esportes|Konami Computer Entertainment Japan
+ATJE|2002|1|Briga de rua|Cave Barn Studios
+ATJP|2002|1|Briga de rua|Cave Barn Studios
+ATKE|2002|2|Luta|Eighting
+ATKJ|2001|2|Luta|Eighting
+ATKP||2|Luta|Eighting
+ATLE||1|Plataforma|3d6 Games
+ATLX||1|Plataforma|3d6 Games
+ATMD||4||Kemco
+ATME|2001|4||Kemco
+ATMF||4||Kemco
+ATMH||4||Kemco
+ATMP|2001|4||Kemco
+ATNP||1|Tiro|Pukka Games
+ATOE|2002|1|RPG|Quest
+ATOJ|2001|1|RPG|Quest
+ATPJ|2002|1|RPG|Natsume
+ATQP|2003|2|Corrida|Codemasters
+ATRJ|2001|2|Tiro|Global A
+ATSJ|2002|1|RPG|Natsume
+ATTE||1|Luta|Treasure
+ATTP|2002|1|Luta|Treasure
+ATUJ|||Esportes|Exient Entertainment
+ATUP|2001||Esportes|Exient Entertainment
+ATVP|2002||Perguntas|Titus Interactive Studio
+ATWE|2001|2|Quebra-cabeça|3d6 Games
+ATWJ|2002|2|Quebra-cabeça|3d6 Games
+ATWX||2|Quebra-cabeça|3d6 Games
+ATWY||2|Quebra-cabeça|3d6 Games
+ATXP|2002|2|Esportes|Wanadoo Edition
+ATYJ|2002|1|Tabuleiro|
+ATZJ|2001|1|RPG|Amedio
+AU2E|2004|4|RPG|Nex Entertainment
+AU2J|2003|4|RPG|Nex Entertainment
+AU2P||4|RPG|Nex Entertainment
+AU3P|2002|1|Tiro|Phenomedia AG
+AUCJ|2002|2|RPG|
+AUEJ|2003|2|Estratégia|Tomy
+AUGE|2002|4|Tiro|Rebellion
+AUGP||4|Tiro|Rebellion
+AUGX||4|Tiro|Rebellion
+AUME|2002|1|Ação|Ubisoft ???
+AUMP|2002|1|Ação|Ubisoft ???
+AUQP|||Tiro|Runecraft
+AUSJ|2003|4||
+AUTJ||1|Ação|Ubisoft ???
+AUXE|2003|2|Corrida|Velez & Dubail
+AUXP||2|Corrida|Velez & Dubail
+AUYJ|2002|4||
+AUZE|2002|1|Plataforma|Ivolgamus
+AV3E|2003|1|Plataforma|Digital Anvil
+AV3P||1|Plataforma|Digital Anvil
+AVAJ|2002|2|Esportes|Konami Computer Entertainment Japan
+AVBE|2002|2|Esportes|Dice
+AVBP||2|Esportes|Dice
+AVCE|2003|1|Corrida|Visual Impact
+AVDJ|2003|1|RPG|Will
+AVEE|2003|2|Esportes|Magic Pockets
+AVEP||2|Esportes|Magic Pockets
+AVFC||1|Plataforma|Tose
+AVFJ|2003|1|Plataforma|Tose
+AVIJ|2001|1|RPG|Natsume
+AVKE|2002|2|Tabuleiro|Titus Interactive Studio
+AVKP||2|Tabuleiro|Titus Interactive Studio
+AVLD||1|Briga de rua|Griptonite Games
+AVLE||1|Briga de rua|Griptonite Games
+AVLX||1|Briga de rua|Griptonite Games
+AVMJ|2002||RPG|Birthday
+AVPP|2002|1|Plataforma|Planet Interactive
+AVRE|2002|2|Corrida|Velez & Dubail
+AVRJ|2002|2|Corrida|Velez & Dubail
+AVRP||2|Corrida|Velez & Dubail
+AVSE||2|RPG|Brownie Brown
+AVSJ|2003|2|RPG|Brownie Brown
+AVSP||2|RPG|Brownie Brown
+AVSX||2|RPG|Brownie Brown
+AVSY||2|RPG|Brownie Brown
+AVTE|2002|4|Esportes|Altron
+AVTP||4|Esportes|Altron
+AVYD||1|Plataforma|Natsume
+AVYE||1|Plataforma|Natsume
+AVYF||1|Plataforma|Natsume
+AVZE|2003|1|Quebra-cabeça|Runecraft
+AVZP||1|Quebra-cabeça|Runecraft
+AW2E|2003|4|Estratégia|Intelligent Systems
+AW2P|2003|4|Estratégia|Intelligent Systems
+AW3J|2002|1|Estratégia|
+AW4E|2003|4|Luta|Criterion Games
+AW7J|2001|1|Aventura|
+AW8E|||Esportes|Natsume
+AW9E|2003|2|Simulação|Raylight Studios
+AW9P|2003|2|Simulação|Raylight Studios
+AWAC||1|Plataforma|Nintendo R&D?
+AWAE|2001|1|Plataforma|Nintendo R&D1
+AWAJ|2001|1|Plataforma|Nintendo R&D1
+AWBP|2002|2|Quebra-cabeça|Fluid Studios
+AWCE|2004|2|Esportes|Awesome
+AWCP|2004|2|Esportes|Awesome
+AWDE|2003|1|Esportes|Small Rockets
+AWEJ|2002|1|RPG|Capcom
+AWFE|2001|4|Esportes|Natsume
+AWGP||4|Esportes|DC Studios
+AWIE|2002|1|Esportes|Konami Computer Entertainment Osaka
+AWIJ|2002|1|Esportes|Konami Computer Entertainment Osaka
+AWIP||1|Esportes|Konami Computer Entertainment Osaka
+AWKJ|2002|1|Aventura|Jupiter
+AWLE|2002|4|Aventura|Human Soft
+AWLF|2004|4|Aventura|Human Soft
+AWNE|2003|1|Plataforma|Magic Pockets
+AWNJ||1|Plataforma|Magic Pockets
+AWNP||1|Plataforma|Magic Pockets
+AWOE||1|Tiro|Stalker Entertainment
+AWPJ|2001|1|Esportes|Koei
+AWQE|2003|4|Tiro|Crawfish Interactive
+AWQP||4|Tiro|Crawfish Interactive
+AWRC||4|Estratégia|Intelligent Systems
+AWRE|2001|4|Estratégia|Intelligent Systems
+AWRP|2002|4|Estratégia|Intelligent Systems
+AWSE|2001|2|Quebra-cabeça|Warthog Games
+AWSP|2002|2|Quebra-cabeça|Warthog Games
+AWTD||1|Plataforma|Helixe
+AWTE||1|Plataforma|Helixe
+AWTF||1|Plataforma|Helixe
+AWUE|2004|1|Plataforma|Rare
+AWUP|2004|1|Plataforma|Rare
+AWVE||1|Plataforma|Vicarious Visions
+AWVF|2003|1|Plataforma|Vicarious Visions
+AWWE|2003|4|Plataforma|Tantalus Media
+AWWJ|2002|4|Plataforma|Tantalus Media
+AWWP||4|Plataforma|Tantalus Media
+AWXE||1|Esportes|Konami Computer Entertainment Osaka
+AWXJ|2001|1|Esportes|Konami Computer Entertainment Osaka
+AWXP|2002|1|Esportes|Konami Computer Entertainment Osaka
+AWYE|2002|1|Estratégia|Fluid Studios
+AWYP||1|Estratégia|Fluid Studios
+AWZJ|2001|1|RPG|Fupac
+AX2E|2001|4|Esportes|Full Fat
+AX2P||4|Esportes|Full Fat
+AX3E||1|Plataforma|Digital Eclipse
+AX3F|2002|1|Plataforma|Digital Eclipse
+AX4E|2003|4|Plataforma|Nintendo R&D2
+AX4J|2003|4|Plataforma|Nintendo R&D2
+AX4P||4|Plataforma|Nintendo R&D2
+AXBJ|2002|1|RPG|Flight Plan
+AXDE|2002|2|Luta|Criterion Games
+AXDP|2003|2|Luta|Criterion Games
+AXHJ|2002||Esportes|GameVilliage
+AXIE|2002|1|Corrida|The Code Monkeys
+AXIP||1|Corrida|The Code Monkeys
+AXME||2|Briga de rua|Digital Eclipse
+AXPD||4|RPG|Game Freak
+AXPE|2003|4|RPG|Game Freak
+AXPF|2003|4|RPG|Game Freak
+AXPI||4|RPG|Game Freak
+AXPJ||4|RPG|Game Freak
+AXPS||4|RPG|Game Freak
+AXQF|2003|1|Corrida|Visual Impact
+AXRE|2001|2|Luta|Capcom
+AXRJ||2|Luta|Capcom Production Studio ?
+AXRP||2|Luta|Capcom
+AXSE|2001|1|Esportes|Konami Honolulu Studio
+AXSJ|2001|1|Esportes|Konami Honolulu Studio
+AXSP||1|Esportes|Konami Honolulu Studio
+AXTE||2|Ação|Silicon Dreams Studio
+AXVD||4|RPG|Game Freak
+AXVE|2003|4|RPG|Game Freak
+AXVF|2003|4|RPG|Game Freak
+AXVI||4|RPG|Game Freak
+AXVJ||4|RPG|Game Freak
+AXVS||4|RPG|Game Freak
+AXXP|2002|1|Plataforma|NEON Software
+AXYE||1|Esportes|Visual Impact
+AXZP|2003|4|Corrida|Infinite Dreams
+AY2P|2001|2|Esportes|Konami Computer Entertainment ???
+AY3E|2002|4|Tiro|Möbius Entertainment
+AY5E|2002|2|Cartas|Konami Computer Entertainment Japan
+AY5J|2001|2|Cartas|Konami Computer Entertainment Japan
+AY6J|2001|2|Estratégia|Konami Computer Entertainment Japan
+AY7E|2003|1|Cartas|Konami Computer Entertainment ???
+AY7J|2002|1|Cartas|Konami Computer Entertainment ???
+AY7P|2004|1|Cartas|Konami Computer Entertainment ???
+AY8E|2004|2|Cartas|Konami Computer Entertainment ???
+AY8J|2003|2|Cartas|Konami Computer Entertainment ???
+AY8P|2004|2|Cartas|Konami Computer Entertainment ???
+AYAJ|2001|2|Tabuleiro|NDcube
+AYBE|2004|2|Esportes|
+AYCE|2002|1|Coletânea|Digital Eclipse
+AYCP||1|Coletânea|Digital Eclipse
+AYDE|2003|2|Estratégia|Konami Computer Entertainment ???
+AYDJ|2001|2|Estratégia|Konami Computer Entertainment ???
+AYDP|2003|2|Estratégia|Konami Computer Entertainment ???
+AYEJ|2003|2|Corrida|Tantalus
+AYFE|2002|2|Esportes|Torus Games
+AYGE|2002|4||Pocket Studios
+AYHE|2003|1|Corrida|Spellbound
+AYHP||1|Corrida|Spellbound
+AYIE||1|Aventura|Cave Barn Studios
+AYKE||4|Corrida|Paragon 5
+AYLE|2003|4|Corrida|Dice
+AYLJ|2002|4|Corrida|Dice
+AYLP||4|Corrida|Dice
+AYMJ|2001|2|Aventura|Mobile 21
+AYNE|2001|1|Aventura|Torus Games
+AYNP||1|Aventura|Torus Games
+AYPE|2003|1|Coletânea|Bits Studios
+AYPP||1|Coletânea|Bits Studios
+AYRJ|2001|||
+AYSJ|2001|2|Estratégia|Groove Box
+AYWE|2003|2|Cartas|Konami Computer Entertainment ???
+AYWJ||2|Cartas|Konami Computer Entertainment ???
+AYWP|2003|2|Cartas|Konami Computer Entertainment ???
+AYZE|2003|4|Plataforma|Ubisoft ???
+AYZP||4|Plataforma|Ubisoft ???
+AZ2E|2004|2|RPG|Amedio
+AZ2J|2003|2|RPG|Amedio
+AZ3J|2003|2|RPG|Amedio
+AZ8E|2003|2|Quebra-cabeça|Atomic Planet Entertainment
+AZ8P||2|Quebra-cabeça|Atomic Planet Entertainment
+AZ9J|2003|||
+AZAJ|2003|1|Tabuleiro|King Records
+AZBJ|2002|1|Caça e pesca|
+AZCE|2002|1|Plataforma|Inti Creates
+AZDP|2002|1|Esportes|Aqua Pacific
+AZEE|2002|1|Estratégia|WinkySoft
+AZEJ|2001|1|Estratégia|WinkySoft
+AZEP|2002|1|Estratégia|WinkySoft
+AZFE|2004|2|Corrida|Pocketeers
+AZFP||2|Corrida|Pocketeers
+AZGJ|2002|4|Tabuleiro|Electronics Application
+AZHP|2003|2|Corrida|ITE Media
+AZID||1|Aventura|Vicarious Visions
+AZIE||1|Aventura|Vicarious Visions
+AZIX||1|Aventura|Vicarious Visions
+AZIY||1|Aventura|Vicarious Visions
+AZJE|2004|2|Luta|Cavia
+AZJJ|2004|2|Luta|Cavia
+AZJK||2|Luta|Cavia
+AZJP||2|Luta|Cavia
+AZKJ|2003|4|Tabuleiro|Access
+AZLE|2002|4|RPG|Nintendo R&D2 / Flagship
+AZLJ|2003|4|RPG|Nintendo R&D2 / Flagship
+AZLP|2003|4|RPG|Nintendo R&D2 / Flagship
+AZME||1|Casual|Vicarious Visions
+AZNE|2004|1|Tiro|Pocket Studios
+AZNP|2003|1|Tiro|Pocket Studios
+AZOJ|2002|4|Pinball|
+AZPE|2002|2|Plataforma|Blitz Games
+AZPP|2002|2|Plataforma|Blitz Games
+AZQE|2002|1|Plataforma|Bizarre Creations
+AZQP||1|Plataforma|Bizarre Creations
+AZRP||2|Plataforma|Dreamon
+AZSE|2003|2|Quebra-cabeça|Frame Studios
+AZTJ|2001|2|RPG|Amedio
+AZUE|2002|2|Luta|Crawfish Interactive
+AZUJ||2|Luta|Crawfish Interactive
+AZUP||2|Luta|Crawfish Interactive
+AZWC||1|Casual|Nintendo R&D?
+AZWE|2003|4|Casual|Nintendo R&D1
+AZWJ||1|Casual|Nintendo R&D1
+AZWP|2003|4|Casual|Nintendo R&D1
+AZZE|2003|2|Esportes|Altron
+B08J|2004|1|Esportes|
+B23E|||Coletânea|
+B24E|2006|1|RPG|Chunsoft
+B24J|2005|1|RPG|Chunsoft
+B24P|2006|1|RPG|Chunsoft
+B25E|2005|1|Plataforma|Artificial Mind & Movement
+B25X||1|Plataforma|Artificial Mind & Movement
+B25Y||1|Plataforma|Artificial Mind & Movement
+B26E|2005||Cassino|Backbone Emeryville
+B27E|2006|2|Esportes|Magic Pockets
+B27P||2|Esportes|Magic Pockets
+B2AP|2005||Coletânea|Velez & Dubail
+B2BP|2005|1|Coletânea|WayForward Technologies / Altron
+B2CE|2005|1|Plataforma|Full Fat
+B2CP||1|Plataforma|Full Fat
+B2DE||4|Plataforma|Rare
+B2DJ|2004|4|Plataforma|Rare
+B2DP||4|Plataforma|Rare
+B2EE|2007|||Cinegroupe
+B2FE|2006|2|Casual|Atomic Planet Entertainment
+B2HP|2005|||ITE Media
+B2KJ|2004|1|Estratégia|Kamui
+B2LE|2006|1|Casual|Mistic Software
+B2LP||1|Casual|Mistic Software
+B2ME|2005|1|Plataforma|Konami Computer Entertainment Japan
+B2MP||1|Plataforma|Konami Computer Entertainment Japan
+B2NE|2007|1|Aventura|Mistic Software
+B2NP|2007|1|Aventura|Mistic Software
+B2OJ|2005|4|Tabuleiro|Culture Brain
+B2PJ|2004|1|Coletânea|Culture Brain
+B2RE|2006|1|RPG|
+B2RJ|2005|1|RPG|
+B2SJ|2004|1||
+B2TE|2004|2|Esportes|Vicarious Visions
+B2VE|2005|1|Quebra-cabeça|Rebellion
+B2VP|2005|1|Quebra-cabeça|Rebellion
+B2WE||2|Ação|Amaze Entertainment
+B2YE|2007|1|Esportes|Skyworks Technologies
+B33E|2006|1|Plataforma|1st Playable Productions
+B34E|2005|1|Simulação|Independent Arts
+B35E|2004||Aventura|Gorilla Systems
+B35P|2006|2|Aventura|Gorilla Systems
+B36E||1|Briga de rua|Koei
+B36J|2005|1|Briga de rua|Koei
+B36P||1|Briga de rua|Koei
+B3AE||2|RPG|Griptonite Games
+B3AJ||2|RPG|Griptonite Games
+B3BE|2006|1|Corrida|SkyRiver Studios
+B3BP|2006|1|Corrida|SkyRiver Studios
+B3CJ|2003|2|RPG|Flight Plan
+B3DJ|2004|1|Plataforma|Tose
+B3EJ|2005|1|Estratégia|Koei
+B3FE|2003|2|Casual|Dice
+B3FP||2|Casual|Dice
+B3GE||1|RPG|WayForward Technologies
+B3HE|2007|4|Plataforma|Vicarious Visions
+B3HP||4|Plataforma|Vicarious Visions
+B3IJ|2005|1||Atlus
+B3JE|2006|1|Plataforma|Torus Games
+B3JP||1|Plataforma|Torus Games
+B3KJ|2003|4|Ação|
+B3LE|2005|2|Esportes|Gravity-i
+B3LP||2|Esportes|Gravity-i
+B3MJ|2004|4|Música|
+B3NE|2005|4|Coletânea|Skyworks Technologies
+B3NP|2006|4|Coletânea|Skyworks Technologies
+B3OE|2005|4|Coletânea|Gravity-i
+B3PJ|2004|4|Aventura|Marvelous Entertainment
+B3QJ|2005|1|Estratégia|Koei
+B3RE|2005|1|Corrida|Velez & Dubail
+B3RP||1|Corrida|Velez & Dubail
+B3SE|2004|4|Plataforma|Sonic Team / Dimps
+B3SJ|2004|4|Plataforma|Sonic Team / Dimps
+B3SP||4|Plataforma|Sonic Team / Dimps
+B3TJ|2005|1|RPG|Alfa System
+B3UE|2005|4|Coletânea|Black Lantern Studios
+B3XE|2006|1|Plataforma|WayForward Technologies
+B3XP|2006|1|Plataforma|WayForward Technologies
+B3YE|2006|1|Plataforma|Krome Studios
+B3YP||1|Plataforma|Krome Studios
+B3ZE|2006|1|Quebra-cabeça|Global Star Software
+B3ZP|2006|1|Quebra-cabeça|Global Star Software
+B42J|2004|2|Luta|Natsume
+B43J|2005|1||Rocket Company
+B44P|2005||Coletânea|Helixe
+B46E||1|Simulação|Amaze Entertainment
+B4BE|2004|2|Estratégia|Capcom Production Studio 2
+B4BJ|2004|2|Estratégia|Capcom Production Studio 2
+B4BP||2|Estratégia|Capcom Production Studio 2
+B4DE|2005|2|Plataforma|David A. Palmer Productions
+B4DP|2006|2|Plataforma|David A. Palmer Productions
+B4GJ|2004|4|Esportes|
+B4IE|2006|1|Corrida|Torus Games
+B4IP||1|Corrida|Torus Games
+B4KJ|2004|||
+B4LJ|2005|||
+B4ME|2006|1|Briga de rua|Barking Lizards Technologies
+B4MP||1|Briga de rua|Barking Lizards Technologies
+B4OE||1|Simulação|Artificial Mind & Movement
+B4OX||1|Simulação|Artificial Mind & Movement
+B4PJ||1|Simulação|Griptonite Games
+B4RJ|2004|||
+B4SJ|2004|4|Esportes|
+B4TE|2006||Aventura|Gorilla Systems
+B4UE|2005|4|Luta|Amaze Entertainment
+B4UP||4|Luta|Amaze Entertainment
+B4WE|2004|2|RPG|Capcom Production Studio 2
+B4WJ|2004|2|RPG|Capcom Production Studio 2
+B4WP||2|RPG|Capcom Production Studio 2
+B4ZE|2005|1|Plataforma|Inti Creates
+B4ZJ|2005|1|Plataforma|Inti Creates
+B4ZP|2005|1|Plataforma|Inti Creates
+B52P|2005||Coletânea|
+B53P|2005|||
+B54E|2008||Coletânea|
+B55P|2004|1|Perguntas|Hothouse Creations
+B5AP|2005||Coletânea|
+B5NE|2005|2|Corrida|Digital Eclipse
+B5NP||2|Corrida|Digital Eclipse
+B62E|2005|1|Coletânea|Gravity-i
+B62P||1|Coletânea|Gravity-i
+B63E|2005|1|Corrida|Raylight Studios
+B63P||1|Corrida|Raylight Studios
+B64E|2005|2|Coletânea|EC-Interactive
+B64P||2|Coletânea|EC-Interactive
+B65E|2005|4|Tabuleiro|
+B66E|2005|6|Tabuleiro|Gravity-i
+B67E|2005|6|Tabuleiro|
+B68E|2005|1|Coletânea|Frame Studios Interactive
+B68P|2005|1|Coletânea|Frame Studios Interactive
+B69E|2005|1|Coletânea|EC Interactive Games
+B69P||1|Coletânea|EC Interactive Games
+B6AE|2005|1|Coletânea|Black Lantern Studios
+B6AP||1|Coletânea|Black Lantern Studios
+B6BE|2005|1|Coletânea|7th Sense
+B6BP||1|Coletânea|7th Sense
+B6EE|2005|2|Tabuleiro|Black Lantern Studios
+B6EP||2|Tabuleiro|Black Lantern Studios
+B6FE|2005|2|Ação|FrontLine Studios
+B6FP||2|Ação|FrontLine Studios
+B6GE|2005|2|Ação|FrontLine Studios
+B6GP||2|Ação|FrontLine Studios
+B6JJ|2005||Estratégia|AI
+B6ME|2005|2|Esportes|Exient Entertainment
+B6PE||2|Coletânea|Full Fat
+B6PP||2|Coletânea|Full Fat
+B6WE||2|Esportes|Exient Entertainment
+B6ZE|2005|4|Variado|Epicenter Interactive
+B6ZP|2005|4|Variado|Epicenter Interactive
+B72J|2005|1|Tiro|Hudson Soft
+B73J|2005|1|Coletânea|Hudson Soft
+B74J|2005|1|Coletânea|Hudson Soft
+B75J|2006|1|Coletânea|Hudson Soft
+B76J|2006|1|Coletânea|Hudson Soft
+B7FE||2|Esportes|EA ???
+B7IJ|2005|1|Coletânea|Hudson Soft
+B7ME|2006|2|Esportes|Exient Entertainment
+B82E|2005|2|Simulação|Backbone Entertainment
+B82J|2004|2|Simulação|Backbone Entertainment
+B82P||2|Simulação|Backbone Entertainment
+B82X|2006|2|Simulação|Backbone Entertainment
+B82Y||2|Simulação|Backbone Entertainment
+B85A||1|Esportes|AlphaDream
+B85P||1|Esportes|AlphaDream
+B86E|2005|1|Variado|Webfoot Technologies
+B86P||1|Variado|Webfoot Technologies
+B86X||1|Variado|Webfoot Technologies
+B8AE|2005|4|Coletânea|Vicarious Visions
+B8CE|2004|2|RPG|Jupiter
+B8CJ|2004|2|RPG|Jupiter
+B8CP||2|RPG|Jupiter
+B8DE|2004|1|Ação|Saffire
+B8DP||1|Ação|Saffire
+B8FE|2005|1|Corrida|Climax Group
+B8FP|2005|1|Corrida|Climax Group
+B8KE|2004|4|Plataforma|Flagship
+B8KJ|2004|4|Plataforma|Flagship
+B8KP||4|Plataforma|Flagship
+B8ME|2005|2|Tabuleiro|A.I
+B8MJ|2005|2|Tabuleiro|A.I
+B8MP||2|Tabuleiro|A.I
+B8PJ|2004|2|Esportes|Diamond Head
+B8QE||1|Aventura|Amaze Entertainment
+B8SE|||Coletânea|
+B9AJ|2005|1|Coletânea|Million
+B9BJ|2005|2|Coletânea|Million
+B9CJ|2006|2|Coletânea|Million
+B9SP|2006|4|Corrida|Tantalus Media
+B9TJ|2005|4|Plataforma|Vicarious Visions
+BAAE|2003|1|Simulação|
+BABJ|2004|1|Plataforma|Altron
+BACP|2004|1|Plataforma|Magic Pockets
+BADE|2004|1|Plataforma|Capcom
+BADP||1|Plataforma|Capcom
+BAEE||1|Ação|Human Soft
+BAGJ|2004|4|Briga de rua|Treasure
+BAHP|2006|1|Ação|Tuna Technologies
+BAJE||4|Corrida|Rare
+BAJP|2005|4|Corrida|Rare
+BAKE|2006|1|Aventura|Sirius Games
+BAKP|2006|1|Aventura|Sirius Games
+BALE||2|Aventura|Altron
+BALX||2|Aventura|Altron
+BAMJ|2003|2|Esportes|Konami
+BANE|2004|1|Aventura|Saffire
+BANP||1|Aventura|Saffire
+BAPE||1|Plataforma|WayForward Technologies
+BAQP|2006|1|Esportes|Independent Arts
+BARP||2|Corrida|
+BASJ|2004|1|Aventura|Rokumendo
+BATE|2003|1|Plataforma|Ubi Soft Montreal
+BAUE|2004|1|Plataforma|WayForward Technologies
+BAUP||1|Plataforma|WayForward Technologies
+BAVE|2003|2|Coletânea|Aspyr
+BAWE|2006|1|Ação|Razorback Developments
+BAWX||1|Ação|Razorback Developments
+BAXJ|2006|2|Quebra-cabeça|Konami Computer Entertainment ???
+BAYJ|2005|1|Plataforma|Konami Computer Entertainment ???
+BAZJ|2004|1|Simulação|
+BB2E|2004|1|RPG|Full Fat
+BB2P||1|RPG|Full Fat
+BB3E|2006|1|Plataforma|WayForward Technologies
+BB3P||1|Plataforma|WayForward Technologies
+BB4E|2006|1|Coletânea|Gravity-i
+BB4P||1|Coletânea|Gravity-i
+BB5E|2007|2|Aventura|Atomic Planet Entertainment
+BB7E|2006|2|Esportes|
+BB8E|2007||Educativo|GXB Interactive
+BB9J|2004|2|RPG|
+BBCE|2006|1|RPG|Hidden Floor
+BBCP||1|RPG|Hidden Floor
+BBDE|2003|2|Luta|Cave Barn Studios
+BBEE|2005|1|Coletânea|Digital Illusions
+BBEP||1|Coletânea|Digital Illusions
+BBFJ|2003|1|Caça e pesca|Starfish
+BBGE||1|Plataforma|Vicarious Visions
+BBHE|2005|1|Tiro|Interactive Vision
+BBIE|2006|1|Aventura|Gorilla Systems
+BBIP||1|Aventura|Gorilla Systems
+BBJP||1|Coletânea|
+BBKC||4|Plataforma|Nintendo R&D?
+BBKE||4|Plataforma|Paon
+BBKJ|2005|4|Plataforma|Paon
+BBKP||4|Plataforma|Paon
+BBLE|2005|1|Plataforma|
+BBME|2006|1|Tiro|Atlus
+BBMJ|2005|1|Tiro|Atlus
+BBNE|2007|2|Casual|Human Soft
+BBOE|2005|1|Plataforma|Program-Ace
+BBQJ|2006|2|Esportes|Konami
+BBRE|2003|1|Plataforma|Vicarious Visions
+BBRP||1|Plataforma|Vicarious Visions
+BBRX||1|Plataforma|Vicarious Visions
+BBSJ|2004|1|Aventura|Alpha Unit
+BBUD||1|Simulação|Barking Lizard Technologies
+BBUE|2007|1|Simulação|Barking Lizard Technologies
+BBUP|2007|1|Simulação|Barking Lizard Technologies
+BBUX|2007|1|Simulação|Barking Lizard Technologies
+BBVE|2006|1|Plataforma|Sirius
+BBVP||1|Plataforma|Sirius
+BBWE|2007|1|Ação|Halfbrick Studios
+BBWP||1|Ação|Halfbrick Studios
+BBYE|2006|1|Casual|Halfbrick Studios
+BBYX||1|Casual|Halfbrick Studios
+BBZE|2006|1|Casual|Barking Lizard Technologies
+BBZP||1|Casual|Barking Lizard Technologies
+BC2S|2006|1|Ação|Inti Creates
+BC3P|2004|2|Tiro|Light & Shadow Production
+BC4E|2005|4|Coletânea|Black Lantern Studios
+BC5P|2005|1|Corrida|Neko Entertainment
+BC6E|2006|1|Coletânea|Sensory Sweep Studios
+BC7E|2006|2|Esportes|
+BC8P|2007|1|Plataforma|Neko Entertainment
+BC9E|2006|1|Plataforma|Torus Games
+BC9P||1|Plataforma|Torus Games
+BCAD||1|Corrida|Helixe
+BCAE||1|Corrida|Helixe
+BCAI||1|Corrida|Helixe
+BCAJ||1|Corrida|Helixe
+BCAX||1|Corrida|Helixe
+BCAY||1|Corrida|Helixe
+BCAZ||1|Corrida|Helixe
+BCBE|2004|2|Esportes|Griptonite Games
+BCCE|2004|1|Ação|Altron
+BCCX|2004|1|Ação|Altron
+BCDE|2005|1|Plataforma|DC Studios
+BCDP||1|Plataforma|DC Studios
+BCFE||1|Plataforma|Digital Eclipse
+BCFP|2005|1|Plataforma|Digital Eclipse
+BCGE|2006|1|Plataforma|1st Playable Productions
+BCGP||1|Plataforma|1st Playable Productions
+BCHE||2|Plataforma|Avalanche Software
+BCHJ|2005|2|Plataforma|Avalanche Software
+BCJE|2006|1|Plataforma|Backbone Entertainment
+BCJP|2007|1|Plataforma|Backbone Entertainment
+BCKE|2004|2|Plataforma|Ubisoft ???
+BCKP||2|Plataforma|Ubisoft ???
+BCLE|2004|2|Quebra-cabeça|GameHouse
+BCME|2003|1|RPG|Natsume
+BCMJ|2005|1|RPG|Natsume
+BCNE|2003|4|Corrida|Vicarious Visions
+BCNJ|2004|4|Corrida|Vicarious Visions
+BCNP|2003|4|Corrida|Vicarious Visions
+BCPE|2007|1|Corrida|Tantalus Interactive
+BCPP||1|Corrida|Tantalus Interactive
+BCQE|2006|1|Música|Gorilla Systems
+BCRP|2005|1|Corrida|Denaris Entertainment Software
+BCSP|2005|2|Coletânea|Velez & Dubail
+BCTE|2005|1|Plataforma|Game Titan
+BCUJ|2005|1|Plataforma|MTO
+BCVE|2005|1|Coletânea|Artificial Mind & Movement / Software Creations
+BCVP|2005|1|Coletânea|Artificial Mind & Movement / Software Creations
+BCWE||1|Plataforma|Magic Pockets
+BCXE|2006|1|Cartas|Skyworks Interactive
+BCYE|2005|2|Esportes|
+BCZE|2005|1|Corrida|Raylight Studios
+BCZP||1|Corrida|Raylight Studios
+BD2J|2004|2|Estratégia|Amble
+BD3J|2004|1|RPG|Chunsoft
+BD4E|2004|4|Plataforma|Vicarious Visions
+BD4P||4|Plataforma|Vicarious Visions
+BD5J|2004|2|Aventura|Amble
+BD6E|2004|2|Cartas|Mistic Software
+BD6P||2|Cartas|Mistic Software
+BD7E|2005|1|Aventura|Gorilla Systems
+BD8E||4|Tabuleiro|EA ???
+BD9E|2004|1|Plataforma|Handheld Games
+BDAJ|2004|1|Quebra-cabeça|
+BDBE|2003|2|Luta|Webfoot Technologies
+BDBP||2|Luta|Webfoot Technologies
+BDCJ|2004|1|Ação|AI
+BDDE|2003|2|Briga de rua|Tecmo
+BDDJ|2004|2|Briga de rua|Tecmo
+BDEE|2004|1|Tiro|Torus Games
+BDEP|2004|1|Tiro|Torus Games
+BDFE|2005|1|Coletânea|Vicarious Visions / Climax Group
+BDFP|2004|1|Coletânea|Vicarious Visions / Climax Group
+BDGE||4|Corrida|Griptonite Games
+BDGP||4|Corrida|Griptonite Games
+BDHJ|2003|1|RPG|Multimedia Intelligence Transfer
+BDIJ|2003|1|Aventura|Culture Brain
+BDJJ|2004|4|Corrida|Griptonite Games
+BDKJ|2004|2|Simulação|M2
+BDLJ|2004|1|Estratégia|Will
+BDMJ|2004|1|Tabuleiro|AI
+BDNJ|2004||Esportes|Takara
+BDOE|2004|1|Aventura|Backbone Entertainment
+BDOP||1|Aventura|Backbone Entertainment
+BDPE|2003|2|Briga de rua|Handheld Games
+BDQE|2005|2|Plataforma|Rare
+BDQJ|2005|2|Plataforma|Rare
+BDQP||2|Plataforma|Rare
+BDRJ|2003|4|Simulação|MTO
+BDSE|2003|2|Plataforma|Dimps
+BDSP|2004|2|Plataforma|Dimps
+BDTE|2004|1|Briga de rua|Million
+BDTJ|2004|1|Briga de rua|Million
+BDUE|2005|2|Cartas|Mistic Software
+BDUJ|2004|2|Estratégia|Amble
+BDUP|2005|2|Cartas|Mistic Software
+BDVE||2|Plataforma|Dimps
+BDVJ|2004|2|Plataforma|Dimps
+BDVK||2|Plataforma|Dimps
+BDVP||2|Plataforma|Dimps
+BDXE|2006|2|Tiro|Atlus
+BDXJ|2004|2|Tiro|Atlus
+BDYJ|2003|1|RPG|Multimedia Intelligence Transfer
+BDZD|||Coletânea|Natsume / Vicarious Visions
+BDZE|2005||Coletânea|Natsume / Vicarious Visions
+BDZF|||Coletânea|Natsume / Vicarious Visions
+BDZH|||Coletânea|Natsume / Vicarious Visions
+BDZI|||Coletânea|Natsume / Vicarious Visions
+BDZP|||Coletânea|Natsume / Vicarious Visions
+BDZS|||Coletânea|
+BE2J|2004|1|Estratégia|
+BE3E|2005|2|Briga de rua|Ubisoft ???
+BE3P||2|Briga de rua|Ubisoft ???
+BE4J|2006|1|Aventura|Eighting
+BE5E|2005|1|Plataforma|WayForward Technologies
+BE5P||1|Plataforma|WayForward Technologies
+BE8E|2005|4|RPG|Intelligent Systems
+BE8J|2004|4|RPG|Intelligent Systems
+BE8P||4|RPG|Intelligent Systems
+BEAE|2005|1|Plataforma|SG Diffusion
+BEAP||1|Plataforma|SG Diffusion
+BEBE|2005|2|Esportes|Black Lantern Studios
+BECJ|2004|1|Estratégia|Gakken
+BEDE|2005|1|Plataforma|Artificial Mind & Movement
+BEDP||1|Plataforma|Artificial Mind & Movement
+BEEP|2005|1|Plataforma|Shin'en Multimedia
+BEFE|2007||Simulação|DTP Young Entertainment
+BEFP|||Simulação|DTP Young Entertainment
+BEIE|2006||Educativo|Inlight Entertainment
+BEJJ|2005|1|RPG|Jupiter
+BELE|2004|1|Plataforma|Human Soft
+BELP|2005|1|Plataforma|Human Soft
+BEME|2007|2|Quebra-cabeça|Frame Studios Interactive
+BENE|2006|1|RPG|Amaze Entertainment
+BENP||1|RPG|Amaze Entertainment
+BERE|2004|1|Ação|Cinegroupe
+BESE|2003|2|Esportes|Vicarious Visions
+BESX||2|Esportes|Vicarious Visions
+BETE||1|Plataforma|Big Blue Bubble
+BEVE|2005|1|Aventura|Artificial Mind & Movement
+BEXE|2007|1|Briga de rua|Ubisoft ???
+BEXP||1|Briga de rua|Ubisoft ???
+BEYE|2003|2|Luta|Full Fat
+BEYP||2|Luta|Full Fat
+BF2D||1|Ação|Helixe
+BF2E|2004|1|Ação|Helixe
+BF2P|2005|1|Ação|Helixe
+BF3E|2005|1|Corrida|Visual Impact
+BF3P||1|Corrida|Visual Impact
+BF4E|2005|1|Briga de rua|Torus Games
+BF4I||1|Briga de rua|Torus Games
+BF4P||1|Briga de rua|Torus Games
+BF4X||1|Briga de rua|Torus Games
+BF5E||2|Esportes|EA ???
+BF6E||2|Esportes|EA ???
+BF7E|2006|2|Esportes|
+BF8E||1|Simulação|UK Magic
+BFBP||2|Esportes|
+BFCJ|2005|1|Ação|Inti Creates
+BFDJ|2004|1|Casual|TDK Core
+BFEE|2006|1|Simulação|Ubisoft ???
+BFEP||1|Simulação|Ubisoft ???
+BFFE||1|RPG|Tose
+BFFJ|2004|1|RPG|Tose
+BFFP|2004|1|RPG|Tose
+BFGE|2005|1|Estratégia|Tose
+BFGJ|2003|1|Estratégia|Tose
+BFIE||2|Esportes|EA ???
+BFJE|2003|1|Plataforma|Konami Computer Entertainment ???
+BFJJ|2005|1|Plataforma|Konami Computer Entertainment ???
+BFKE|2005|1|Educativo|InterActive Vision Games
+BFKP||1|Educativo|InterActive Vision Games
+BFLE|2006|1|Plataforma|Neko Entertainment
+BFLP||1|Plataforma|Neko Entertainment
+BFMJ|2005|2|Luta|Open Sesame
+BFNJ||1|Aventura|Vicarious Visions
+BFOE|2005|1|Plataforma|Razorback Developments
+BFOP|2005|1|Plataforma|Razorback Developments
+BFPJ|2004|1|Aventura|Open Sesame
+BFQE|2006|1|RPG|Sabarasa Entertainment
+BFSE|2003|1|Corrida|Full Fat
+BFSP||1|Corrida|Full Fat
+BFTJ|2004|4|Corrida|Suzak
+BFUE|2004|||
+BFVJ|2004|1|Coletânea|Culture Brain
+BFWP|2005|1|Coletânea|Vicarious Visions / Altron
+BFWX|2005|1|Coletânea|Vicarious Visions / Altron
+BFWY||1|Coletânea|Vicarious Visions / Altron
+BFWZ|2005|1|Coletânea|Vicarious Visions / Altron
+BFXE|2006|1|Aventura|Handheld Games
+BFYE|2006|2|Aventura|Collision Studios
+BFYP|2006|2|Aventura|Collision Studios
+BFZE|2004|4|Corrida|Suzak
+BFZJ|2003|4|Corrida|Suzak
+BFZP||4|Corrida|Suzak
+BG2J|2005|1|Coletânea|Konami
+BG3E|2004|2|RPG|Webfoot Technologies
+BG4J|2004|1|Briga de rua|Tom Create
+BG5E||1|Caça e pesca|Torus Games
+BG6E|2005|1|Tiro|Neko Entertainment
+BG6P||1|Tiro|Neko Entertainment
+BG7E|2006|4|Coletânea|FrontLine Studios
+BG8J|2005|4|Esportes|Kamui
+BG9E|2006|1|Plataforma|Lucky Jump
+BG9P||1|Plataforma|Lucky Jump
+BGAJ|2003|1|Estratégia|
+BGBJ|2004|1|Simulação|Wizard
+BGCE|2004|4|Briga de rua|Treasure
+BGCP||4|Briga de rua|Treasure
+BGDE|2003|1|RPG|Magic Pockets
+BGDP||1|RPG|Magic Pockets
+BGEE|2004|1|Briga de rua|Tom Create
+BGFJ|2003||RPG|
+BGGE||1|Tiro|Pipe Dream Interactive
+BGHJ|2004|1|Aventura|
+BGIJ|2004|||WinkySoft
+BGJJ|2004|1||WinkySoft
+BGKJ|2003|1|RPG|Konami Computer Entertainment ???
+BGMJ|2003|1|Aventura|Digital Kids
+BGNE|2004|2|Luta|Natsume
+BGNJ|2004|1|Estratégia|Dimps
+BGOE|2005|1|Plataforma|InterActive Vision Games
+BGOP||1|Plataforma|InterActive Vision Games
+BGPJ|2004|||Konami Computer Entertainment Japan
+BGQE|2006||Tiro|WXP
+BGSJ|2003|1|Estratégia|MTO
+BGTE|2004|1|Corrida|Digital Eclipse
+BGTP||1|Corrida|Digital Eclipse
+BGVE|2005|1|Plataforma|Torus Games
+BGWJ|2004|4|Estratégia|Intelligent Systems
+BGXJ|2005|1|Tiro|Treasure
+BGYJ|2004|2|Luta|
+BGZE|2005|1|Plataforma|Vicarious Visions
+BGZH||1|Plataforma|Vicarious Visions
+BGZI||1|Plataforma|Vicarious Visions
+BGZJ||1|Plataforma|Vicarious Visions
+BGZP||1|Plataforma|Vicarious Visions
+BGZS||1|Plataforma|Vicarious Visions
+BGZX||1|Plataforma|Vicarious Visions
+BH2J|2004|1|RPG|Tom Create
+BH4E|2005|1|Plataforma|
+BH4P||1|Plataforma|
+BH5D||1|Aventura|Vicarious Visions
+BH5E|2006|1|Aventura|Vicarious Visions
+BH5F|2006|1|Aventura|Vicarious Visions
+BH5H||1|Aventura|Vicarious Visions
+BH5I||1|Aventura|Vicarious Visions
+BH5P||1|Aventura|Vicarious Visions
+BH5S||1|Aventura|Vicarious Visions
+BH6J|2005|1|Quebra-cabeça|Arowana
+BH7E|2006|4|Esportes|Vicarious Visions
+BH7P||4|Esportes|Vicarious Visions
+BH8E|2005|2|Aventura|Magic Pockets
+BH9E|2005|2|Esportes|Vicarious Visions
+BH9P||2|Esportes|Vicarious Visions
+BH9X||2|Esportes|Vicarious Visions
+BHAJ|2004|1|Estratégia|
+BHBE|2007|1|Simulação|Sproing
+BHBP||1|Simulação|Sproing
+BHCJ|2003|1|Coletânea|Culture Brain
+BHDJ|2004|1|Estratégia|
+BHEE||2|Corrida|Razorback Developments
+BHFJ|2004|1|Coletânea|Culture Brain
+BHGE|2005|1|Tiro|Treasure
+BHGP||1|Tiro|Treasure
+BHHE|2005|1|Plataforma|Altron
+BHHJ|2005|1|Plataforma|Altron
+BHHP|2006|1|Plataforma|Altron
+BHJP|2005|1|Plataforma|Independent Arts
+BHLE|2005|2|RPG|Konami Computer Entertainment Japan
+BHME|2004|1|Plataforma|Artificial Mind & Movement
+BHMP||1|Plataforma|Artificial Mind & Movement
+BHNE|2006|1|Esportes|
+BHNP||1|Esportes|
+BHOF|2004|1|Esportes|Frontline Studios
+BHOP|2003|1|Esportes|Frontline Studios
+BHPE|2003|2|Esportes|Magic Pockets
+BHPJ|2003|2|Esportes|Magic Pockets
+BHQP||1|Plataforma|Program-Ace
+BHRJ|2004|1|RPG|Tom Create
+BHSJ|2003|1|Estratégia|Culture Brain
+BHTE|2004|1|Aventura|Griptonite Games
+BHTJ|2004|1|Aventura|Griptonite Games
+BHUE|2007|1|Simulação|Independent Arts
+BHUP||1|Simulação|Independent Arts
+BHVE|2006|1|RPG|Orbital Studios
+BHVP||1|RPG|Orbital Studios
+BHWE|2003|4|Corrida|Climax Group
+BHWP||4|Corrida|Climax Group
+BHXE|2006|1|Corrida|TwoFiveSix
+BHXP|2006|1|Corrida|TwoFiveSix
+BHYJ|2003|1||
+BHZE|2005|2|Corrida|
+BHZP||2|Corrida|
+BI2J|2004|1|Estratégia|
+BI3D||1|Plataforma|Vicarious Visions
+BI3E|2007|1|Plataforma|Vicarious Visions
+BI3F|2007|1|Plataforma|Vicarious Visions
+BI3I||1|Plataforma|Vicarious Visions
+BI3P||1|Plataforma|Vicarious Visions
+BI3S||1|Plataforma|Vicarious Visions
+BI4E|2007|2|Corrida|
+BI7E|2007|2|Coletânea|Helixe
+BIAE|2006|1|Aventura|Amaze Entertainment
+BIAP||1|Aventura|Amaze Entertainment
+BIBE|2005|4|Aventura|Alpine Studios
+BICD||1|Briga de rua|Helixe
+BICE||1|Briga de rua|Helixe
+BICI||1|Briga de rua|Helixe
+BICJ|2004|1|Briga de rua|Helixe
+BICS|2005|1|Briga de rua|Helixe
+BICX||1|Briga de rua|Helixe
+BIDD||1|Música|Hothouse Creations
+BIDE|2003|1|Música|Hothouse Creations
+BIDP||1|Música|Hothouse Creations
+BIEE|2006|1|Briga de rua|Full Fat
+BIHE|2006|1|Tiro|Amaze Entertainment
+BIHP||1|Tiro|Amaze Entertainment
+BIIC||1|Estratégia|Mitchell Corporation
+BIIE|2006|1|Estratégia|Mitchell Corporation
+BIIJ|2005|1|Estratégia|Mitchell Corporation
+BIIP||1|Estratégia|Mitchell Corporation
+BIJE|2006|1|Plataforma|Sonic Team
+BIKJ|2004|1|Simulação|MTO
+BILE|2005|1|RPG|Razorback Developments
+BILP||1|RPG|Razorback Developments
+BIME|2007|2|Ação|M2TO
+BIMP||2|Ação|M2TO
+BIMX||2|Ação|M2TO
+BIND||1|Coletânea|Vicarious Visions / Helixe
+BINP||1|Coletânea|Vicarious Visions / Helixe
+BINX||1|Coletânea|Vicarious Visions / Helixe
+BINY||1|Coletânea|Vicarious Visions / Helixe
+BINZ||1|Coletânea|Vicarious Visions / Helixe
+BIOE|2003|1|Aventura|Möbius Entertainment
+BIOP||1|Aventura|Möbius Entertainment
+BIPJ|2005|1|RPG|M2
+BIQE||1|Plataforma|Helixe
+BIQJ||1|Plataforma|Helixe
+BIQX||1|Plataforma|Helixe
+BIRK|2007||Plataforma|Daiwon C&A
+BISJ|2003|1|Simulação|
+BITJ|2004|1|RPG|Kamui
+BIVP|2006||Coletânea|Awesome Developments / Pocket Studios
+BIXJ|2006|2|Esportes|Parity Bit
+BIYE|2007|1|Tiro|GXB Interactive
+BJ2E|2007|1|Plataforma|Artificial Mind & Movement
+BJ3J|2004|1|Aventura|Rokumendo
+BJAP|2006|||
+BJBE||2|Tiro|Griptonite Games
+BJBJ|2004|2|Tiro|Griptonite Games
+BJCJ|2004|1|Coletânea|Jaleco
+BJDP|2006|1|Plataforma|Independent Arts
+BJHE|2006|1|Briga de rua|WayForward Technologies
+BJHP||1|Briga de rua|WayForward Technologies
+BJKE|2006|1|RPG|Orbital Media
+BJKP||1|RPG|Orbital Media
+BJLE|2003|2|Briga de rua|Full Fat
+BJNE||1|Plataforma|Helixe
+BJTE|2006|1|Plataforma|Sensory Sweep
+BJTP||1|Plataforma|Sensory Sweep
+BJUE|2003|1|Plataforma|Helixe
+BJUP|2004|1|Plataforma|Helixe
+BJUX|2004|1|Plataforma|Helixe
+BJWE||1|Plataforma|WayForward Technologies
+BJWX||1|Plataforma|WayForward Technologies
+BJXE|2007|1|Aventura|EA ???
+BJYE||1|Plataforma|Tantalus Media
+BJYF|2005|1|Plataforma|Tantalus Media
+BK2J|2003|2||
+BK3J|2003|1|Variado|Affect
+BK4J|2004|4|Ação|
+BK5J|2004|4|Estratégia|Jupiter
+BK6J|2005|||
+BK7E|2005|1|Plataforma|Skyworks Technologies
+BK7P||1|Plataforma|Skyworks Technologies
+BK8J|2005|1|Plataforma|Konami Computer Entertainment Japan
+BKAJ|2005|1|Simulação|Indieszero
+BKBJ|2004|2|RPG|
+BKCJ|2004|1||Inti Creates
+BKCS||1||Inti Creates
+BKDJ|2004|4|Plataforma|Vicarious Visions
+BKEJ|2005|1|Estratégia|
+BKFE|2007|1|Plataforma|Independent Arts / spielkind
+BKFX||1|Plataforma|Independent Arts / spielkind
+BKGJ|2003|1|Simulação|Culture Brain
+BKHE|2004|1|Tiro|Visual Impact
+BKHP||1|Tiro|Visual Impact
+BKIJ|2003|1|Simulação|
+BKJJ|2004||Corrida|Sunrise Interactive
+BKKJ|2003|1|Aventura|
+BKME|2004|1|Plataforma|Artificial Mind & Movement
+BKMJ|2005|1|Plataforma|Artificial Mind & Movement
+BKMP||1|Plataforma|Artificial Mind & Movement
+BKNE|2004|2|RPG|Razorback Developments
+BKNP||2|RPG|Razorback Developments
+BKOJ|2004|1|Ação|Suzak
+BKPJ|2004|1|Coletânea|Culture Brain
+BKQE|2005|1|Ação|Ubisoft ???
+BKQP||1|Ação|Ubisoft ???
+BKQX||1|Ação|Ubisoft ???
+BKRJ|2005|2|Quebra-cabeça|Creatures
+BKSJ|2004|1|Cartas|MTO
+BKTJ|2004|1|Tiro|Starfish
+BKTP|2005|1|Tiro|Starfish
+BKUJ|2004|1|RPG|Imagineer
+BKVJ|2004|1|RPG|Imagineer
+BKWE|2003|1|Quebra-cabeça|PopCap Games
+BKZE||1|Plataforma|Rare
+BKZI||1|Plataforma|Rare
+BKZS||1|Plataforma|Rare
+BKZX||1|Plataforma|Rare
+BL2E|2004|1|Plataforma|Artificial Mind & Movement
+BL3E|2005|1|Música|Climax Group
+BL4E|2005|||
+BL5P|||Coletânea|
+BL6E|2006|1|Aventura|Webfoot Technologies
+BL7E|2006|2|Ação|Amaze Entertainment
+BL7P||2|Ação|Amaze Entertainment
+BL8E|2006|1|Ação|Human Soft
+BL8P||1|Ação|Human Soft
+BL9E|2006|1|Simulação|Kritzelkratz
+BLAE|2005|2|Estratégia|Visual Impact
+BLAP|2005|2|Estratégia|Visual Impact
+BLAX|2005|2|Estratégia|Visual Impact
+BLBX||1|Coletânea|Vicarious Visions
+BLCE|2006|1|Aventura|
+BLCP||1|Aventura|
+BLDP||1|Coletânea|
+BLDS||1|Coletânea|
+BLEJ|2005|2|Variado|Alpha Unit
+BLFE|2005|1|Coletânea|Webfoot Technologies
+BLHE|2006|1|Plataforma|Altron
+BLHP||1|Plataforma|Altron
+BLIJ|2004|1||MTO
+BLJJ|2004|1|RPG|BEC
+BLJK||1|RPG|BEC
+BLKE|2003|1|Plataforma|Vicarious Visions
+BLKP|2003|1|Plataforma|Vicarious Visions
+BLME|2003|1|Plataforma|Digital Eclipse
+BLMP||1|Plataforma|Digital Eclipse
+BLNE|2005|1|Coletânea|
+BLNP|2006|1|Coletânea|
+BLOE|2006|1|Plataforma|Sirius Games
+BLOP||1|Plataforma|Sirius Games
+BLPD||1|Coletânea|Art / Vicarious Visions
+BLPF||1|Coletânea|Art / Vicarious Visions
+BLPI||1|Coletânea|Art / Vicarious Visions
+BLPP|2004|1|Coletânea|Art / Vicarious Visions
+BLPS||1|Coletânea|Art / Vicarious Visions
+BLQP|2005|2|Coletânea|Climax Group / Crawfish Intractive
+BLRE||2|RPG|Griptonite Games
+BLRJ||2|RPG|Griptonite Games
+BLSE||1|Plataforma|Climax Group
+BLSJ||1|Plataforma|Digital Eclipse
+BLSP||1|Plataforma|Climax Group
+BLTE||1|Plataforma|Warthog Games
+BLVJ|2005|1|RPG|BEC
+BLWE|2005|1|Ação|Griptonite Games
+BLWJ|2005|1|Ação|Griptonite Games
+BLXP|2004|2|Briga de rua|Velez & Dubail
+BLYD||1|Plataforma|Griptonite Games
+BLYE||1|Plataforma|Griptonite Games
+BLYI||1|Plataforma|Griptonite Games
+BLYX||1|Plataforma|Griptonite Games
+BM2J|2005|1|Tabuleiro|Hudson Soft
+BM3J|2003|2|Plataforma|Klein Computer Entertainment
+BM4J|2004|4|Tabuleiro|Jupiter
+BM5E|2004|1|Quebra-cabeça|Nintendo Software Technology
+BM5J|2004|1|Quebra-cabeça|Nintendo Software Technology
+BM5P||1|Quebra-cabeça|Nintendo Software Technology
+BM7E|2005|1|Plataforma|Vicarious Visions
+BM7P||1|Plataforma|Vicarious Visions
+BM7S||1|Plataforma|Vicarious Visions
+BM7X||1|Plataforma|Vicarious Visions
+BM7Y||1|Plataforma|Vicarious Visions
+BM8J|2003|1|Música|Konami
+BM9J|2005|1||Alpha Unit
+BMAJ|2003|3|Tabuleiro|
+BMBE|2004|2|Quebra-cabeça|Radius9
+BMCE||1|Corrida|Skyworks Technologies
+BMDE|2003|4|Esportes|Budcat
+BMEE|2003|1|Tiro|Möbius Entertainment
+BMEP||1|Tiro|Möbius Entertainment
+BMFE|2004|4|Esportes|Exient
+BMGD||4|Esportes|Camelot Software Planning
+BMGE|2004|4|Esportes|Camelot Software Planning
+BMGF|2004|4|Esportes|Camelot Software Planning
+BMGI||4|Esportes|Camelot Software Planning
+BMGJ|2004|4|Esportes|Camelot Software Planning
+BMGP||4|Esportes|Camelot Software Planning
+BMGS||4|Esportes|Camelot Software Planning
+BMGU||4|Esportes|Camelot Software Planning
+BMHE|2003|2|Tiro|Netherock
+BMHJ|2003|2|Tiro|Netherock
+BMIJ|2005|1|Aventura|Jupiter / Future Creates
+BMJJ|2003|1|Tabuleiro|MTO
+BMKJ|2005|2|Esportes|Tasuke
+BMLE|2003|1|Briga de rua|Digital Eclipse
+BMME|2003|1|Aventura|Artificial Mind & Movement
+BMMP|2003|1|Aventura|Artificial Mind & Movement
+BMNS||1||Bit Managers
+BMOJ|2003|1|Tabuleiro|Konami Computer Entertainment ???
+BMPJ|2003|1|Quebra-cabeça|
+BMQE|2005|2|Plataforma|Klein Computer Entertainment
+BMQP||2|Plataforma|Klein Computer Entertainment
+BMRJ|2003|||
+BMTE||4|Corrida|Tantalus Interactive
+BMUE||1|Plataforma|Altron
+BMUX||1|Plataforma|Altron
+BMVE|2004|1|Pinball|Fuse Games
+BMVJ|2004|1|Pinball|Fuse Games
+BMVP||1|Pinball|Fuse Games
+BMWJ|2004|1|Coletânea|Culture Brain
+BMXC||1|Ação|Nintendo R&D1
+BMXE|2004|1|Ação|Nintendo R&D1
+BMXJ|2004|1|Ação|Nintendo R&D1
+BMXP||1|Ação|Nintendo R&D1
+BMYJ|2003|1|Aventura|Jupiter
+BMZJ|2003|1|Quebra-cabeça|Buddiez
+BMZP|2005|1|Quebra-cabeça|Buddiez
+BN2E|2006|1|Luta|Tomy
+BN2J|2004|1|Luta|Tomy
+BN4J|2006|1|Coletânea|Marvelous Entertainment
+BN7E||1|Corrida|EA Canada
+BN9E||1|Ação|Gorilla Systems
+BNBE|2007|1|Simulação|Sensory Sweep
+BNBJ|2004|1|Simulação|Sensory Sweep
+BNCE||2|Plataforma|Tose
+BNCJ||2|Plataforma|Tose
+BNDE|2004|1|Plataforma|Vicarious Visions
+BNEE|2007|2|Coletânea|
+BNFE||2|Corrida|Pocketeers
+BNGJ|2005|1|RPG|Marvelous Entertainment
+BNJJ|2004|1|Coletânea|
+BNKE|2006|1|Plataforma|Lucky Jump
+BNKP||1|Plataforma|Lucky Jump
+BNLE|2007|1|Plataforma|Helixe
+BNLP|2007|1|Plataforma|Helixe
+BNLX|2007|1|Plataforma|Helixe
+BNLY|2007|1|Plataforma|Helixe
+BNMJ|2006||RPG|Natsume
+BNPE|2006|1|Ação|Frame Studios Interactive
+BNPP|2006|1|Ação|Frame Studios Interactive
+BNRJ|2004|1|RPG|Tose
+BNSE||4|Corrida|Pocketeers
+BNTE|2003|1|Briga de rua|Konami Computer Entertainment ???
+BNTP||1|Briga de rua|Konami Computer Entertainment ???
+BNUE|2005|1|Plataforma|Climax Group
+BNUP||1|Plataforma|Climax Group
+BNVE|2006|1|Plataforma|Halfbrick Studios
+BNVP||1|Plataforma|Halfbrick Studios
+BNWE||1|Corrida|EA ???
+BNYJ|2005|2||MTO
+BO2J|2005|||MTO
+BO3J|2003|4|Aventura|
+BO5J|2005|2|Aventura|Culture Brain
+BO8K||1|Esportes|
+BOAE|2006|1|Plataforma|Ubisoft ???
+BOAP||1|Plataforma|Ubisoft Montreal
+BOAX||1|Plataforma|Ubisoft ???
+BOBJ|2003|2|RPG|Rokumendo
+BOCE||4|Simulação|Griptonite Games
+BOCJ|2004|4|Simulação|Griptonite Games
+BODD||1|Aventura|Art Co.
+BODE||1|Aventura|Art Co.
+BOFD|||Pinball|
+BOJJ|2003|1||MTO
+BOMJ|2003|4|Coletânea|Hudson Soft
+BONE|2005||Plataforma|
+BOPJ|2004|1|Coletânea|
+BOSJ|2004|2|Aventura|
+BOVJ|2005|1|RPG|Bandai
+BOXP|2004|1|Luta|Gamezlab
+BOZE|2003|1|Plataforma|Raylight Studios
+BP3J|2004|1|Aventura|F&C
+BP4P|2004|1|Esportes|
+BP5P|2005|1|Ação|Tuna Technologies
+BP6J|2003|2|Esportes|Diamond Head
+BP7J|2004|2|Esportes|
+BP8E|2005|1|Pinball|Human Soft
+BP8P|2005|1|Pinball|Human Soft
+BP9E|2004|2|Cassino|Sensory Sweep
+BP9P|2005|2|Cassino|Sensory Sweep
+BPAE|2004|1|Plataforma|Full Fat
+BPAP||1|Plataforma|Full Fat
+BPBJ|2004|1||Intense
+BPCE|2004|4|Ação|Full Fat
+BPCP||4|Ação|Full Fat
+BPDJ|2003|4|RPG|Will
+BPED||5|RPG|Game Freak
+BPEE|2005|5|RPG|Game Freak
+BPEF||5|RPG|Game Freak
+BPEI||5|RPG|Game Freak
+BPEJ|2004|5|RPG|Game Freak
+BPES||5|RPG|Game Freak
+BPFJ||1|Quebra-cabeça|Sonic Team
+BPFP||1|Quebra-cabeça|Sonic Team
+BPGD||5|RPG|Game Freak
+BPGE|2004|5|RPG|Game Freak
+BPGF|2004|5|RPG|Game Freak
+BPGI||5|RPG|Game Freak
+BPGJ|2004|5|RPG|Game Freak
+BPGS||5|RPG|Game Freak
+BPHE|2004|1|Plataforma|Torus Games
+BPHF|2004|1|Plataforma|Torus Games
+BPHP||1|Plataforma|Torus Games
+BPIE||1|Quebra-cabeça|Rare
+BPJE|2006||Educativo|Pocket Direct
+BPKP||4|Corrida|Apex Designs
+BPLE|2004|8|Esportes|Awesome Productions
+BPMP|2003|1|Esportes|Tuna Technologies
+BPNJ|2003|1|Estratégia|
+BPOE||1|Aventura|Natsume
+BPOX|2004|1|Aventura|Natsume
+BPPE|2003|2|Pinball|Jupiter
+BPPJ|2003|2|Pinball|Jupiter
+BPPP|2003|2|Pinball|Jupiter
+BPQJ|2004|2|Aventura|
+BPRD||5|RPG|Game Freak
+BPRE|2004|5|RPG|Game Freak
+BPRF||5|RPG|Game Freak
+BPRI||5|RPG|Game Freak
+BPRJ|2004|5|RPG|Game Freak
+BPRS||5|RPG|Game Freak
+BPSJ|2003|1|Quebra-cabeça|AI
+BPTE|2003|1|Simulação|Saffire
+BPTP||1|Simulação|Saffire
+BPUE|2006|1|Coletânea|Helixe / Altron
+BPUF||1|Coletânea|Helixe / Altron
+BPUP||1|Coletânea|Helixe / Altron
+BPUS||1|Coletânea|Helixe / Altron
+BPVP||1|Simulação|Independent Arts
+BPVX|2005|1|Simulação|Independent Arts
+BPVY||1|Simulação|Independent Arts
+BPWE|2003|1|Aventura|Natsume
+BPWP||1|Aventura|Natsume
+BPXE||1|Aventura|Tantalus Interactive
+BPYE|2003|1|Plataforma|Ubisoft Montreal
+BPYP|2003|1|Plataforma|Ubisoft Montreal
+BPZJ|2003|2|Quebra-cabeça|Frame Studios
+BQ3E|2006|1|Plataforma|Visual Impact
+BQ3P||1|Plataforma|Visual Impact
+BQ4E|2006|1|Plataforma|WayForward Technologies
+BQ4P|2006|1|Plataforma|WayForward Technologies
+BQ7E|2006|1|Tiro|Artificial Mind & Movement
+BQ7P|2006|1|Tiro|Artificial Mind & Movement
+BQ7X|2006|1|Tiro|Artificial Mind & Movement
+BQ9Q|||Aventura|Krea Medie
+BQAJ|2005|1|Aventura|BEC
+BQBJ|2005|1||Culture Brain
+BQCE|2007|4|Plataforma|Amaze Entertainment
+BQCP|2007|4|Plataforma|Amaze Entertainment
+BQDE||1|Corrida|Skyworks Technologies
+BQJE||4|Corrida|Razorback Developments / Climax Group
+BQKJ|2005|1||Culture Brain
+BQLE|2006|1|Quebra-cabeça|Skyworks Technologies
+BQLP|2006|1|Quebra-cabeça|Skyworks Technologies
+BQMJ|2004|1|Coletânea|Culture Brain
+BQNE|2006|1|Aventura|Human Soft
+BQNP||1|Aventura|Human Soft
+BQPE|2005|2|Plataforma|Artificial Mind & Movement
+BQQE|2005|1|Plataforma|WayForward Technologies
+BQQX||1|Plataforma|WayForward Technologies
+BQSJ|2005|1||Culture Brain
+BQTF|2006|1|Variado|Independent Arts
+BQTP||1|Simulação|Independent Arts
+BQTX||1|Simulação|Independent Arts
+BQVE|2007|1|Simulação|Independent Arts
+BQVP||1|Simulação|Independent Arts
+BQVX||1|Simulação|Independent Arts
+BQWE|||Aventura|Gorilla Systems
+BQXE||1|Quebra-cabeça|EA ???
+BQYD||1|Tiro|Altron
+BQYE|2006|1|Tiro|Altron
+BQZE|2006|1|Aventura|Halfbrick Studios
+BQZP||1|Aventura|Halfbrick Studios
+BR2E|2005|2|Estratégia|Namco
+BR3E|2003|1|Tiro|Raylight Studios
+BR3P|2004|1|Tiro|Raylight Studios
+BR4J|2004|2|RPG|Capcom Production Studio 2
+BR5E|2006|2|Estratégia|Capcom Production Studio 2
+BR5J|2005|2|Estratégia|Capcom Production Studio 2
+BR5P||2|Estratégia|Capcom Production Studio 2
+BR6E|2006|1|RPG|Capcom Production Studio 2
+BR6J|2005|1|RPG|Capcom Production Studio 2
+BR6P||1|RPG|Capcom Production Studio 2
+BR7E|2005|1|Luta|Full Fat
+BR7P|2005|1|Luta|Full Fat
+BR8E||1|Plataforma|Magic Pockets
+BR9J|2005|1||Imagineer
+BRAE|2005|4|Corrida|Orbital Media
+BRAP|2004|4|Corrida|Orbital Media
+BRBE|2005|2|Estratégia|Capcom Production Studio 2
+BRBJ|2004|2|Estratégia|Capcom Production Studio 2
+BRBP||2|Estratégia|Capcom Production Studio 2
+BRDE||1|Briga de rua|Natsume
+BRDX||1|Briga de rua|Natsume
+BRDY||1|Briga de rua|Natsume
+BREE|2005|1|RPG|Sting Entertainment
+BREJ|2004|1|RPG|Sting Entertainment
+BRFE||1|Caça e pesca|Torus Games
+BRGE||1|RPG|Sensory Sweep
+BRHE|2007|1|Plataforma|Climax Group
+BRHP||1|Plataforma|Climax Group
+BRIJ|2006|1||J.P. Room
+BRKE|2005|2|RPG|Capcom Production Studio 2
+BRKJ|2005|2|RPG|Capcom Production Studio 2
+BRKP||2|RPG|Capcom Production Studio 2
+BRLE|2005|2|Estratégia|Codo Games
+BRLP||2|Estratégia|Codo Games
+BRME|2005|4|Luta|Konami Computer Entertainment ???
+BRNJ|2004|1|Aventura|
+BROP|2007|2|Ação|Neko Entertainment
+BRPJ|2004|1||Alpha Unit
+BRQE|2005|2|Coletânea|Skyworks Technologies
+BRQP||2|Coletânea|Skyworks Technologies
+BRRD||1|Ação|Altron
+BRRE||1|Ação|Altron
+BRRF|2005|1|Ação|Altron
+BRRS||1|Ação|Altron
+BRSF||1|Coletânea|Magellan Interactive / Climax Group
+BRSP||1|Coletânea|Magellan Interactive / Climax Group
+BRTE|2005|1|Aventura|Amaze Entertainment
+BRTJ||1|Aventura|Amaze Entertainment
+BRTP||1|Aventura|Amaze Entertainment
+BRVE|2004|1|Plataforma|Vicarious Visions
+BRWF||1|Corrida|NAPS Team
+BRWP|2005|1|Corrida|NAPS Team
+BRXJ|2004|1|RPG|Ganbarion
+BRYE|2003|2|Plataforma|Ubisoft ???
+BRYP|2005|2|Plataforma|Ubisoft ???
+BRZD||1|Coletânea|Natsume / Vicarious Visions / Engine Software
+BRZE||1|Coletânea|Natsume / Vicarious Visions / Engine Software
+BRZF||1|Coletânea|Natsume / Vicarious Visions / Engine Software
+BRZP||1|Coletânea|Natsume / Vicarious Visions / Engine Software
+BS3J|2003|4|Tabuleiro|Access
+BS4J|2003|||
+BS5J|2003|||
+BS6E|2004|2|Esportes|Full Fat
+BS7E|2005|1|Coletânea|Vicarious Visions
+BS7P||1|Coletânea|Vicarious Visions
+BS8J|2004|1|Plataforma|Vicarious Visions
+BSAJ|2004|||
+BSBE|2004|4|Ação|Sonic Team
+BSBJ|2003|4|Ação|Sonic Team
+BSBP||4|Ação|Sonic Team
+BSDE|2004|1|Ação|Light & Shadow Production
+BSDP||1|Ação|Light & Shadow Production
+BSEE||1|Aventura|Vicarious Visions
+BSEX||1|Aventura|Vicarious Visions
+BSFJ|2004|||
+BSGJ|2004|4|Tabuleiro|Arioka
+BSHJ|2003|1|Quebra-cabeça|
+BSIE||1|Plataforma|Vicarious Visions
+BSIX|2004|1|Plataforma|Vicarious Visions
+BSKE|2006|1|RPG|Flight Plan
+BSKJ|2004|1|RPG|Flight Plan
+BSLE|2004|1|Aventura|Ubisoft ???
+BSLP|2004|1|Aventura|Ubisoft ???
+BSME|2004|1|Tiro|Noise Factory
+BSMJ|2004|1|Tiro|Noise Factory
+BSMP||1|Tiro|Noise Factory
+BSNE|2004|1|Plataforma|WayForward Technologies
+BSNX|2005|1|Plataforma|WayForward Technologies
+BSOE|2004|1|RPG|Konami Computer Entertainment Japan
+BSOP||1|RPG|Konami Computer Entertainment Japan
+BSPE||1|Plataforma|Digital Eclipse
+BSPI||1|Plataforma|Digital Eclipse
+BSPX||1|Plataforma|Digital Eclipse
+BSQE|2003|1|Plataforma|Vicarious Visions
+BSQP||1|Plataforma|Vicarious Visions
+BSRE||1|Esportes|Inferno-games
+BSSE|2003|1|Casual|Vicarious Visions
+BSTE|2004|1|Plataforma|Vicarious Visions
+BSTP||1|Plataforma|Vicarious Visions
+BSUE||4|Plataforma|Vicarious Visions
+BSUI||4|Plataforma|Vicarious Visions
+BSUX||4|Plataforma|Vicarious Visions
+BSVE|2004|2|Corrida|Raylight Studios
+BSVP||2|Corrida|Raylight Studios
+BSWE|2003|1|Tiro|Pocket Studios
+BSWP||1|Tiro|Pocket Studios
+BSXE||2|Esportes|Visual Impact
+BSYJ|2004|1||
+BSZP|2005|1|Coletânea|Vicarious Visions
+BSZX|2005|1|Coletânea|Vicarious Visions
+BT2E|2004|4|Briga de rua|Konami Computer Entertainment ???
+BT2P||4|Briga de rua|Konami Computer Entertainment ???
+BT3J|2005|1|Aventura|Workjam
+BT4E|2005|2|Briga de rua|Webfoot Technologies
+BT5F||1|Coletânea|3D Lights / DREAM ON STUDIO
+BT6E|2005|1|Casual|Powerhead Games
+BT6P||1|Casual|Powerhead Games
+BT6X||1|Casual|Powerhead Games
+BT6Y||1|Casual|Powerhead Games
+BT7E|2006||Simulação|Webfoot Technologies
+BT8E||4|Briga de rua|Konami Computer Entertainment ???
+BT8P||4|Briga de rua|Konami Computer Entertainment ???
+BT9E|2004|1|Plataforma|Helixe
+BT9X||1|Plataforma|Helixe
+BTAE|2004|1|Plataforma|Treasure / Hitmaker
+BTAJ|2003|1|Plataforma|Treasure / Hitmaker
+BTAP|2005|1|Plataforma|Treasure / Hitmaker
+BTBE||1|Aventura|Saffire Corporation
+BTCF|2004|2|Casual|Dream On Studio
+BTDE|2005|1|Simulação|
+BTDJ|2004|1|Simulação|
+BTFJ|2004|1|Estratégia|Marvelous Entertainment
+BTGE|2003|2|Corrida|Tantalus
+BTGP||2|Corrida|Tantalus
+BTGX||2|Corrida|Tantalus
+BTHE|2004|1|Corrida|Pronto Games
+BTIJ|2004|1|Aventura|
+BTJE|2006|2|Quebra-cabeça|
+BTJP|2006|2|Quebra-cabeça|
+BTLJ|2005|4|Tabuleiro|Kouyousha
+BTME|2005|4|Esportes|Camelot Software Planning
+BTMJ|2005|4|Esportes|Camelot Software Planning
+BTMP|2005|4|Esportes|Camelot Software Planning
+BTNE|2004|4|Aventura|Digital Eclipse
+BTNP||4|Aventura|Digital Eclipse
+BTOE|||Esportes|Vicarious Visions
+BTPE|2004|4|Esportes|Pronto Games
+BTQJ|2003|1|Aventura|
+BTRE|2006|1|Simulação|Vivarium
+BTRJ||1|Simulação|Vivarium
+BTTJ|2003|4|Quebra-cabeça|
+BTUE|2005|1|Plataforma|Mistic Software
+BTUP||1|Plataforma|Mistic Software
+BTVE|2005|1|Plataforma|Krome Studios
+BTWE||4|Esportes|Backbone Emeryville
+BTYE||1|Plataforma|Krome Studios
+BTZE|2005|1|Corrida|David A. Palmer Productions
+BTZP|2006|1|Corrida|David A. Palmer Productions
+BU2E|||Coletânea|Vicarious Visions / Altron
+BU4E|2006|1|Aventura|WayForward Technologies
+BU5E|2006|1|Cartas|Black Lantern Studios
+BU5P||1|Cartas|Black Lantern Studios
+BU6J|2004|2|Luta|Jorudan
+BUAE|2005|2|Quebra-cabeça|Telegames
+BUCE|2004|2|Cartas|Cosmigo
+BUDJ|2005|2|Luta|
+BUEE|2005|1|Plataforma|Altron
+BUEP||1|Plataforma|Altron
+BUEX||1|Plataforma|Altron
+BUFE|2006|2|Coletânea|Webfoot Technologies
+BUHJ|2006|||
+BUIE|2007|1|Quebra-cabeça|Black Lantern Studios
+BUIP|2007|1|Quebra-cabeça|Black Lantern Studios
+BUJE|2007|1|Plataforma|Firemint
+BUJX||1|Plataforma|Firemint
+BULE|2005|1|Plataforma|
+BULP||1|Plataforma|
+BULX||1|Plataforma|
+BUME|2004|1|Tabuleiro|
+BUMP||1|Tabuleiro|
+BUOE|2006|1|Quebra-cabeça|Success
+BUOJ|2006|1|Quebra-cabeça|Success
+BUOP||1|Quebra-cabeça|Success
+BUQE|2006|4|Coletânea|Black Lantern Studios
+BUQP||4|Coletânea|Black Lantern Studios
+BURE|2006|1|Simulação|Independent Arts
+BUSE|2003|1|Tabuleiro|Handheld Games
+BUTJ|2004|1|Simulação|Rocket Company
+BUUJ|2007|||
+BUVJ|2006|1||
+BUWE|2004|2|Esportes|Sproing
+BUYE|2006|1|Aventura|Artificial Mind & Movement
+BUYP||1|Aventura|Artificial Mind & Movement
+BUZE|2005|1|Ação|Telegames
+BVAJ|2006|1|Quebra-cabeça|Skip
+BVBJ|2006|1|Quebra-cabeça|Skip
+BVCJ|2006|||Skip
+BVDJ|2006|||
+BVEJ|2006|||Skip
+BVGJ|2006|||Skip
+BVHJ|2006|2||Q-Games
+BW2E|2005|2|Coletânea|Monkeystone Games / One Man Band / DC Studios
+BW2P||2|Coletânea|Monkeystone Games
+BW3J||2|Coletânea|Sonic Team / Dimps
+BW3P||2|Coletânea|Dimps / Sonic Team
+BW4J|2006|2|Coletânea|Sonic Team / Dimps
+BW4P|2005|2|Coletânea|Dimps / Sonic Team
+BW5E|2005|2|Coletânea|Dimps / Sonic Team / Jupiter
+BW5P||2|Coletânea|Dimps / Sonic Team / Jupiter
+BW6J|2006|2|Coletânea|Sonic Team / Jupiter
+BW6P|2005|2|Coletânea|Sonic Team / Jupiter
+BW7P||2|Coletânea|Sonic Team
+BW8P||2|Coletânea|Sonic Team / Jupiter / Wow Entertainment
+BW9P||2|Coletânea|Wow Entertainment / Sonic Team
+BWAJ|2003|1|Estratégia|
+BWBD||1|Coletânea|
+BWBF||1|Coletânea|
+BWBI||1|Coletânea|
+BWBP|2005|1|Coletânea|
+BWBS||1|Coletânea|
+BWCE||1|Coletânea|Pipe Dream Interactive / Skyworks Technologies
+BWCP||1|Coletânea|
+BWDJ|2003|1|Simulação|
+BWEE|2005|1|Tiro|DC Studios
+BWFJ|2004|1|Aventura|
+BWHE|2005|1|Aventura|Phoenix Studio
+BWHP||1|Aventura|Phoenix Studio
+BWIE|2005|4|Aventura|Rainbow S.p.A.
+BWIP||4|Aventura|Rainbow S.p.A.
+BWJP|2005|1|Perguntas|Hothouse Creations
+BWKJ|2004|2|Quebra-cabeça|
+BWLE||1|Aventura|Climax Group
+BWMJ|2003|1|Aventura|Culture Brain
+BWNJ|2004|1|Coletânea|Culture Brain
+BWOP|||Cassino|Backbone Emeryville
+BWPJ|2004|1|Ação|Jupiter / Future Creates
+BWQE|2005|1|Coletânea|
+BWQP|2006|1|Coletânea|
+BWRE||1|Tiro|NeoPong Software
+BWSE|2005|2|RPG|Konami Computer Entertainment Japan
+BWTP|2005|1|Plataforma|Climax Group
+BWUD||||Kiddinx
+BWVE|2006|1|Aventura|Powerhead Games
+BWVP|2006|1|Aventura|Powerhead Games
+BWWE||4|Esportes|Natsume
+BWXJ|2004|1|Aventura|
+BWYP||1|Esportes|Independent Arts
+BX2E||1|Ação|Vicarious Visions
+BX3P|2005|||
+BX4E||2|Coletânea|Vicarious Visions
+BX5E|2006|1|Coletânea|Ubisoft ???
+BX5P||1|Coletânea|Ubisoft ???
+BX6E|2005|1|Coletânea|Vicarious Visions / Helixe
+BXAE|2005|1|Cassino|Skyworks Technologies
+BXCE|2007|4|Coletânea|Gravity-i
+BXFD||1|Aventura|Barking Lizard Technologies
+BXFE|2006|1|Aventura|Barking Lizard Technologies
+BXFP||1|Aventura|Barking Lizard Technologies
+BXGE|2006|||
+BXHE|2006|1||Vicarious Visions
+BXHP||1||Vicarious Visions
+BXKE|2006|1|Coletânea|Konami Computer Entertainment Tokyo
+BXKP|2006|1|Coletânea|Konami Computer Entertainment Tokyo
+BXME|2004|1|Corrida|DC Studios
+BXPE|2006|1|Aventura|Black Lantern Studios
+BXSE|2006||Esportes|
+BXSP|2006||Esportes|
+BXUE|2007|2|Esportes|Ubisoft ???
+BXUP||2|Esportes|Ubisoft ???
+BXUX||2|Esportes|Ubisoft ???
+BXWD|2007|||Kiddinx
+BY2E|2006|||
+BY2P|2006|||
+BY3J||2|Cartas|Konami Computer Entertainment Japan
+BY6E|2006|2|Cartas|Konami Computer Entertainment ???
+BY6J||2|Cartas|Konami Computer Entertainment ???
+BY6P|2006|2|Cartas|Konami Computer Entertainment ???
+BY7E|2005|2|Cartas|Konami Computer Entertainment ???
+BYAE|2007|1|Simulação|Skyworks Technologies
+BYDE|2004|4|Tabuleiro|Konami Computer Entertainment ???
+BYDP||4|Tabuleiro|Konami Computer Entertainment ???
+BYFE|2005|2|Esportes|
+BYGE|2006|1|Cartas|Konami Computer Entertainment ???
+BYGJ||1|Cartas|Konami Computer Entertainment ???
+BYGP|2006|1|Cartas|Konami Computer Entertainment ???
+BYHE|2003|2|Esportes|Mistic Software
+BYIJ||2|Cartas|Konami Computer Entertainment ???
+BYLP|2005|1|Plataforma|Mistic Software
+BYME|2006|1|Corrida|Apex Designs
+BYMP|2006|1|Corrida|Apex Designs
+BYOP|2005|2|Cartas|Konami Computer Entertainment ???
+BYPP||1|Simulação|Kritzelkratz
+BYPX|2005|1|Simulação|Kritzelkratz
+BYPY||1|Simulação|Kritzelkratz
+BYSJ|2004|4|Tabuleiro|Konami Computer Entertainment ???
+BYWE|2004|2|Cartas|Konami Computer Entertainment Japan
+BYWP|2004|2|Cartas|Konami Computer Entertainment Japan
+BYXE|2007||Simulação|Humagade
+BYYE|2003|1|RPG|Sensory Sweep
+BYYP|2005|1|RPG|Sensory Sweep
+BZ2J|2004|1|Aventura|Rokumendo
+BZ3E|2004|1|Plataforma|Inti Creates
+BZ3J|2004|1|Plataforma|Inti Creates
+BZ3P|2004|1|Plataforma|Inti Creates
+BZ4E|2005|1|RPG|Tose
+BZ4J|2005|1|RPG|Tose
+BZ4P||1|RPG|Tose
+BZ5E|2006|1|RPG|Square Enix
+BZ5J|2006|1|RPG|Square Enix
+BZ5P|2007|1|RPG|Square Enix
+BZ6E|2007|1|RPG|Tose
+BZ6J|2006|1|RPG|Tose
+BZ6P|2007|1|RPG|Tose
+BZCE|2006|1|Aventura|Artificial Mind & Movement
+BZDJ|2003|1|Aventura|Rokumendo
+BZFJ|2004|2|RPG|Amedio
+BZGJ|2004|1|Aventura|Rokumendo
+BZIE||2|Casual|Altron
+BZIJ||2|Casual|Altron
+BZIX||2|Casual|Altron
+BZIY||2|Casual|Altron
+BZME|2005|1|RPG|Flagship
+BZMJ|2004|1|RPG|Flagship
+BZMP||1|RPG|Flagship
+BZNE|2006|2|Estratégia|Gravity-i
+BZOJ|2004|1|Aventura|Fuuki
+BZPE||2|Coletânea|Tose
+BZPJ|2005|2|Coletânea|Intelligent Systems
+BZPP|2005|2|Coletânea|Tose
+BZRE|2007|2|Plataforma|Artificial Mind & Movement
+BZSE|2005|1|Plataforma|Artificial Mind & Movement
+BZTE|2006|1|Aventura|DC Studios
+BZUE|2006|1|Ação|Artificial Mind & Movement
+BZWJ|2006|1|Tabuleiro|Culture Brain
+BZXE|2007||Plataforma|Altron
+BZYE||1|Aventura|Barking Lizards Technologies
+FADE|2004|1|Ação|Konami
+FADJ|2004|1|Ação|Konami
+FADP|2005|1|Ação|Konami Computer Entertainment ???
+FBFJ|2004|2|Ação|Nintendo R&D1
+FBME|2004|1|Ação|Hudson Soft
+FBMJ|2004|1|Ação|Hudson Soft
+FCLJ|2004|2|Ação|Nintendo R&D1
+FDDJ||2|Ação|Namco
+FDKE|2004|2|Plataforma|Nintendo R&D2
+FDKJ||2|Plataforma|Nintendo R&D2
+FDME|2004|2|Quebra-cabeça|Nintendo R&D1
+FDMJ|2004|2|Quebra-cabeça|Nintendo R&D1
+FEBE|2004|1|Corrida|Nintendo R&D4
+FEBJ||1|Corrida|Nintendo R&D4
+FFMJ|2004|1|RPG|Nintendo R&D4 / Pax Softnica
+FGGJ|2004|1|Ação|Konami
+FGZJ|2004||Ação|Game Studio
+FICE|2004|2|Plataforma|Nintendo R&D1
+FICJ||2|Plataforma|Nintendo R&D1
+FLBE|2004|1|RPG|Nintendo R&D4
+FLBJ||1|RPG|Nintendo R&D4
+FM2J||4|Plataforma|Nintendo R&D4
+FMBJ||2|Plataforma|Nintendo R&D1 / Intelligent Systems
+FMKJ|2004|2|Ação|Micronics
+FMPJ||1|Plataforma|Namco
+FMRE|2005|1|Ação|Nintendo R&D1
+FMRJ|2004|1|Ação|Nintendo R&D1 / Intelligent Systems
+FNMJ|2004|1|Ação|Nintendo R&D4 / TRY
+FP7E|2007|2|Ação|Namco
+FPMJ|2004|2|Ação|Namco
+FPTJ|2004|1|Ação|Nintendo R&D1 / Tose
+FSDJ|2004|2|Estratégia|Human Entertainment
+FSME||2|Ação|Nintendo R&D4
+FSMJ||2|Ação|Nintendo R&D4
+FSOJ||1|Tiro|Hudson Soft
+FSRJ|2004||Estratégia|WinkySoft
+FTBJ|2004|1||Hudson Soft
+FTKJ|2004|1|Aventura|Nintendo R&D1 / Tose
+FTUJ|2004|1|Aventura|Nintendo R&D1
+FTWJ||1|Tiro|Konami
+FWCJ||1|Plataforma|Nintendo R&D1
+FXVE|2004|2|Tiro|Namco
+FXVJ||2|Tiro|Namco
+FZLE|2004|1|RPG|Nintendo R&D4
+FZLJ|2004|1|RPG|Nintendo R&D4
+KHPJ|2002|2|Quebra-cabeça|Nintendo SPD
+KYGE|2005|1|Plataforma|Artoon
+KYGJ||1|Plataforma|Artoon
+KYGP|2005|1|Plataforma|Artoon
+RARE||1|Briga de rua|Rare
+RZWE|2005|1|Casual|Nintendo SPD Production Group No. 1 / Intelligent Systems
+RZWJ||1|Casual|Nintendo SPD Production Group No. 1 / Intelligent Systems
+U32E|2004|4|Plataforma|Konami Computer Entertainment Japan
+U32J|2004|4|Plataforma|Konami Computer Entertainment Japan
+U32P||4|Plataforma|Konami Computer Entertainment Japan
+U33J|2005|2|RPG|Kojima Productions
+U3IE|2003|4|Plataforma|Konami Computer Entertainment Japan
+U3IJ|2003|4|Plataforma|Konami Computer Entertainment Japan
+U3IP||4|Plataforma|Konami Computer Entertainment Japan
+V49E|2006|1|Plataforma|Game Freak
+V49J|2005|1|Plataforma|Game Freak
+V49P||1|Plataforma|Game Freak
+XXXE|2004|1|RPG|PM Studios

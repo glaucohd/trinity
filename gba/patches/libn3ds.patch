@@ -1,0 +1,244 @@
+diff --git a/include/arm11/drivers/lgycap.h b/include/arm11/drivers/lgycap.h
+index 7859c4b..146f116 100644
+--- a/include/arm11/drivers/lgycap.h
++++ b/include/arm11/drivers/lgycap.h
+@@ -170,6 +170,18 @@ KRes LGYCAP_captureFrameUnscaled(const LgyCapDev dev);
+  */
+ void LGYCAP_start(const LgyCapDev dev);
+ 
++/**
++ * @brief      Changes the size of the captured frames while running. The scaler matrix of LGYCAP_init() is kept.
++ *
++ * @param[in]  dev    The LgyCap device.
++ * @param[in]  w      The output width.
++ * @param[in]  h      The output height.
++ * @param[in]  scale  Use the hardware scaler.
++ *
++ * @return     False if the size is not possible. Capture is stopped in both cases and must be restarted by the caller.
++ */
++bool LGYCAP_resize(const LgyCapDev dev, const u16 w, const u16 h, const bool scale);
++
+ #ifdef __cplusplus
+ } // extern "C"
+ #endif
+\ No newline at end of file
+diff --git a/include/arm9/save_file.h b/include/arm9/save_file.h
+new file mode 100644
+index 0000000..9e6ce63
+--- /dev/null
++++ b/include/arm9/save_file.h
+@@ -0,0 +1,113 @@
++#pragma once
++
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Added by Trinity. Included by lgy9.c only; tested on the host by gba/tests/save_file_test.c.
++// Needs fs.h, fsutil.h and util.h before it.
++
++// Trinity: a save is written beside the old one, read back, and only then takes its place.
++// The previous save stays as ".trinity-bak". The names are ours alone: a ".bak" the player made is never touched.
++#define SAVE_TMP       ".trinity-tmp"
++#define SAVE_BAK       ".trinity-bak"
++// A save of another size came from elsewhere, or from a wrong guess: the first one is kept for good.
++#define SAVE_OLD       ".trinity-old"
++#define SAVE_SIDE_LEN  (512 + sizeof(SAVE_BAK))
++
++static void savePathWith(char out[SAVE_SIDE_LEN], const char *const path, const char *const suffix)
++{
++	safeStrcpy(out, path, 512);
++	strcat(out, suffix);
++}
++
++static Result compareFile(const char *const path, const u8 *data, u32 size)
++{
++	static u8 buf[0x1000];
++	FHandle f;
++	Result res = fOpen(&f, path, FA_OPEN_EXISTING | FA_READ);
++	if(res != RES_OK) return res;
++
++	while(size > 0)
++	{
++		const u32 chunk = (size < sizeof(buf) ? size : sizeof(buf));
++		u32 got = 0;
++		res = fRead(f, buf, chunk, &got);
++		if(res == RES_OK && (got != chunk || memcmp(buf, data, chunk) != 0)) res = RES_FR_DISK_ERR;
++		if(res != RES_OK) break;
++		data += chunk;
++		size -= chunk;
++	}
++
++	fClose(f);
++	return res;
++}
++
++static Result unlinkIfPresent(const char *const path)
++{
++	const Result res = fUnlink(path);
++	return (res == RES_FR_NO_FILE ? RES_OK : res);
++}
++
++static Result writeSave(const char *const path, const void *const save, const u32 size)
++{
++	static char tmp[SAVE_SIDE_LEN], bak[SAVE_SIDE_LEN];
++	savePathWith(tmp, path, SAVE_TMP);
++	savePathWith(bak, path, SAVE_BAK);
++
++	Result res = unlinkIfPresent(tmp);
++	if(res == RES_OK) res = fsQuickWrite(tmp, save, size);
++	if(res == RES_OK) res = compareFile(tmp, (const u8*)save, size);
++	if(res != RES_OK)
++	{
++		fUnlink(tmp);
++		return res; // The old save was not touched.
++	}
++
++	FILINFO fi;
++	res = fStat(path, &fi);
++	if(res == RES_OK)
++	{
++		if(fi.fsize != size)
++		{
++			static char old[SAVE_SIDE_LEN];
++			savePathWith(old, path, SAVE_OLD);
++			res = fStat(old, &fi);
++			if(res == RES_FR_NO_FILE) strcpy(bak, old);
++			else if(res != RES_OK) return res;
++		}
++		res = unlinkIfPresent(bak);
++		if(res == RES_OK) res = fRename(path, bak);
++		if(res != RES_OK) return res;
++	}
++	else if(res != RES_FR_NO_FILE) return res;
++	const bool hadSave = (res == RES_OK);
++
++	res = fRename(tmp, path);
++	if(res != RES_OK && hadSave) fRename(bak, path);
++	return res;
++}
++
++// For a missing save: the console lost power, or the card failed, between the two renames above. The new save was
++// already checked, so it is preferred; otherwise the previous one comes back. RES_FR_NO_FILE means there never was one.
++// Any other error must stop the game from starting with an empty save.
++static Result recoverSave(const char *const path, const u32 size)
++{
++	static char tmp[SAVE_SIDE_LEN], bak[SAVE_SIDE_LEN];
++	savePathWith(tmp, path, SAVE_TMP);
++	savePathWith(bak, path, SAVE_BAK);
++
++	FILINFO fi;
++	Result res = fStat(bak, &fi);
++	if(res != RES_OK && res != RES_FR_NO_FILE) return res;
++	const bool hadBak = (res == RES_OK);
++	if(!hadBak)
++	{
++		savePathWith(bak, path, SAVE_OLD);
++		res = fStat(bak, &fi);
++		if(res != RES_OK) return res;
++	}
++
++	res = fStat(tmp, &fi);
++	if(res == RES_OK && fi.fsize == size) return fRename(tmp, path);
++	if(res != RES_OK && res != RES_FR_NO_FILE) return res;
++	if(!hadBak) return RES_FR_NO_FILE; // An old copy alone is no interrupted swap.
++	return fRename(bak, path);
++}
+diff --git a/source/arm11/drivers/lcd.c b/source/arm11/drivers/lcd.c
+index a6ed8af..a63ea3b 100644
+--- a/source/arm11/drivers/lcd.c
++++ b/source/arm11/drivers/lcd.c
+@@ -36,6 +36,8 @@ static bool g_parallaxOn = false;
+ 
+ 
+ 
++static u32 g_lum = 0; // The last one asked for.
++
+ void LCD_init(u8 mcuLcdOnMask, const u32 lcdLum)
+ {
+ 	// Disable frame buffer output to prevent glitches.
+@@ -170,6 +172,8 @@ void LCD_setBacklightPower(u8 mcuBlMask)
+ 	{
+ 		lcd->abl1.bl_pwm_cnt = BL_PWM_EN | BL_PWM_PRESCALER(0) | BL_PWM_DENOMINATOR(0x23E);
+ 	}
++	// Like gsp, set the duty after PWM is enabled. A light turned on again would not have the current luminance.
++	if(mcuBlMask & (MCU_LCD_PWR_TOP_BL_ON | MCU_LCD_PWR_BOT_BL_ON)) LCD_setLuminance(g_lum);
+ 
+ 	MCU_setLcdPower(mcuBlMask);
+ 	if(MCU_waitIrqs(MCU_LCD_IRQ_MASK) != MCU_LCD_PWR_2_IRQ(mcuBlMask)) panic();
+@@ -230,6 +234,7 @@ static u32 brightness2lum(const u16 bright, const float coeffs[3], const float b
+ 
+ void LCD_setLuminance(u32 lum)
+ {
++	g_lum = lum;
+ 	lum = (lum > g_blPwmCal.lumLevels[6] ? g_blPwmCal.lumLevels[6] : lum);
+ 	lum = (lum < g_blPwmCal.lumLevels[0] ? g_blPwmCal.lumLevels[0] : lum);
+ 
+diff --git a/source/arm11/drivers/lgycap.c b/source/arm11/drivers/lgycap.c
+index 3a6f5e5..dd5df89 100644
+--- a/source/arm11/drivers/lgycap.c
++++ b/source/arm11/drivers/lgycap.c
+@@ -280,6 +280,20 @@ KRes LGYCAP_captureFrameUnscaled(const LgyCapDev dev)
+ 	return KRES_OK;
+ }
+ 
++bool LGYCAP_resize(const LgyCapDev dev, const u16 w, const u16 h, const bool scale)
++{
++	LGYCAP_stop(dev);
++
++	LgyCap *const lgyCap = getLgyCapRegs(dev);
++	const u32 cnt = lgyCap->cnt;
++	if(!patchDmaProg(w, getPixelSize(cnt))) return false;
++	const u32 scalers = LGYCAP_HSCALE_EN | LGYCAP_VSCALE_EN;
++	lgyCap->cnt = (scale ? cnt | scalers : cnt & ~scalers);
++	lgyCap->dim = LGYCAP_DIM(w, h);
++
++	return true;
++}
++
+ void LGYCAP_start(const LgyCapDev dev)
+ {
+ 	// Restart DMA followed by LgyCap.
+diff --git a/source/arm9/drivers/lgy9.c b/source/arm9/drivers/lgy9.c
+index 8ace58a..1c45f91 100644
+--- a/source/arm9/drivers/lgy9.c
++++ b/source/arm9/drivers/lgy9.c
+@@ -26,9 +26,11 @@
+ #include "drivers/cache.h"
+ #include "arm9/lgy7_code.h"
+ #include "fsutil.h"
++#include "fs.h"
+ #include "debug.h"
+ #include "drivers/sha.h"
+ #include "util.h"
++#include "arm9/save_file.h" // Trinity
+ 
+ 
+ static u32 g_saveSize = 0;
+@@ -88,8 +90,15 @@ Result LGY_prepareGbaMode(bool directBoot, const u32 saveType, const char *const
+ 	Result res = RES_OK;
+ 	if(saveSize != 0)
+ 	{
++		// A save file shorter than the chip leaves the rest erased, not filled with whatever was in memory.
++		clear32((u32*)LGY9_SAVE_LOC, 0xFFFFFFFFu, saveSize);
+ 		res = fsQuickRead(savePath, (void*)LGY9_SAVE_LOC, saveSize);
+ 		if(res == RES_FR_NO_FILE)
++		{
++			res = recoverSave(savePath, saveSize);
++			if(res == RES_OK) res = fsQuickRead(savePath, (void*)LGY9_SAVE_LOC, saveSize);
++		}
++		if(res == RES_FR_NO_FILE)
+ 		{
+ 			// Ignore a missing save file and fill the save with 0xFFs.
+ 			res = RES_OK;
+@@ -177,10 +186,10 @@ Result LGY_backupGbaSave(void)
+ 		sha((u32*)LGY9_SAVE_LOC, saveSize, newHash, SHA_IN_BIG | SHA_256_MODE, SHA_OUT_BIG);
+ 		if(memcmp(g_saveHash, newHash, 32) != 0) // Backup save if changed.
+ 		{
+-			// Update hash.
+-			memcpy(g_saveHash, newHash, 32);
++			res = writeSave(g_savePath, (void*)LGY9_SAVE_LOC, saveSize);
+ 
+-			res = fsQuickWrite(g_savePath, (void*)LGY9_SAVE_LOC, saveSize);
++			// Only a save that reached the card counts, so a failed one is tried again.
++			if(res == RES_OK) memcpy(g_saveHash, newHash, 32);
+ 		}
+ 
+ 		// Map savegame region back to ARM7 side.

@@ -1,0 +1,42 @@
+COMO COLOCAR CAPAS NO TRINITY
+=============================
+
+As capas ficam nesta pasta do cartão: trinity/boxes
+Uma imagem comum (.png ou .jpg) não funciona direto aqui.
+Ela precisa ser convertida no Mac, com o make_cover.py
+que está nesta mesma pasta.
+
+
+PASSO A PASSO
+-------------
+
+1. Salve no Mac a imagem da FRENTE da caixa do jogo.
+   Ela precisa ser quase quadrada, como as caixas de GBA.
+   Exemplo: capa.png, na pasta Downloads.
+
+2. Coloque o cartão no Mac e abra o Terminal.
+
+3. Rode este comando, trocando os dois nomes de arquivo:
+
+   cd /Volumes/3DS/trinity/boxes
+   python3 make_cover.py ~/Downloads/capa.png "/Volumes/3DS/roms/gba/Nome do Jogo.gba" .
+
+   O ponto no final faz parte do comando.
+   A ROM só é lida, para descobrir o código do jogo.
+
+4. Vai aparecer um arquivo novo aqui, como AGB-BZME.cover.
+   Não mude o nome: é por ele que o Trinity acha a capa.
+
+5. Ejete o cartão, volte para o 3DS e abra o Trinity.
+
+
+BOM SABER
+---------
+
+- Versões do mesmo jogo com o mesmo código dividem a capa.
+  Exemplo: o Zelda original e o traduzido.
+- Para trocar uma capa, repita os passos com outra imagem.
+- Para tirar uma capa, apague o arquivo .cover dela.
+- none.cover é a caixa "SEM CAPA". Pode deixar aí.
+- Se o Terminal disser "No module named PIL", rode:
+  python3 -m pip install --user pillow

@@ -1,0 +1,738 @@
+diff --git a/include/arm11/eeprom_type.h b/include/arm11/eeprom_type.h
+new file mode 100644
+index 0000000..5590669
+--- /dev/null
++++ b/include/arm11/eeprom_type.h
+@@ -0,0 +1,20 @@
++#pragma once
++
++// Trinity: the size of an EEPROM can't be read from the ROM, and a wrong size makes the game refuse to save.
++// When the exact ROM is not in gba_db.bin (translations, trimmed or modified dumps), the entries with the same game
++// code decide, but only between EEPROM sizes and only if they all agree.
++#define EEPROM_TYPE_UNKNOWN    (0xFFu)
++#define EEPROM_TYPE_AMBIGUOUS  (0xFEu)
++
++static u16 eepromTypeFromEntries(const GbaDbEntry *const entries, const u32 count, const char serial[4], u16 found)
++{
++	for(u32 i = 0; i < count && found != EEPROM_TYPE_AMBIGUOUS; i++)
++	{
++		if(memcmp(entries[i].serial, serial, 4) != 0) continue;
++
++		const u16 type = entries[i].attr & 0xEu; // Without the ROM size bit.
++		if(type > SAVE_TYPE_EEPROM_64k || (found != EEPROM_TYPE_UNKNOWN && found != type)) found = EEPROM_TYPE_AMBIGUOUS;
++		else found = type;
++	}
++	return found;
++}
+diff --git a/include/arm11/oaf_video.h b/include/arm11/oaf_video.h
+index cfc755d..75a1f38 100644
+--- a/include/arm11/oaf_video.h
++++ b/include/arm11/oaf_video.h
+@@ -22,4 +22,9 @@
+ 
+ 
+ KHandle OAF_videoInit(void);
+-void OAF_videoExit(void);
+\ No newline at end of file
++void OAF_videoExit(void);
++
++// Trinity: the game's own 240x160 pixels, or as large as the screen allows. Takes effect with the next frame.
++bool OAF_videoCanResize(void);
++bool OAF_videoIsOriginal(void);
++void OAF_videoSetOriginal(bool original);
+\ No newline at end of file
+diff --git a/include/arm11/open_agb_firm.h b/include/arm11/open_agb_firm.h
+index 653a3e7..f4a835d 100644
+--- a/include/arm11/open_agb_firm.h
++++ b/include/arm11/open_agb_firm.h
+@@ -28,8 +28,16 @@ extern "C"
+ #endif
+ 
+ Result oafParseConfigEarly(void);
++const char* oafGameTitle(void);
++int oafClock(void);        // Minutes since midnight, or -1 if unknown.
++int oafBrightness(void);   // 1 to TRINITY_BRIGHTNESS_LEVELS.
++void oafSetBrightness(int level);
++void oafSaveBrightness(void); // For the next games, if it changed.
++void oafSetOriginal(bool original);
++void oafSaveScreenChoice(void);
+ void changeBacklight(s16 amount);
+ Result oafInitAndRun(void);
++void trinityLog(const char *const stage, const Result res); // Trinity
+ void oafUpdate(void);
+ void oafFinish(void);
+ 
+diff --git a/include/arm11/save_type.h b/include/arm11/save_type.h
+index 1f5de20..cc5fe94 100644
+--- a/include/arm11/save_type.h
++++ b/include/arm11/save_type.h
+@@ -39,6 +39,7 @@ static_assert(sizeof(GbaDbEntry) == 28, "Error: GBA DB entry struct is not packe
+ 
+ 
+ u16 detectSaveType(const u32 romSize, const u16 defaultSave);
++u16 eepromTypeBySaveSize(u16 autoSaveType, const char *const savePath);
+ u16 getSaveType(const OafConfig *const cfg, const u32 romSize, const char *const savePath);
+ 
+ #ifdef __cplusplus
+diff --git a/source/arm11/main.c b/source/arm11/main.c
+index 5bf6b90..4442e5c 100644
+--- a/source/arm11/main.c
++++ b/source/arm11/main.c
+@@ -16,20 +16,117 @@
+  *   along with this program.  If not, see <http://www.gnu.org/licenses/>.
+  */
+ 
++#include <string.h>
+ #include "oaf_error_codes.h"
+ #include "fs.h"
+ #include "arm11/open_agb_firm.h"
+ #include "drivers/gfx.h"
+ #include "arm11/drivers/mcu.h"
+ #include "arm11/console.h"
++#include "arm11/trinity_panel.h"
++#include "drivers/cache.h"
+ #include "arm11/drivers/codec.h"
+ #include "arm11/drivers/hid.h"
+ #include "arm11/power.h"
++#include "arm11/oaf_video.h"
++#include "arm11/fmt.h"
++#include "drivers/lgy_common.h"
++#include "oaf_error_codes.h"
++
+ 
+ 
++// Trinity: a tap on HOME shows or hides the panel on the bottom screen, holding it leaves the game.
++static TrinityPanel g_panel;
++
++static void drawPanel(const TrinityPart part)
++{
++	// consoleInit() left the bottom screen with a single buffer.
++	const TrinitySurface bottom = {GFX_getBuffer(GFX_LCD_BOT, GFX_SIDE_LEFT), 320, false};
++	trinityPanelDraw(&bottom, &g_panel, part);
++	flushDCacheRange(bottom.pixels, 320 * 240 * 2);
++}
++
++static bool readStatus(void)
++{
++	const int battery = MCU_getBatteryLevel(), clock = oafClock();
++	const bool charging = (hidGetExtraKeys(0) & KEY_BAT_CHARGING) != 0;
++	const bool changed = battery != g_panel.battery || clock != g_panel.clock || charging != g_panel.charging;
++	g_panel.battery = battery;
++	g_panel.clock = clock;
++	g_panel.charging = charging;
++	return changed;
++}
++
++static void showScreen(const TrinityScreen screen)
++{
++	// The 2DS has one light for both screens: there the panel only goes black.
++	const bool ownLight = MCU_getSystemModel() != SYS_MODEL_2DS;
++	static bool lit = false;
++	g_panel.screen = screen;
++	if(screen == TRINITY_SCREEN_OFF)
++	{
++		if(ownLight && lit) GFX_powerOffBacklight(GFX_BL_BOT);
++		GFX_setForceBlack(false, true);
++		lit = false;
++		return;
++	}
++	g_panel.brightness = oafBrightness();
++	g_panel.canResize = OAF_videoCanResize();
++	g_panel.original = OAF_videoIsOriginal();
++	readStatus();
++	drawPanel(TRINITY_DRAW_ALL);
++	GFX_setForceBlack(false, false);
++	if(ownLight && !lit) GFX_powerOnBacklight(GFX_BL_BOT);
++	lit = true;
++}
++
++// Once per frame while the panel is on. Returns true if the player asked to leave the game.
++static bool updatePanel(void)
++{
++	static u32 frames = 0;
++	static TrinityTouch touch;
++	if(g_panel.screen == TRINITY_SCREEN_OFF)
++	{
++		frames = 0;
++		trinityTouchStep(&touch, (hidKeysHeld() & KEY_TOUCH) != 0);
++		return false;
++	}
++
++	if(trinityTouchStep(&touch, (hidKeysHeld() & KEY_TOUCH) != 0))
++	{
++		const TouchPos *const pos = hidGetTouchPosPtr();
++		switch(trinityPanelTouch(&g_panel, pos->x, pos->y))
++		{
++			case TRINITY_DARKER:         oafSetBrightness(oafBrightness() - 1); break;
++			case TRINITY_BRIGHTER:       oafSetBrightness(oafBrightness() + 1); break;
++			case TRINITY_RESIZE:
++				oafSetOriginal(g_panel.original);
++				drawPanel(TRINITY_DRAW_SIZE);
++				break;
++			case TRINITY_SCREEN_CHANGED: showScreen(g_panel.screen); break;
++			case TRINITY_LEAVE:          return true;
++			default: break;
++		}
++	}
++
++	// The buttons can change the brightness too.
++	const int brightness = oafBrightness();
++	if(brightness != g_panel.brightness)
++	{
++		g_panel.brightness = brightness;
++		drawPanel(TRINITY_DRAW_BRIGHTNESS);
++	}
++	if(++frames >= 60)
++	{
++		frames = 0;
++		if(readStatus()) drawPanel(TRINITY_DRAW_STATUS);
++	}
++	return false;
++}
+ 
+ int main(void)
+ {
++	bool goHome = false;
+ 	Result res = oafParseConfigEarly();
+ 	GFX_init(GFX_BGR8, GFX_BGR565, GFX_TOP_2D);
+ 	changeBacklight(0); // Apply backlight config.
+@@ -38,10 +135,39 @@ int main(void)
+ 
+ 	if(res == RES_OK && (res = oafInitAndRun()) == RES_OK)
+ 	{
++		u32 homeFrames = 0;
++		strcpy(g_panel.title, oafGameTitle());
++		bool powerRefused = false;
+ 		while(1)
+ 		{
+ 			hidScanInput();
+-			if(hidGetExtraKeys(0) & (KEY_POWER_HELD | KEY_POWER)) break;
++			const u32 extra = hidGetExtraKeys(KEY_POWER);
++			const TrinityHome home = trinityHomeStep(&homeFrames, (extra & KEY_HOME) != 0);
++			if(home == TRINITY_HOME_TAP)
++				showScreen(g_panel.screen == TRINITY_SCREEN_OFF ? TRINITY_SCREEN_MAIN : TRINITY_SCREEN_OFF);
++			const bool leave = updatePanel() || home == TRINITY_HOME_HOLD;
++
++			// "POWER again" only counts while the player can read what it does.
++			if(g_panel.screen != TRINITY_SCREEN_SAVE_ERROR) powerRefused = false;
++			const bool power = (extra & (KEY_POWER_HELD | KEY_POWER)) != 0;
++			if(power || leave)
++			{
++				res = LGY_backupGbaSave();
++				trinityLog(power ? "POWER, save em dia" : "HOME, save em dia", res);
++				if(res == RES_OK || (extra & KEY_POWER_HELD) != 0 || (power && powerRefused))
++				{
++					goHome = !power;
++					if(res == RES_OK && (extra & KEY_POWER_HELD) == 0)
++					{
++						oafSaveScreenChoice();
++						oafSaveBrightness();
++					}
++					break;
++				}
++				powerRefused = powerRefused || power;
++				g_panel.error = oafResult2String(res);
++				showScreen(TRINITY_SCREEN_SAVE_ERROR);
++			}
+ 
+ 			oafUpdate();
+ 		}
+@@ -54,6 +180,7 @@ int main(void)
+ 	GFX_deinit();
+ 	fUnmount(FS_DRIVE_SDMC); // TODO: Move elsewhere. __systemDeinit() already calls it.
+ 
++	if(goHome) power_reboot();
+ 	power_off();
+ 
+ 	return 0;
+diff --git a/source/arm11/oaf_video.c b/source/arm11/oaf_video.c
+index f6fb588..6cdb7d1 100644
+--- a/source/arm11/oaf_video.c
++++ b/source/arm11/oaf_video.c
+@@ -43,6 +43,11 @@
+ 
+ 
+ static KHandle g_convFinishedEvent = 0;
++
++static u8 g_scaler, g_fullScaler;                         // the one in use, and the one for the large picture
++static volatile bool g_stopping; // set by OAF_videoExit(): the capture is gone, do not start it again
++static volatile u8 g_wantedScaler;                        // set by the main task, applied by gbaGfxHandler()
++alignas(16) static u8 g_unpatchedList2[GBA_LIST2_SIZE];
+ static const u32 g_topLcdCurveCorrect[73] =
+ {
+ 	// Curve correction from 3DS top LCD gamma to 2.2 gamma for all channels.
+@@ -322,6 +327,7 @@ static Result dumpFrameTex(void)
+ 	                   PPF_O_FMT(GX_A1BGR5) | PPF_I_FMT(GX_A1BGR5) | PPF_CROP_EN);
+ 	memcpy(tmpBuf, &bmpHeaders, sizeof(bmpHeaders));
+ 	GFX_waitForPPF();
++	if(g_stopping) return RES_OK;
+ 
+ 	// Get current date & time.
+ 	RtcTimeDate td;
+@@ -332,6 +338,7 @@ static Result dumpFrameTex(void)
+ 	ee_sprintf(fn, OAF_SCREENSHOT_DIR "/%04X_%02X_%02X_%02X_%02X_%02X.bmp",
+ 	           td.year + 0x2000, td.mon, td.day, td.hour, td.min, td.sec);
+ 	const Result res = fsQuickWrite(fn, tmpBuf, bmpHeaders.header.fileSize);
++	if(g_stopping) return res;
+ 
+ 	// Clear overwritten texture area in case we overwrote padding (different resolution).
+ 	// This is important because padding pixels must be fully transparent to get sharp edges when the GPU renders.
+@@ -339,11 +346,53 @@ static Result dumpFrameTex(void)
+ 	GFX_waitForPSC0();
+ 
+ 	// Restart LgyCap.
+-	LGYCAP_start(LGYCAP_DEV_TOP);
++	if(!g_stopping) LGYCAP_start(LGYCAP_DEV_TOP);
+ 
+ 	return res;
+ }
+ 
++static void applyScaler(const u8 scaler)
++{
++	const bool is240x160 = scaler < 2;
++	if(!LGYCAP_resize(LGYCAP_DEV_TOP, (is240x160 ? 240 : 360), (is240x160 ? 160 : 240), !is240x160))
++	{
++		// Not possible with these sizes. Leave everything as it was.
++		LGYCAP_start(LGYCAP_DEV_TOP);
++		g_wantedScaler = g_scaler;
++		return;
++	}
++
++	// The list only draws the picture itself, so what is around it has to be cleared once. The texture's padding too.
++	GX_memoryFill((u32*)GPU_RENDER_BUF_ADDR, PSC_FILL_32_BITS, 240 * 400 * 3, 0, NULL, 0, 0, 0);
++	GFX_waitForPSC0(); // Lets the main task run: it may have ended the video meanwhile.
++	if(g_stopping) return;
++	GX_memoryFill((u32*)GPU_TEXTURE_ADDR, PSC_FILL_32_BITS, 512 * 240 * 2, 0, NULL, 0, 0, 0);
++	GFX_waitForPSC0();
++	if(g_stopping) return;
++
++	memcpy(gbaGpuList2, g_unpatchedList2, sizeof(g_unpatchedList2));
++	patchGbaGpuCmdList(scaler, false);
++	g_scaler = scaler;
++	LGYCAP_start(LGYCAP_DEV_TOP);
++}
++
++bool OAF_videoCanResize(void)
++{
++	// With a color profile, core 1 runs code made for one size.
++	// The bilinear filter is set only once, for the first frame.
++	return g_oafConfig.colorProfile == 0 && g_fullScaler != 1;
++}
++
++bool OAF_videoIsOriginal(void)
++{
++	return g_wantedScaler == 0;
++}
++
++void OAF_videoSetOriginal(const bool original)
++{
++	if(OAF_videoCanResize()) g_wantedScaler = (original ? 0 : g_fullScaler);
++}
++
+ static void convFinishedHandler(UNUSED const u32 intSource)
+ {
+ 	signalEvent(g_convFinishedEvent, false);
+@@ -355,7 +404,7 @@ static void gbaGfxHandler(void *args)
+ 
+ 	while(1)
+ 	{
+-		if(waitForEvent(event) != KRES_OK) break;
++		if(waitForEvent(event) != KRES_OK || g_stopping) break; // Once stopping, the event may be gone already.
+ 		clearEvent(event);
+ 
+ 		// All measurements are the worst timings in ~30 seconds of runtime.
+@@ -386,14 +435,21 @@ static void gbaGfxHandler(void *args)
+ 		}
+ 		GX_processCommandList(listSize, list);
+ 		GFX_waitForP3D();
++		if(g_stopping) break;
+ 		GX_displayTransfer((u32*)GPU_RENDER_BUF_ADDR, PPF_DIM(240, 400), GFX_getBuffer(GFX_LCD_TOP, GFX_SIDE_LEFT),
+ 		                   PPF_DIM(240, 400), PPF_O_FMT(GX_BGR8) | PPF_I_FMT(GX_BGR8));
+ 		GFX_waitForPPF();
++		if(g_stopping) break;
+ 		GFX_swapBuffers();
+ 
+ 		// Trigger only if both are held and at least one is detected as newly pressed down.
+ 		if(hidKeysHeld() == (KEY_Y | KEY_SELECT) && hidKeysDown() != 0)
+ 			dumpFrameTex();
++
++		if(g_stopping) break;
++		const u8 wanted = g_wantedScaler;
++		if(wanted != g_scaler) applyScaler(wanted);
++		if(g_stopping) break; // The event is gone.
+ 	}
+ 
+ 	taskExit();
+@@ -455,6 +511,9 @@ KHandle OAF_videoInit(void)
+ 	// Initialize frame capture.
+ 	const u8 scaler = g_oafConfig.scaler;
+ 	const u8 colorProfile = g_oafConfig.colorProfile;
++	g_scaler = g_wantedScaler = scaler;
++	if(g_fullScaler == 0) g_fullScaler = (scaler == 0 ? 2 : scaler);
++	memcpy(g_unpatchedList2, gbaGpuList2, sizeof(g_unpatchedList2));
+ 	KHandle frameReadyEvent;
+ 	KHandle convFinishedEvent;
+ 	if(colorProfile > 0)
+@@ -510,6 +569,7 @@ void OAF_videoExit(void)
+ {
+ 	// frameReadyEvent deleted by this function.
+ 	// gbaGfxHandler() will automatically terminate.
++	g_stopping = true;
+ 	LGYCAP_deinit(LGYCAP_DEV_TOP);
+ 	if(g_convFinishedEvent != 0)
+ 	{
+diff --git a/source/arm11/open_agb_firm.c b/source/arm11/open_agb_firm.c
+index 05baff8..a5ddb78 100644
+--- a/source/arm11/open_agb_firm.c
++++ b/source/arm11/open_agb_firm.c
+@@ -38,12 +38,99 @@
+ #include "arm11/drivers/lgy11.h"
+ #include "kernel.h"
+ #include "kevent.h"
++#include "arm11/trinity_panel.h"
+ 
+ 
+ static KHandle g_frameReadyEvent = 0;
+ 
+ 
+ 
++// Trinity names the game here and starts us through /luma/agb.firm. Both are used once.
++#define TRINITY_LAUNCH  "sdmc:/trinity/launch-gba.txt"
++#define TRINITY_FIRM    "sdmc:/luma/agb.firm"
++#define TRINITY_SCREEN  "sdmc:/trinity/config/screen.txt"
++#define TRINITY_LIGHT   "sdmc:/trinity/config/brightness.txt"
++
++static char g_gameTitle[256];
++static int g_clockOffset = -1; // Minutes from the RTC, which ignores the time set by the user, to the console's clock.
++
++static int rtcMinutes(void)
++{
++	RtcTimeDate now; // BCD.
++	if(!MCU_getRtcTimeDate(&now)) return -1;
++	return ((now.hour>>4) * 10 + (now.hour & 15)) * 60 + (now.min>>4) * 10 + (now.min & 15);
++}
++
++const char* oafGameTitle(void)
++{
++	return g_gameTitle;
++}
++
++int oafClock(void)
++{
++	const int rtc = rtcMinutes();
++	return (g_clockOffset < 0 || rtc < 0 ? -1 : (rtc + g_clockOffset) % (24 * 60));
++}
++
++// One line per stage, so that a failure on a console can be told apart from the card alone.
++void trinityLog(const char *const stage, const Result res)
++{
++	char line[96];
++	const u32 size = ee_snprintf(line, sizeof(line), "motor: %s (%s)\n", stage, oafResult2String(res));
++	FHandle f;
++	if(fOpen(&f, "sdmc:/trinity/log.txt", FA_OPEN_APPEND | FA_WRITE) != RES_OK) return;
++	fWrite(f, line, (size < sizeof(line) ? size : sizeof(line) - 1), NULL);
++	fClose(f);
++}
++
++// What the player chose in the panel, for every game: 'o' is the original size, 'f' the full screen.
++static char g_screenChoice = 0;
++static bool g_screenChosen = false;
++static int g_firstLevel = 0; // Brightness this game started with.
++
++static void loadScreenChoice(void)
++{
++	char choice = 0;
++	if(fsQuickRead(TRINITY_SCREEN, &choice, 1) != RES_OK || (choice != 'o' && choice != 'f')) return;
++	g_screenChoice = choice;
++	if(choice == 'o')                 g_oafConfig.scaler = 0;
++	else if(g_oafConfig.scaler == 0) g_oafConfig.scaler = 2;
++}
++
++void oafSaveScreenChoice(void)
++{
++	const char choice = (OAF_videoIsOriginal() ? 'o' : 'f');
++	if(!g_screenChosen || choice == g_screenChoice) return;
++	const Result res = fsQuickWrite(TRINITY_SCREEN, &choice, 1);
++	if(res == RES_OK) g_screenChoice = choice;
++	trinityLog("guardou o tamanho da tela", res);
++}
++
++void oafSetOriginal(const bool original)
++{
++	OAF_videoSetOriginal(original);
++	g_screenChosen = true;
++}
++
++static Result takeTrinityLaunch(char path[512])
++{
++	Result res = fsLoadPathFromFile(TRINITY_LAUNCH, path);
++	if(res == RES_FR_NO_PATH) return RES_FR_NO_FILE;
++	trinityLog("leu o pedido", res);
++	if(res != RES_OK) return res;
++
++	// The second line is the console's time. fsLoadPathFromFile() ended the first one where the line break was.
++	const size_t length = strlen(path);
++	const int clock = (length + 6 < 512 ? trinityParseClock(path + length + 1) : -1);
++	const int rtc = rtcMinutes();
++	if(clock >= 0 && rtc >= 0) g_clockOffset = (clock - rtc + 24 * 60) % (24 * 60);
++
++	// Trinity removes whatever is left the next time it runs, so a failure here is not fatal.
++	fUnlink(TRINITY_FIRM);
++	fUnlink(TRINITY_LAUNCH);
++	return (*path == '\0' ? RES_FR_NO_FILE : RES_OK);
++}
++
+ static u32 fixRomPadding(const u32 romFileSize)
+ {
+ 	// Pad unused ROM area with 0xFFs (trimmed ROMs).
+@@ -89,30 +176,38 @@ static Result loadGbaRom(const char *const path, u32 *const romSizeOut)
+ 			ee_puts("Warning: ROM file is too big. Expect crashes.");
+ 		}
+ 
+-		u32 read;
++		u32 read = 0;
+ 		res = fRead(f, (void*)LGY_ROM_LOC, fileSize, &read);
++		if(res == RES_OK && read != fileSize) res = RES_FR_DISK_ERR;
+ 		fClose(f);
+ 
+-		if(read == fileSize) *romSizeOut = fixRomPadding(fileSize);
+-
++		if(res == RES_OK) *romSizeOut = fixRomPadding(fileSize);
+ 	}
+ 
+ 	return res;
+ }
+ 
++static void backlightRange(u8 *const minOut, u8 *const maxOut)
++{
++	const bool isNew = MCU_getSystemModel() >= 4;
++	*minOut = (isNew ? 16 : 20);
++	*maxOut = (isNew ? 142 : 117);
++}
++
++int oafBrightness(void)
++{
++	u8 min, max;
++	backlightRange(&min, &max);
++	const int above = (g_oafConfig.backlight > min ? g_oafConfig.backlight - min : 0);
++	const int steps = TRINITY_BRIGHTNESS_LEVELS - 1;
++	const int level = 1 + (above * steps + (max - min) / 2) / (max - min);
++	return (level > TRINITY_BRIGHTNESS_LEVELS ? TRINITY_BRIGHTNESS_LEVELS : level);
++}
++
+ void changeBacklight(s16 amount)
+ {
+ 	u8 min, max;
+-	if(MCU_getSystemModel() >= 4)
+-	{
+-		min = 16;
+-		max = 142;
+-	}
+-	else
+-	{
+-		min = 20;
+-		max = 117;
+-	}
++	backlightRange(&min, &max);
+ 
+ 	s16 newVal = g_oafConfig.backlight + amount;
+ 	newVal = (newVal > max ? max : newVal);
+@@ -122,6 +217,33 @@ void changeBacklight(s16 amount)
+ 	GFX_setLcdLuminance(newVal);
+ }
+ 
++void oafSetBrightness(int level)
++{
++	u8 min, max;
++	backlightRange(&min, &max);
++	level = (level < 1 ? 1 : level > TRINITY_BRIGHTNESS_LEVELS ? TRINITY_BRIGHTNESS_LEVELS : level);
++	const int target = min + (max - min) * (level - 1) / (TRINITY_BRIGHTNESS_LEVELS - 1);
++	changeBacklight((s16)(target - g_oafConfig.backlight));
++}
++
++static void loadBrightness(void)
++{
++	char level = 0;
++	if(fsQuickRead(TRINITY_LIGHT, &level, 1) == RES_OK && level >= '1' && level < '1' + TRINITY_BRIGHTNESS_LEVELS)
++		oafSetBrightness(level - '0');
++	g_firstLevel = oafBrightness();
++}
++
++void oafSaveBrightness(void)
++{
++	const int level = oafBrightness();
++	if(g_firstLevel == 0 || level == g_firstLevel) return;
++	const char text = (char)('0' + level);
++	const Result res = fsQuickWrite(TRINITY_LIGHT, &text, 1);
++	if(res == RES_OK) g_firstLevel = level;
++	trinityLog("guardou o brilho", res);
++}
++
+ static void updateBacklight(void)
+ {
+ 	// Check for special button combos.
+@@ -283,7 +405,8 @@ Result oafInitAndRun(void)
+ 		{
+ 			// Try to load the ROM path from autoboot.txt.
+ 			// If this file doesn't exist show the file browser.
+-			res = fsLoadPathFromFile("autoboot.txt", filePath);
++			res = takeTrinityLaunch(filePath);
++			if(res == RES_FR_NO_FILE) res = fsLoadPathFromFile("autoboot.txt", filePath);
+ 			if(res == RES_FR_NO_FILE)
+ 			{
+ 				res = showFileBrowser(filePath);
+@@ -297,15 +420,20 @@ Result oafInitAndRun(void)
+ 			if(romFilePath == NULL) { res = RES_OUT_OF_MEM; break; }
+ 			strcpy(romFilePath, filePath);
+ 
++			trinityTitleFromPath(g_gameTitle, filePath);
++
+ 			// Load the ROM file.
+ 			u32 romSize;
+ 			res = loadGbaRom(filePath, &romSize);
++			trinityLog("carregou a ROM", res);
+ 			if(res != RES_OK) break;
+ 
+ 			// Load the per-game config.
+ 			rom2GameCfgPath(filePath);
+ 			res = parseOafConfig(filePath, &g_oafConfig, false);
+ 			if(res != RES_OK && res != RES_FR_NO_FILE) break;
++			loadScreenChoice();
++			loadBrightness();
+ 
+ 			// Adjust the path for the save file and get save type.
+ 			gameCfg2SavePath(filePath, g_oafConfig.saveSlot);
+@@ -315,7 +443,11 @@ Result oafInitAndRun(void)
+ 			else if(g_oafConfig.useGbaDb || g_oafConfig.saveOverride)
+ 				saveType = getSaveType(&g_oafConfig, romSize, filePath);
+ 			else
+-				saveType = detectSaveType(romSize, g_oafConfig.defaultSave);
++				saveType = eepromTypeBySaveSize(detectSaveType(romSize, g_oafConfig.defaultSave), filePath);
++
++			char stage[24];
++			ee_snprintf(stage, sizeof(stage), "tipo de save %u", saveType);
++			trinityLog(stage, RES_OK);
+ 
+ 			patchRom(romFilePath, &romSize);
+ 			free(romFilePath);
+@@ -326,6 +458,7 @@ Result oafInitAndRun(void)
+ 
+ 			// Prepare ARM9 for GBA mode + save loading.
+ 			res = LGY_prepareGbaMode(g_oafConfig.directBoot, saveType, filePath);
++			trinityLog("preparou o modo GBA e o save", res);
+ 			if(res == RES_OK)
+ 			{
+ 				// Initialize video output (frame capture, post processing ect.).
+@@ -341,6 +474,7 @@ Result oafInitAndRun(void)
+ 				// Sync LgyCap start with LCD VBlank.
+ 				GFX_waitForVBlank0();
+ 				LGY11_switchMode();
++				trinityLog("jogo iniciado", RES_OK);
+ 			}
+ 		} while(0);
+ 	}
+diff --git a/source/arm11/save_type.c b/source/arm11/save_type.c
+index 21c631c..37152a7 100644
+--- a/source/arm11/save_type.c
++++ b/source/arm11/save_type.c
+@@ -20,6 +20,8 @@
+ #include "types.h"
+ #include "arm11/save_type.h"
+ #include "drivers/lgy_common.h"
++#include "arm11/eeprom_type.h" // Trinity
++#include "util.h"
+ #include "arm11/fmt.h"
+ #include "fs.h"
+ #include "drivers/sha.h"
+@@ -185,6 +187,56 @@ static Result searchGbaDb(const u64 x, GbaDbEntry *const db)
+ 	return RES_NOT_FOUND;
+ }
+ 
++static u16 eepromTypeByGameCode(const u32 romSize, const u16 autoSaveType)
++{
++	FHandle f;
++	if(fOpen(&f, "gba_db.bin", FA_OPEN_EXISTING | FA_READ) != RES_OK) return autoSaveType;
++
++	static GbaDbEntry entries[64];
++	u16 found = EEPROM_TYPE_UNKNOWN;
++	u32 left = fSize(f) / sizeof(GbaDbEntry);
++	Result res = RES_OK;
++	while(left > 0 && found != EEPROM_TYPE_AMBIGUOUS)
++	{
++		const u32 count = (left < 64 ? left : 64);
++		u32 got = 0;
++		res = fRead(f, entries, sizeof(GbaDbEntry) * count, &got);
++		if(res == RES_OK && got != sizeof(GbaDbEntry) * count) res = RES_FR_DISK_ERR;
++		if(res != RES_OK) break;
++		found = eepromTypeFromEntries(entries, count, (const char*)(LGY_ROM_LOC + 0xAC), found);
++		left -= count;
++	}
++	fClose(f);
++
++	if(res != RES_OK || found > SAVE_TYPE_EEPROM_64k) return autoSaveType;
++	return found + (romSize > 0x1000000 ? 1 : 0);
++}
++
++// The ROM does not tell the size of an EEPROM: without the database, a save that is already there does. If the console
++// lost power while it was being replaced, only the copies of save_file.h (libn3ds) are there.
++u16 eepromTypeBySaveSize(const u16 autoSaveType, const char *const savePath)
++{
++	const bool fixedType = checkSaveOverride(((const u32*)LGY_ROM_LOC)[0xAC / 4]) != 0xFF;
++	if(fixedType || autoSaveType > SAVE_TYPE_EEPROM_64k_2) return autoSaveType;
++	const u16 variant = autoSaveType & 1u; // Where the EEPROM is mapped, from the size of the ROM.
++
++	static const char *const suffixes[3] = {"", ".trinity-bak", ".trinity-old"}; // The order recoverSave() uses.
++	static char path[512 + 16];
++	for(unsigned i = 0; i < 3; i++)
++	{
++		FILINFO fi;
++		safeStrcpy(path, savePath, 512);
++		strcat(path, suffixes[i]);
++		const Result res = fStat(path, &fi);
++		if(res == RES_FR_NO_FILE) continue;
++		if(res != RES_OK) break;
++		if(fi.fsize == 0x200) return SAVE_TYPE_EEPROM_8k | variant;
++		if(fi.fsize == 0x2000) return SAVE_TYPE_EEPROM_64k | variant;
++		break; // The first one there decides.
++	}
++	return autoSaveType;
++}
++
+ u16 getSaveType(const OafConfig *const cfg, const u32 romSize, const char *const savePath)
+ {
+ 	FILINFO fi;
+@@ -199,8 +251,15 @@ u16 getSaveType(const OafConfig *const cfg, const u32 romSize, const char *const
+ 	GbaDbEntry dbEntry;
+ 	u16 saveType = SAVE_TYPE_NONE;
+ 	res = searchGbaDb(*sha1, &dbEntry);
++	const bool noDb = (res == RES_FR_NO_FILE);
++	if(noDb) res = RES_NOT_FOUND; // Without the database the type found in the ROM has to do.
+ 	if(res == RES_OK) saveType = dbEntry.attr & 0xFu;
+-	else if(!saveOverride && res == RES_NOT_FOUND) return autoSaveType;
++	else if(!saveOverride && res == RES_NOT_FOUND)
++	{
++		if(noDb) return eepromTypeBySaveSize(autoSaveType, savePath);
++		const bool fixedType = checkSaveOverride(((const u32*)LGY_ROM_LOC)[0xAC / 4]) != 0xFF;
++		return (!fixedType && autoSaveType <= SAVE_TYPE_EEPROM_64k_2 ? eepromTypeByGameCode(romSize, autoSaveType) : autoSaveType);
++	}
+ 	else if(res != RES_NOT_FOUND)
+ 	{
+ 		ee_puts("Could not access gba_db.bin! Press any button to continue.");
+diff --git a/source/arm9/main.c b/source/arm9/main.c
+index 73f1af7..e92a1cd 100644
+--- a/source/arm9/main.c
++++ b/source/arm9/main.c
+@@ -19,11 +19,13 @@
+ #include "types.h"
+ #include "mem_map.h"
+ #include "arm.h"
++#include "arm9/drivers/cfg9.h"
+ 
+ 
+ 
+ int main(void)
+ {
++	getCfg9Regs()->bootenv = BOOTENV_COLD_BOOT; // A reboot then starts the system as if it had just been turned on.
+ 	while(1) __wfi();
+ 
+ 	return 0;

@@ -1,0 +1,388 @@
+#include <3ds.h>
+#include <sys/stat.h>
+#include <unistd.h>
+
+#include <algorithm>
+#include <cerrno>
+#include <cstdlib>
+#include <optional>
+#include <set>
+#include <string>
+#include <string_view>
+#include <utility>
+#include <vector>
+
+#include "domain/game_info.hpp"
+#include "infrastructure/catalog/catalog_file.hpp"
+#include "infrastructure/catalog/rom_scanner.hpp"
+#include "infrastructure/storage/old_folder.hpp"
+#include "infrastructure/storage/log_file.hpp"
+#include "infrastructure/storage/preferences.hpp"
+#include "infrastructure/storage/save_probe.hpp"
+#include "platform/ctr/console_probe.hpp"
+#include "platform/ctr/cover_downloader.hpp"
+#include "platform/ctr/cover_reader.hpp"
+#include "platform/ctr/launcher.hpp"
+#include "presentation/canvas.hpp"
+#include "presentation/navigation/browser.hpp"
+#include "presentation/screens/screens.hpp"
+
+extern "C" {
+extern const u8 games_txt[];
+extern const u32 games_txt_size;
+}
+
+namespace {
+
+struct Binding {
+    u32 key;
+    trinity::Action action;
+};
+
+constexpr Binding kPressed[] = {
+    {KEY_A, trinity::Action::Play},           {KEY_B, trinity::Action::Back},
+    {KEY_Y, trinity::Action::ToggleFavorite}, {KEY_X, trinity::Action::Erase},
+    {KEY_L, trinity::Action::PreviousTab},    {KEY_R, trinity::Action::NextTab},
+    {KEY_SELECT, trinity::Action::About},
+};
+// The covers are side by side, so left and right go to the next one as well.
+constexpr Binding kRepeated[] = {
+    {KEY_UP, trinity::Action::Up},     {KEY_DOWN, trinity::Action::Down},
+    {KEY_LEFT, trinity::Action::Up},   {KEY_RIGHT, trinity::Action::Down},
+};
+
+constexpr std::size_t kLongRead = 12;        // new games from which the player is told to wait
+constexpr std::size_t kEntriesPerFrame = 4;  // keeps the interface responsive on a slow card
+constexpr const char* kCoverFolder = "sdmc:/trinity/boxes";
+constexpr const char* kSaveFolder = "sdmc:/3ds/open_agb_firm/saves";
+constexpr const char* kConfigFolder = "sdmc:/trinity/config";
+constexpr const char* kLogFile = "sdmc:/trinity/log.txt";
+constexpr const char* kCatalogFile = "sdmc:/trinity/config/games.txt";
+
+void readInput(trinity::Browser& browser) {
+    static bool letters = false, slid = false;  // the finger went down on the letters, and moved since
+    static int start = 0;
+    const u32 down = hidKeysDown();
+    if ((down & KEY_TOUCH) || !(hidKeysHeld() & KEY_TOUCH)) letters = false;  // even if a button is answered first
+    for (const Binding& binding : kPressed) {
+        if (down & binding.key) return browser.handle(binding.action);  // one per frame: each screen must be seen before it is answered
+    }
+    const u32 repeated = hidKeysDownRepeat();  // reading it clears it: once per frame
+    for (const Binding& binding : kRepeated) {
+        if (repeated & binding.key) return browser.handle(binding.action);
+    }
+    if (!(hidKeysHeld() & KEY_TOUCH)) return;
+    touchPosition touch;
+    hidTouchRead(&touch);
+    if (down & KEY_TOUCH) {
+        letters = trinity::onLetters(browser, touch.px, touch.py), slid = false, start = touch.py;
+        if (letters) trinity::touchLetters(browser, touch.py, false);
+        else trinity::handleTouch(browser, touch.px, touch.py);
+    } else if (letters) {
+        slid = slid || std::abs(touch.py - start) >= 4;
+        if (slid) trinity::touchLetters(browser, touch.py, true);
+    }
+}
+
+// Every game once, starting with the ones after the selected.
+std::vector<std::string> codesByDistance(const trinity::Library& library, const trinity::Browser& browser) {
+    std::vector<const trinity::GameEntry*> games = browser.games();
+    std::rotate(games.begin(), games.begin() + browser.selectedIndex(), games.end());
+    trinity::LibraryFilter gba;
+    gba.platform = trinity::Platform::Gba;
+    for (const trinity::GameEntry* game : library.query(gba)) games.push_back(game);
+    std::vector<std::string> codes;
+    std::set<std::string> seen;
+    for (const trinity::GameEntry* game : games) {
+        if (seen.insert(game->code).second) codes.push_back(game->code);
+    }
+    return codes;
+}
+
+// How smooth the screen was while covers were coming down, for the log.
+class FrameWatch {
+public:
+    void begin(bool watching) { began_ = osGetTime(), watching_ = watching; }  // after aptMainLoop, where the HOME Menu may hold us for minutes
+    void end() {
+        if (watching_) {
+            const u64 took = osGetTime() - began_;
+            worst_ = std::max(worst_, took);
+            ++frames_;
+            if (took > 100) ++slow_;
+        }
+    }
+
+    // Only while no download is writing to the log.
+    void report() {
+        if (frames_ > 0) {
+            trinity::appendLog(kLogFile, "tela, com capas baixando: " + std::to_string(frames_) + " quadros, " +
+                               std::to_string(slow_) + " acima de 100 ms, o pior de " + std::to_string(worst_) + " ms");
+        }
+        worst_ = 0, frames_ = slow_ = 0;
+        watching_ = false;
+    }
+
+private:
+    u64 began_ = 0, worst_ = 0;
+    int frames_ = 0, slow_ = 0;
+    bool watching_ = false;
+};
+
+std::string describe(const trinity::ctr::CoverDownloader& covers, bool wanted) {
+    using State = trinity::ctr::CoverDownloader::State;
+    if (!wanted) return {};
+    if (covers.state() == State::NoInternet) return "Sem internet";
+    return covers.state() == State::Working && covers.left() > 0 ? "Faltam " + std::to_string(covers.left()) : std::string();
+}
+
+}  // namespace
+
+int main() {
+    trinity::adoptOldFolder("sdmc:/lireos-trinity", "sdmc:/trinity");  // before anything reads or writes there
+    trinity::Canvas canvas;
+    if (!canvas.ready()) return 1;
+
+    trinity::PreferencesStore store(kConfigFolder);
+    trinity::Preferences preferences;
+    store.load(preferences);
+
+    trinity::Library library;
+    library.setFavorites(preferences.favorites);
+    library.setRecent(preferences.recent);
+    std::set<std::string> known;
+    for (trinity::GameEntry& game : trinity::loadCatalog(kCatalogFile)) {
+        // A suspicious file is read every time: the player may have replaced it with a good copy.
+        if (game.availability == trinity::Availability::PendingValidation) known.insert(game.id);
+        library.upsert(std::move(game));
+    }
+    trinity::Browser browser(library, preferences.selectedId);
+    browser.selectTab(trinity::Browser::kRecentTab);
+    if (browser.games().empty()) browser.selectTab(trinity::Browser::kGamesTab);
+    trinity::RomScanner scanner(preferences.gbaFolders, std::move(known));
+    bool listChecked = false;  // against the card
+
+    bool downloadCovers = preferences.downloadCovers;
+    const auto save = [&] {
+        trinity::Preferences next = preferences;
+        next.favorites = library.favorites();
+        next.selectedId = browser.selectedId();
+        next.recent = library.recent();
+        next.downloadCovers = downloadCovers;
+        if (!store.save(next)) return false;
+        preferences = std::move(next);  // only what reached the card counts as saved
+        return true;
+    };
+    trinity::Status status;
+    // Once the scan ends. True if games are gone: the browser has to look at the library again.
+    const auto checkList = [&] {
+        if (listChecked || !scanner.progress().done) return false;
+        listChecked = true;
+        if (scanner.progress().unreadable) return false;  // games that were not seen may still be there
+        const bool gone = library.keepOnly(scanner.found());
+        mkdir("sdmc:/trinity", 0777);  // usually there already, from the preferences
+        mkdir(kConfigFolder, 0777);
+        trinity::saveCatalog(kCatalogFile, library.query({}));
+        return gone;
+    };
+    const auto tellProgress = [&] {
+        const trinity::ScanProgress& scan = scanner.progress();
+        const bool telling = !scan.done && scan.fresh >= kLongRead;
+        const std::size_t known = scan.listed - scan.fresh;
+        status.readTotal = telling ? static_cast<int>(scan.fresh) : 0;
+        status.readDone = telling && scan.files > known ? static_cast<int>(scan.files - known) : 0;
+        status.readAgain = known > 0;
+    };
+    // What the player set on purpose and the card does not have yet.
+    const auto unsaved = [&] {
+        return library.favorites() != preferences.favorites || library.recent() != preferences.recent || downloadCovers != preferences.downloadCovers;
+    };
+    status.console = trinity::ctr::probeConsole();
+    status.saved = trinity::savedNames(kSaveFolder);
+    const trinity::ctr::Launcher launcher(status.console);
+
+    trinity::ctr::CoverReader reader(kCoverFolder);
+    std::string arrived;  // a cover that finished downloading while the reader was looking for it
+    trinity::ctr::CoverDownloader covers(kCoverFolder);
+    FrameWatch watch;
+    int stillFrames = 0;  // since the player last moved
+    bool coversAsked = false;
+    int offlineFrames = 0;  // since the downloads gave up
+    std::set<std::string> withoutCover;
+    std::string described;  // id of the game that status.info is about
+    bool asked = false;    // the question about deleting it is on the screen
+    hidSetRepeatParameters(18, 6);
+    hidScanInput();  // the A that opened Trinity may still be down: it must not open a game
+    // aptMainLoop handles HOME, sleep and power; it returns false when the system asks us to close.
+    while (aptMainLoop()) {
+        watch.begin(covers.busy() && covers.state() == trinity::ctr::CoverDownloader::State::Working);
+        if (!covers.busy()) watch.report();
+        hidScanInput();
+        const bool pressed = hidKeysDown() != 0;
+        if (status.readTotal == 0) readInput(browser);  // the list is still changing under the player's fingers
+        if (hidKeysDown() & KEY_START) break;
+        // The same frame may change the list and ask to play: whatever draws next needs the carousel to match the list.
+        status.carousel.follow(browser.selectedIndex(), browser.games().size(), browser.tab());
+        if (browser.takeJump()) status.letterFrames = 60;
+        else if (pressed) status.letterFrames = 0;
+        else if (status.letterFrames > 0) --status.letterFrames;
+        if (pressed) status.notice.clear();
+        stillFrames = hidKeysHeld() != 0 || !status.carousel.settled() ? 0 : std::min(stillFrames + 1, 1000);
+        covers.setQuiet(stillFrames > 20);
+        const auto draw = [&] {
+            trinity::drawScreens(canvas, browser, status);
+            ++status.openingFrame;
+        };
+        const bool play = browser.takePlayRequest();
+        std::optional<trinity::GameEntry> game;  // a copy: the list may change, or lose it, while the rest loads
+        if (play) {
+            game = *browser.selected();
+            status.opening = true;
+            status.openingFrame = 0;
+            // Only the whole list tells if another game has the same name.
+            // HOME, the lid and POWER still work while it waits.
+            while (!scanner.progress().done && aptMainLoop()) {
+                for (auto& game : scanner.step(kEntriesPerFrame)) library.upsert(std::move(game));
+                browser.refresh();
+                status.carousel.follow(browser.selectedIndex(), browser.games().size(), browser.tab());
+                tellProgress();
+                draw();
+            }
+            tellProgress();
+            if (checkList()) {
+                browser.refresh();
+                status.carousel.follow(browser.selectedIndex(), browser.games().size(), browser.tab());
+            }
+        }
+        if (play && aptShouldClose()) break;
+        if (play && !scanner.found().count(game->id)) {  // it was on the kept list only
+            status.notice = scanner.progress().unreadable ? "O cartão não respondeu: abra o Trinity de novo" : "Jogo não encontrado no cartão";
+        } else if (play && library.sharesSaveName(*game)) {
+            status.notice = "Nome repetido: renomeie um dos arquivos.";
+        } else if (play) {
+            covers.cancel();
+            while ((covers.busy() || !(reader.idle() || reader.ready())) && aptMainLoop()) draw();  // the network has to be closed before the console changes mode
+            if (aptShouldClose()) break;
+            covers.join();
+            watch.report();
+            coversAsked = false;  // if the game does not open, they go on
+            draw(), draw();  // the second waits for the first to reach the screen
+            const auto recent = library.recent();
+            library.markPlayed(game->id);
+            save();  // the game may take over from inside open()
+            status.notice = launcher.open(*game, draw);
+            if (status.notice.empty()) break;
+            library.setRecent(recent);  // it was not played after all
+            status.saveFailed = unsaved() && !save();
+        }
+        status.opening = false;
+        // After a failure every press tries again, and the notice stays until the card takes it.
+        if (pressed) status.saveFailed = unsaved() && !save();
+
+        bool changed = false;
+        if (!scanner.progress().done) {
+            auto found = scanner.step(kEntriesPerFrame);
+            if (!found.empty()) status.reading = found.back().displayName;
+            for (auto& game : found) library.upsert(std::move(game));
+            changed = !found.empty();
+        }
+        if (checkList()) changed = true;
+        if (changed) {
+            browser.refresh();  // the browser points into the library: always before it is used again
+            status.carousel.follow(browser.selectedIndex(), browser.games().size(), browser.tab());
+        }
+        status.scanning = !scanner.progress().done;
+        tellProgress();
+        status.folderUnreadable = scanner.progress().unreadable;
+
+        if (browser.takeEraseRequest()) {
+            const trinity::GameEntry gone = *browser.selected();  // a copy: the library is about to forget it
+            if (!scanner.progress().done) {
+                status.notice = "Espere a lista terminar de carregar.";
+            } else if (scanner.progress().unreadable || !scanner.found().count(gone.id)) {  // a game that was not seen may share the save
+                status.notice = "O cartão não respondeu: abra o Trinity de novo";
+            } else if (unlink(gone.path.c_str()) != 0 && errno != ENOENT) {
+                trinity::appendLog(kLogFile, "apagar " + gone.path + ": erro " + std::to_string(errno));
+                status.notice = "Não consegui apagar o jogo.";
+            } else {
+                // The engine names the save after the file: a game of the same name in another folder still uses it.
+                // And only what the question said: the list may have changed since.
+                const bool clean = !status.saveGoes || library.sharesSaveName(gone) || trinity::eraseSave(kSaveFolder, gone.path);
+                if (gone.favorite) library.toggleFavorite(gone.id);
+                library.forget(gone.id);
+                const bool listed = trinity::saveCatalog(kCatalogFile, library.query({}));  // if not, the next scan notices
+                trinity::appendLog(kLogFile, "apagado " + gone.path + (clean ? "" : ", mas o save ficou") + (listed ? "" : ", lista antiga"));
+                status.saveFailed = unsaved() && !save();
+                status.saved = trinity::savedNames(kSaveFolder);
+                browser.refresh();
+                status.carousel.follow(browser.selectedIndex(), browser.games().size(), browser.tab());
+                status.notice = clean ? "Jogo apagado." : "Jogo apagado, mas o save ficou no cartão.";
+            }
+        }
+
+        const bool switched = browser.takeCoverSwitch();
+        if (switched && !downloadCovers && !trinity::ctr::wifiConnected()) {
+            status.notice = "Sem Wi-Fi. Conecte o console para ligar.";
+        } else if (switched) {
+            downloadCovers = !downloadCovers;
+            status.saveFailed = !save();
+            covers.cancel();
+            coversAsked = false;
+        }
+        const bool offline = covers.state() == trinity::ctr::CoverDownloader::State::NoInternet;
+        offlineFrames = offline && !covers.busy() ? offlineFrames + 1 : 0;
+        if (offlineFrames > 30 * 60) coversAsked = false;  // the Wi-Fi may be on by now
+        if (downloadCovers && !coversAsked && !status.scanning && !covers.busy()) {
+            coversAsked = true;
+            covers.start(codesByDistance(library, browser));
+        }
+        for (const std::string& code : covers.takeFinished()) {
+            withoutCover.erase(code);
+            if (!reader.idle() && reader.code() == code) arrived = code;
+        }
+        status.downloadCovers = downloadCovers;
+        status.covers = describe(covers, downloadCovers);
+
+        // At most one new cover per frame, and never while they slide: even the copy would make them stutter.
+        if (status.carousel.settled()) {
+            const std::vector<std::string> wanted = trinity::shownCovers(browser, status.carousel);
+            const bool room = canvas.roomForCover(wanted);  // if not, the next frame will have some
+            if (reader.ready() && room) {
+                const std::string code = reader.code();
+                const std::vector<u8> cover = reader.take();
+                if (!cover.empty()) canvas.loadCover(code, cover, wanted);
+                if (!canvas.hasCover(code) && arrived != code) withoutCover.insert(code);
+                arrived.clear();
+            }
+            for (const std::string& code : wanted) {
+                if (!reader.idle() || !room) break;
+                if (!canvas.hasCover(code) && !withoutCover.count(code)) reader.request(code);
+            }
+        }
+        const trinity::GameEntry* chosen = browser.selected();
+        if (described != (chosen ? chosen->id : "")) {
+            described = chosen ? chosen->id : "";
+            const std::string_view table(reinterpret_cast<const char*>(games_txt), games_txt_size);
+            status.info = chosen ? trinity::findGameInfo(table, chosen->code).value_or(trinity::GameInfo()) : trinity::GameInfo();
+        }
+        const bool asking = chosen && browser.screen() == trinity::Screen::Erase;
+        if (asking && (!asked || changed)) {  // the scan may still find another game that uses the save
+            const bool saved = trinity::hasSaveFiles(kSaveFolder, chosen->path);
+            const bool shared = library.sharesSaveName(*chosen);
+            status.saveGoes = saved && !shared;
+            status.saveShared = saved && shared;
+            const std::string folder = chosen->path.substr(0, chosen->path.rfind('/'));
+            status.twinFolder = shared ? folder.substr(folder.rfind('/') + 1) : "";
+            struct stat file{};
+            const bool sized = stat(chosen->path.c_str(), &file) == 0;
+            status.fileSize = sized ? std::to_string(std::max<long long>(1, (file.st_size + 524288LL) / 1048576)) + " MB" : "";
+        }
+        asked = asking;
+        trinity::drawScreens(canvas, browser, status);
+        watch.end();
+    }
+    covers.cancel();
+    covers.join();
+    watch.report();
+    if (browser.selectedId() != preferences.selectedId || unsaved()) save();
+    return 0;
+}
