@@ -389,8 +389,7 @@ int main() {
             status.saveGoes = saved && !shared;
             status.saveShared = saved && shared;
             status.twinFolder = library.folderApart(entry);
-            status.folder = trinity::wholeFolder(entry.path);
-            status.folderMarks = library.foldersPart(entry);
+            status.folderLines = trinity::folderLines(canvas, trinity::wholeFolder(entry.path), library.foldersPart(entry));
             twins = library.twins(entry);
             return before != std::make_tuple(status.saveGoes, status.saveShared, twins);
         };

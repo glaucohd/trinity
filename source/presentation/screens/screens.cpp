@@ -291,16 +291,6 @@ std::vector<std::string> pathLines(const Canvas& canvas, const std::string& path
     return lines;
 }
 
-// The folder in two lines. If it does not fit, what is left out is never what tells it from the others.
-std::vector<std::string> folderLines(const Canvas& canvas, const Status& status, int width) {
-    constexpr std::size_t kLines = 2;
-    std::vector<std::string> lines = pathLines(canvas, status.folder, width, kLines + 1);
-    for (std::size_t letters = 48; lines.size() > kLines && letters >= 1; letters -= letters > 8 ? 4 : 1) {
-        lines = pathLines(canvas, aroundMarks(status.folder, status.folderMarks, letters), width, kLines + 1);
-    }
-    return lines.size() > kLines ? pathLines(canvas, status.folder, width, kLines) : lines;
-}
-
 void drawErase(Canvas& canvas, const GameEntry& game, const Status& status) {
     const std::string from = say("Delete from ", "Apagar de ");
     drawTitle(canvas, status.twinFolder.empty() ? say("Delete game", "Apagar jogo")
@@ -314,7 +304,7 @@ void drawErase(Canvas& canvas, const GameEntry& game, const Status& status) {
     } else {  // there is another one of the same name: the whole path leaves no doubt
         canvas.text(game.displayName, 160, 52, Font::Body, theme::kText, Align::Center, kRowW - 20);
         int y = 71;
-        for (const std::string& line : folderLines(canvas, status, kRowW - 20)) {
+        for (const std::string& line : status.folderLines) {
             canvas.text(line, 160, y, Font::Small, theme::kTextSecondary, Align::Center);
             y += 15;
         }
@@ -394,6 +384,16 @@ void drawOpening(Canvas& canvas, const GameEntry& game, int frame, bool leaving)
 }
 
 }  // namespace
+
+std::vector<std::string> folderLines(const Canvas& canvas, const std::string& folder, const std::vector<std::size_t>& marks) {
+    constexpr std::size_t kLines = 2;
+    constexpr int kWidth = kRowW - 20;
+    std::vector<std::string> lines = pathLines(canvas, folder, kWidth, kLines + 1);
+    for (std::size_t letters = 48; lines.size() > kLines && letters >= 1; letters -= letters > 8 ? 4 : 1) {
+        lines = pathLines(canvas, aroundMarks(folder, marks, letters), kWidth, kLines + 1);
+    }
+    return lines.size() > kLines ? pathLines(canvas, folder, kWidth, kLines) : lines;
+}
 
 std::vector<std::string> shownCovers(const Browser& browser, const Carousel& carousel) {
     std::vector<std::string> codes{kNoCover};

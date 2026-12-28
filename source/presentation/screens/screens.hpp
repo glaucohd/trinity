@@ -20,8 +20,7 @@ struct Status {
     bool saveGoes = false;          // deleting the selected game deletes a save as well
     bool saveShared = false;        // it does not, because another game uses it
     std::string twinFolder;         // folder of this one, if there is another of the same name
-    std::string folder;             // the whole path of that folder
-    std::vector<std::size_t> folderMarks;  // where it differs from those of the others
+    std::vector<std::string> folderLines;  // the whole path of that folder, from folderLines()
     std::string fileSize;           // of the same game, empty if the card did not tell
     Carousel carousel;
     bool downloadCovers = true;
@@ -46,6 +45,9 @@ const GameEntry* gameAt(const Browser& browser, int x, int y);  // of the row th
 bool onNotice(const Status& status, int y);
 // `up` is how far the finger went, in pixels. Returns the part that became whole rows.
 int dragList(Browser& browser, int up);
+// A folder in up to two lines of the question. If it does not fit, what is left out is never what tells it from the
+// others, at `marks`. Measures letter by letter: once per question, not once per frame.
+std::vector<std::string> folderLines(const Canvas& canvas, const std::string& folder, const std::vector<std::size_t>& marks);
 void drawScreens(Canvas& canvas, const Browser& browser, const Status& status);
 void handleTouch(Browser& browser, int x, int y);
 bool onLetters(const Browser& browser, int x, int y);
