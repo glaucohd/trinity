@@ -47,6 +47,9 @@ public:
     // Another GBA file with the same name in another folder: the engine names the save after the file, so both would
     // write to the same one. The card does not tell upper from lower case.
     bool sharesSaveName(const GameEntry& game) const;
+    // The folder of a game that shares its name, from where it stops being equal to the folders of the others:
+    // "USA/GBA" for "/roms/USA/GBA" and "/roms/EUR/GBA". Empty if no other game has that name.
+    std::string folderApart(const GameEntry& game) const;
     // Sorted by indexLetter, then by name, case-insensitive for ASCII, id as the tie-breaker. Valid until the next change.
     std::vector<const GameEntry*> query(const LibraryFilter& filter) const;
     // What to call each of them on the screen: withoutRegion(), unless that is also the name of another game.

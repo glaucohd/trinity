@@ -53,6 +53,21 @@ void testLibrary() {
     assert(!library.sharesSaveName(*library.find("x/Pokemon")));
     library.upsert({"z/Pokemon", Platform::Gba, "POKÉMON", "/z/POKÉMON.gba"});
     assert(library.sharesSaveName(*library.find("x/Pokemon")) && !library.sharesSaveName(*library.find("y/Pokemon")));
+
+    const auto apart = [](std::vector<std::string> paths) {  // what the question about deleting the first one says
+        Library repeated;
+        for (const std::string& path : paths) repeated.upsert({path, Platform::Gba, "Game", path});
+        return repeated.folderApart(*repeated.find(paths[0]));
+    };
+    assert(apart({"sdmc:/roms/Game.gba"}).empty());
+    assert(apart({"sdmc:/c/USA/Nintendo/Game.gba", "sdmc:/c/EUR/Nintendo/Game.gba"}) == "USA/Nintendo");
+    assert(apart({"sdmc:/c/EUR/Nintendo/Game.gba", "sdmc:/c/USA/Nintendo/Game.gba"}) == "EUR/Nintendo");
+    assert(apart({"sdmc:/c/Games of the USA/Game.gba", "sdmc:/c/Games of the EUR/Game.gba"}) == "... of the USA");
+    assert(apart({"sdmc:/Game.gba", "sdmc:/roms/Game.gba"}) == "/" && apart({"sdmc:/roms/Game.gba", "sdmc:/Game.gba"}) == "roms");
+    assert(apart({"sdmc:/roms/Game.gba", "sdmc:/roms/gba/Game.gba"}) == "roms");
+    assert(apart({"sdmc:/roms/gba/Game.gba", "sdmc:/roms/Game.gba"}) == "roms/gba");
+    assert(apart({"Game.gba", "sdmc:/roms/Game.gba"}) == "/");  // a damaged list
+    assert(apart({"/a/ççççççççx/Game.gba", "/a/ççççççççy/Game.gba"}) == "...ççççx");
     const std::size_t before = library.size();
     library.forget("gone");
     library.forget("never there");

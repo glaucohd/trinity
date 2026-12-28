@@ -230,6 +230,7 @@ void Canvas::icon(Icon icon, int x, int y, u32 color) {
         case Icon::Wordmark: return sprite(ui_wordmark_idx, x, y, color);
         case Icon::Star: return sprite(ui_star_on_idx, x, y, color);
         case Icon::Slashes: return sprite(ui_slashes_idx, x, y, color);
+        case Icon::Gear: return sprite(ui_gear_idx, x, y, color);
     }
 }
 

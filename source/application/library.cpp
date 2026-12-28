@@ -112,11 +112,44 @@ void Library::forget(const std::string& id) {
     if (entry != entries_.end()) entries_.erase(entry);
 }
 
+namespace {
+
+bool sharesName(const GameEntry& other, const GameEntry& game) {
+    return other.platform == Platform::Gba && other.id != game.id && other.availability != Availability::Missing &&
+           sameFileName(other.displayName, game.displayName);
+}
+
+// Without "sdmc:" and without the last bar.
+std::string folderOf(const std::string& path) {
+    const std::size_t root = path.find('/');
+    return root == std::string::npos ? std::string() : path.substr(root, path.rfind('/') - root);
+}
+
+}  // namespace
+
 bool Library::sharesSaveName(const GameEntry& game) const {
-    return std::any_of(entries_.begin(), entries_.end(), [&](const GameEntry& other) {
-        return other.platform == Platform::Gba && other.id != game.id && other.availability != Availability::Missing &&
-               sameFileName(other.displayName, game.displayName);
-    });
+    return std::any_of(entries_.begin(), entries_.end(), [&](const GameEntry& other) { return sharesName(other, game); });
+}
+
+std::string Library::folderApart(const GameEntry& game) const {
+    constexpr std::size_t kBefore = 8;  // letters shown before the first different one
+    const std::string folder = folderOf(game.path);
+    std::size_t equal = std::string::npos;
+    for (const GameEntry& other : entries_) {
+        if (!sharesName(other, game)) continue;
+        const std::string theirs = folderOf(other.path);
+        std::size_t same = 0;
+        while (same < folder.size() && same < theirs.size() && folder[same] == theirs[same]) ++same;
+        equal = std::min(equal, same);
+    }
+    if (equal == std::string::npos) return "";
+    if (folder.empty()) return "/";
+    const std::size_t bar = equal == 0 ? 0 : folder.rfind('/', equal - 1);
+    std::size_t from = bar + 1;
+    if (equal <= from + kBefore) return folder.substr(from);
+    from = equal - kBefore;
+    while (from > 0 && (static_cast<unsigned char>(folder[from]) & 0xC0) == 0x80) --from;  // never inside a letter
+    return "..." + folder.substr(from);
 }
 
 void Library::setFavorites(const std::vector<std::string>& ids) {

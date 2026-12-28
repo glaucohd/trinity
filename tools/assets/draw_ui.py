@@ -46,6 +46,18 @@ def star(filled):
 
 
 
+def gear(d, s):
+    def ring(outer, inner):
+        points = []
+        for tooth in range(8):
+            for angle, radius in ((-12, inner), (-9, outer), (9, outer), (12, inner)):
+                a = math.radians(tooth * 45 + angle)
+                points.append(((9 + radius * math.sin(a)) * s, (9 - radius * math.cos(a)) * s))
+        return points
+    d.polygon(ring(8.8, 6.4), fill=WHITE)
+    d.ellipse([6.2 * s, 6.2 * s, 11.8 * s, 11.8 * s], fill=(0, 0, 0, 0))
+
+
 # TRINITY under the screen of the handheld, one character per pixel.
 BEZEL = ("### ##. # #..# # ### # #", ".#. # # # ##.# # .#. # #", ".#. ##. # #.## # .#. .#.", ".#. # # # #..# # .#. .#.", ".#. # # # #..# # .#. .#.")
 
@@ -173,6 +185,7 @@ def main():
     sprite("star_on", 15, 15, star(True))
     sprite("wordmark", 86, 14, wordmark)
     sprite("slashes", 27, 10, slashes)
+    sprite("gear", 18, 18, gear)
     for letter in "ABXYLR":
         sprite(f"key_{letter.lower()}", 18, 18, key(letter))
     handheld().save(ASSETS / "branding/gba-trinity.png")

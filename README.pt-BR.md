@@ -51,7 +51,7 @@ Para atualizar, instale a versão nova por cima: favoritos, capas e saves ficam.
 
 ## Usar
 
-O Trinity abre em inglês. Para mudar para português, toque no botão dos ajustes, no canto de baixo à esquerda (ou aperte SELECT), e escolha Português. A escolha fica gravada.
+O Trinity abre em inglês. Para mudar para português, toque na engrenagem, no canto de baixo à esquerda (ou aperte SELECT), e escolha Português. A escolha fica gravada.
 
 | No menu | |
 |---|---|
@@ -61,7 +61,7 @@ O Trinity abre em inglês. Para mudar para português, toque no botão dos ajust
 | X | Apaga o jogo e o save, depois de confirmar |
 | Y | Favorita |
 | L e R | Troca de aba |
-| SELECT, ou o botão dos ajustes | Ajustes: idioma e download de capas |
+| SELECT, ou a engrenagem | Ajustes: idioma e download de capas |
 
 | Dentro do jogo | |
 |---|---|

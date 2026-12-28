@@ -18,7 +18,7 @@
 > **Test version (0.7.3).** Works on an Old 3DS with Luma3DS 13.5. **Never tested on a New 3DS or a 2DS.** The engine runs
 > with full access to the console: keep a NAND backup outside the SD card before using it.
 >
-> The app is in English and Brazilian Portuguese. To change it, tap the sliders button (or press SELECT) and choose it.
+> The app is in English and Brazilian Portuguese. To change it, tap the gear (or press SELECT) and choose it.
 
 ## Not an emulator
 
@@ -61,7 +61,7 @@ To update, install the new version over the old one: favorites, covers and saves
 | X | Delete the game and its save, after confirming |
 | Y | Favorite |
 | L and R | Switch tabs |
-| SELECT, or the sliders button | Settings: language and cover downloads |
+| SELECT, or the gear | Settings: language and cover downloads |
 
 | In a game | |
 |---|---|

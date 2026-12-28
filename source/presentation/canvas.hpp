@@ -18,7 +18,7 @@ constexpr const char* kNoCover = "none";
 class Canvas {
 public:
     enum class Align { Left, Center, Right };
-    enum class Icon { Wordmark, Star, Slashes };
+    enum class Icon { Wordmark, Star, Slashes, Gear };
 
     Canvas();
     ~Canvas();

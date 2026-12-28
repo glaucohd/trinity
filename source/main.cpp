@@ -87,6 +87,8 @@ void readInput(trinity::Browser& browser, const trinity::Status& status) {
         if (repeated & binding.key) return gesture = {}, browser.handle(binding.action);
     }
 
+    if (down & ~KEY_TOUCH) gesture = {};  // the buttons that do nothing here as well
+
     if (gesture.on == Gesture::List && (!touching || (down & KEY_TOUCH))) {  // the finger left: a tap, if nothing changed meanwhile
         const Gesture tap = std::exchange(gesture, {});
         const trinity::GameEntry* game = trinity::gameAt(browser, tap.startX, tap.startY);
@@ -256,6 +258,9 @@ int main() {
         if (!covers.busy()) watch.report();
         hidScanInput();
         const bool pressed = hidKeysDown() != 0;
+        touchPosition finger;
+        hidTouchRead(&finger);
+        const bool dismissed = (hidKeysDown() & KEY_TOUCH) && trinity::onNotice(status, finger.py);  // it covers buttons: a tap takes it away
         if (status.readTotal > 0) gesture = {};
         else readInput(browser, status);  // the list is still changing under the player's fingers
         if (hidKeysDown() & KEY_START) break;
@@ -314,8 +319,8 @@ int main() {
             status.saveFailed = unsaved() && !save();
         }
         status.opening = false;
-        // After a failure every press tries again, and the notice stays until the card takes it.
-        if (pressed) status.saveFailed = unsaved() && !save();
+        // After a failure every press tries again, and the notice stays until the card takes it or a tap hides it.
+        if (pressed) status.saveFailed = unsaved() && !save() && !dismissed;
 
         bool changed = false;
         if (!scanner.progress().done) {
@@ -414,8 +419,7 @@ int main() {
             const bool shared = library.sharesSaveName(*chosen);
             status.saveGoes = saved && !shared;
             status.saveShared = saved && shared;
-            const std::size_t root = chosen->path.find('/');  // after "sdmc:"
-            status.twinFolder = shared ? chosen->path.substr(root, chosen->path.rfind('/') - root) : "";
+            status.twinFolder = library.folderApart(*chosen);
             struct stat file{};
             const bool sized = stat(chosen->path.c_str(), &file) == 0;
             status.fileSize = sized ? std::to_string(std::max<long long>(1, (file.st_size + 524288LL) / 1048576)) + " MB" : "";

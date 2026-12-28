@@ -21,9 +21,9 @@ constexpr int kTabMiddle[] = {75, 156, 237};
 constexpr int kRowY = 43, kRowH = 26, kRowStep = 27;
 constexpr int kLettersX = 288, kLettersW = 26, kLettersY = 43, kLetterH = 16;
 constexpr int kFooterLine = 205, kFooterMiddle = 223;
-constexpr int kHintLeft = 64, kHintY = 149, kHintA = 257;  // left: X in the list, B elsewhere
+constexpr int kGearX = 19, kHintX = 57, kHintY = 145, kHintA = 254;           // the list
+constexpr int kHintBack = 14, kHintSwitch = 118, kHintLanguage = 220;          // the other screens
 constexpr int kValueY = 43, kValueStep = 27, kLanguageRow = 4, kCoversRow = 5;
-constexpr int kHintLanguage = 236;
 constexpr int kNoticeY = 204;
 constexpr int kLanguageX = 150, kLanguageW = 78;  // two buttons side by side
 constexpr int kEraseButtonX = 70, kEraseButtonY = 102, kEraseButtonH = 34;
@@ -185,20 +185,7 @@ void hint(Canvas& canvas, char button, const char* label, int x, bool enabled = 
     canvas.text(label, x + 23, middle, Font::Small, enabled ? theme::kText : theme::kTextSecondary);
 }
 
-void drawFooter(Canvas& canvas, bool settings = false) {
-    if (settings) {  // two sliders: opens the settings with the stylus
-        canvas.roundRect(9, 209, 28, 18, 4, theme::kAccent);
-        for (const int row : {0, 1}) {
-            canvas.rect(14, 214 + row * 7, 18, 1, theme::kOnAccent);
-            canvas.rect(row == 0 ? 18 : 25, 212 + row * 7, 3, 5, theme::kOnAccent);
-        }
-    } else {
-        canvas.icon(Icon::Slashes, 10, 217, theme::kAccent);
-    }
-    canvas.rect(8, 231, 28, 1, theme::kAccent);
-    canvas.line(36, 231, 62, kFooterLine, theme::kAccent);
-    canvas.rect(62, kFooterLine, 250, 1, theme::kAccent);
-}
+void drawFooter(Canvas& canvas) { canvas.rect(kMargin, kFooterLine, kRowW, 1, theme::kAccent); }
 
 void split(Canvas& canvas, int x) { canvas.rect(x, kFooterMiddle - 8, 1, 16, theme::kDivider); }
 
@@ -244,11 +231,13 @@ void drawLibrary(Canvas& canvas, const Browser& browser, const Status& status) {
         canvas.text(std::string(1, browser.letter()), 252, middle, Font::Title, theme::kOnAccent, Align::Center);
     }
 
-    drawFooter(canvas, true);
+    drawFooter(canvas);
+    canvas.icon(Icon::Gear, kGearX, kFooterMiddle - 9, theme::kAccent);  // opens the settings with the stylus
     if (browser.selected()) {
-        hint(canvas, 'X', say("Delete", "Apagar"), kHintLeft);
+        hint(canvas, 'X', say("Delete", "Apagar"), kHintX);
         hint(canvas, 'A', say("Play", "Jogar"), kHintA, canPlay(*browser.selected()));
         hint(canvas, 'Y', browser.selected()->favorite ? say("Unfavorite", "Desfavoritar") : say("Favorite", "Favoritar"), kHintY);
+        split(canvas, kHintX - 7);
         split(canvas, kHintY - 7);
         split(canvas, kHintA - 7);
     }
@@ -279,25 +268,10 @@ void drawValueRow(Canvas& canvas, const char* label, const std::string& value, i
     canvas.rect(kMargin, y + 26, kRowW, 1, theme::kDivider);
 }
 
-// Cut in the middle: two folders usually differ at the end.
-std::string shortened(const Canvas& canvas, const std::string& text, int width) {
-    if (canvas.textWidth(text, Font::Body) <= width) return text;
-    const auto whole = [&](std::size_t at) {  // never inside a letter
-        while (at < text.size() && (static_cast<unsigned char>(text[at]) & 0xC0) == 0x80) ++at;
-        return at;
-    };
-    std::string cut = "...";
-    for (std::size_t kept = text.size(); kept > 0; --kept) {
-        cut = text.substr(0, whole(kept / 3)) + "..." + text.substr(whole(text.size() - (kept - kept / 3)));
-        if (canvas.textWidth(cut, Font::Body) <= width) break;
-    }
-    return cut;
-}
-
 void drawErase(Canvas& canvas, const GameEntry& game, const Status& status) {
     const std::string from = say("Delete from ", "Apagar de ");
     drawTitle(canvas, status.twinFolder.empty() ? say("Delete game", "Apagar jogo")
-                                                : from + shortened(canvas, status.twinFolder, 258 - canvas.textWidth(from, Font::Body)));
+                                                : from + status.twinFolder);
     int y = 58;
     for (const std::string& line : canvas.wrap(game.displayName, Font::Title, kRowW - 20, 2)) {
         canvas.text(line, 160, y, Font::Title, theme::kText, Align::Center);
@@ -312,7 +286,7 @@ void drawErase(Canvas& canvas, const GameEntry& game, const Status& status) {
     canvas.key('A', kEraseButtonX + 31, kEraseButtonY + kEraseButtonH / 2, theme::kDanger);
     canvas.text(say("Delete for good", "Apagar de vez"), kEraseButtonX + 50, kEraseButtonY + kEraseButtonH / 2, Font::Body, theme::kOnDanger);
     drawFooter(canvas);
-    hint(canvas, 'B', say("Cancel", "Cancelar"), kHintLeft);
+    hint(canvas, 'B', say("Cancel", "Cancelar"), kHintBack);
 }
 
 void drawCoversRow(Canvas& canvas, const Status& status) {
@@ -350,10 +324,10 @@ void drawAbout(Canvas& canvas, const Status& status) {
     drawLanguageRow(canvas);
     drawCoversRow(canvas, status);
     drawFooter(canvas);
-    hint(canvas, 'B', say("Back", "Voltar"), kHintLeft);
-    hint(canvas, 'Y', status.downloadCovers ? say("Turn off", "Desligar") : say("Turn on", "Ligar"), kHintY);
+    hint(canvas, 'B', say("Back", "Voltar"), kHintBack);
+    hint(canvas, 'Y', status.downloadCovers ? say("Turn off", "Desligar") : say("Turn on", "Ligar"), kHintSwitch);
     hint(canvas, 'X', say("Language", "Idioma"), kHintLanguage);
-    split(canvas, kHintY - 7);
+    split(canvas, kHintSwitch - 7);
     split(canvas, kHintLanguage - 7);
 }
 
@@ -455,16 +429,15 @@ void handleTouch(Browser& browser, int x, int y) {
     if (browser.screen() == Screen::Erase) {
         const bool erase = x >= kEraseButtonX && x < 320 - kEraseButtonX && y >= kEraseButtonY && y < kEraseButtonY + kEraseButtonH;
         if (erase) browser.handle(Action::Play);
-        else if (y >= kFooterLine && x >= kHintLeft - 8 && x < kHintY + 20) browser.handle(Action::Back);
+        else if (y >= kFooterLine && x < kHintSwitch - 7) browser.handle(Action::Back);
         return;
     }
     if (y >= kFooterLine) {
-        if (x < kHintLeft - 8) {
-            if (browser.screen() == Screen::Library) browser.handle(Action::About);
-            return;
+        if (browser.screen() == Screen::About) {
+            return browser.handle(x < kHintSwitch - 7 ? Action::Back : x < kHintLanguage - 7 ? Action::ToggleFavorite : Action::Erase);
         }
-        if (x < kHintY - 7) return browser.handle(browser.screen() == Screen::Library ? Action::Erase : Action::Back);
-        if (browser.screen() == Screen::About) return browser.handle(x < kHintLanguage - 7 ? Action::ToggleFavorite : Action::Erase);
+        if (x < kHintX - 7) return browser.handle(Action::About);
+        if (x < kHintY - 7) return browser.handle(Action::Erase);
         const bool play = x >= kHintA - 7;
         browser.handle(play ? Action::Play : Action::ToggleFavorite);
         return;
