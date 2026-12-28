@@ -25,7 +25,7 @@ constexpr int kGearX = 19, kHintX = 57, kHintY = 145, kHintA = 254;           //
 constexpr int kHintBack = 14, kHintSwitch = 118, kHintLanguage = 220;          // the other screens
 constexpr int kValueY = 43, kValueStep = 27, kLanguageRow = 4, kCoversRow = 5;
 constexpr int kNoticeY = 204;
-constexpr int kLanguageX = 150, kLanguageW = 78;  // two buttons side by side
+constexpr int kLanguageX = 126, kLanguageW = 90;  // two buttons side by side
 constexpr int kEraseButtonX = 70, kEraseButtonY = 102, kEraseButtonH = 34;
 
 // Only about the file. If the console is the problem, pressing A says which.
@@ -262,8 +262,8 @@ void drawTitle(Canvas& canvas, const std::string& title) {
 
 void drawValueRow(Canvas& canvas, const char* label, const std::string& value, int row) {
     const int y = kValueY + row * kValueStep;
-    canvas.text(label, kMargin + 4, y + 13, Font::Small, theme::kTextSecondary);
-    canvas.text(value, kMargin + kRowW - 4, y + 13, Font::Body, theme::kText, Align::Right, kRowW - 20 - canvas.textWidth(label, Font::Small));
+    canvas.text(label, kMargin + 4, y + 13, Font::Body, theme::kTextSecondary);
+    canvas.text(value, kMargin + kRowW - 4, y + 13, Font::Body, theme::kText, Align::Right, kRowW - 20 - canvas.textWidth(label, Font::Body));
     canvas.rect(kMargin, y + 26, kRowW, 1, theme::kDivider);
 }
 
@@ -323,23 +323,23 @@ void drawErase(Canvas& canvas, const GameEntry& game, const Status& status) {
 void drawCoversRow(Canvas& canvas, const Status& status) {
     const int y = kValueY + kCoversRow * kValueStep, right = kMargin + kRowW - 4;
     const bool on = status.downloadCovers;
-    canvas.text(say("Download covers", "Baixar capas automático"), kMargin + 4, y + 13, Font::Small, theme::kTextSecondary);
-    canvas.text(status.covers, right - 44, y + 13, Font::Small, theme::kText, Align::Right, 100);
+    canvas.text(say("Download covers", "Baixar capas"), kMargin + 4, y + 13, Font::Body, theme::kTextSecondary);
+    canvas.text(status.covers, right - 44, y + 13, Font::Body, theme::kText, Align::Right, 100);
     canvas.roundRect(right - 36, y + 4, 36, 18, 9, on ? theme::kAccent : theme::kDivider);
     canvas.roundRect(right - (on ? 15 : 33), y + 7, 12, 12, 6, on ? theme::kOnAccent : theme::kTextSecondary);
     canvas.rect(kMargin, y + 26, kRowW, 1, theme::kDivider);
 }
 
-// Everything in both languages, for who cannot read the current one.
+// The languages name themselves, for who cannot read the current one.
 void drawLanguageRow(Canvas& canvas) {
     const int y = kValueY + kLanguageRow * kValueStep;
-    canvas.text("Language / Idioma", kMargin + 4, y + 13, Font::Small, theme::kTextSecondary);
-    canvas.roundRect(kLanguageX, y + 2, 2 * kLanguageW, 22, 6, theme::kBand);
+    canvas.text(say("Language", "Idioma"), kMargin + 4, y + 13, Font::Body, theme::kTextSecondary);
+    canvas.roundRect(kLanguageX, y + 1, 2 * kLanguageW, 24, 6, theme::kBand);
     for (const Language each : {Language::English, Language::Portuguese}) {
         const int x = kLanguageX + (each == Language::Portuguese ? kLanguageW : 0);
         const bool chosen = each == language;
-        if (chosen) canvas.roundRect(x + 2, y + 4, kLanguageW - 4, 18, 4, theme::kAccent);
-        canvas.text(each == Language::Portuguese ? "Português" : "English", x + kLanguageW / 2, y + 13, Font::Small,
+        if (chosen) canvas.roundRect(x + 2, y + 3, kLanguageW - 4, 20, 4, theme::kAccent);
+        canvas.text(each == Language::Portuguese ? "Português" : "English", x + kLanguageW / 2, y + 13, Font::Body,
                     chosen ? theme::kOnAccent : theme::kText, Align::Center);
     }
     canvas.rect(kMargin, y + 26, kRowW, 1, theme::kDivider);
