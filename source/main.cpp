@@ -272,6 +272,8 @@ int main() {
     std::string described;  // id of the game that status.info is about
     bool saveAsked = false;   // to be written as soon as the writer is free
     bool saveHidden = false;  // the player already read that the card does not take the preferences
+    bool saveTold = false;    // the failure was on the screen, and not under another notice
+    std::string saveWarning;  // the last notice that said it
     std::set<std::string> twins;  // the other copies the question was about
     bool asked = false;    // the question about deleting it is on the screen
     hidSetRepeatParameters(18, 6);
@@ -295,12 +297,12 @@ int main() {
         else if (status.letterFrames > 0) --status.letterFrames;
         if (pressed) status.notice.clear();
         // The player was told that the card does not take the changes: from then on nothing stops them.
-        const bool told = status.saveFailed || saveHidden;
+        const bool told = saveTold || saveHidden;
         if (hidKeysDown() & KEY_START) {
             settle();
             if (told || !unsaved() || save()) break;
             status.saveFailed = true;
-            status.notice = trinity::say("Changes not saved. START leaves anyway.", "Não salvou as mudanças. START sai mesmo assim.");
+            status.notice = saveWarning = trinity::say("Changes not saved. START leaves anyway.", "Não salvou as mudanças. START sai mesmo assim.");
         }
         stillFrames = hidKeysHeld() != 0 || !status.carousel.settled() ? 0 : std::min(stillFrames + 1, 1000);
         covers.setQuiet(stillFrames > 20);
@@ -348,7 +350,7 @@ int main() {
             library.markPlayed(game->id);
             // The game may take over from inside open(): this is the last chance to save, and to say that it failed.
             if (!save() && matters && !told) {
-                status.notice = trinity::say("Changes not saved. A plays anyway.", "Não salvou as mudanças. A joga mesmo assim.");
+                status.notice = saveWarning = trinity::say("Changes not saved. A plays anyway.", "Não salvou as mudanças. A joga mesmo assim.");
             } else {
                 status.notice = launcher.open(*game, draw, [&] { status.leaving = true; });
                 status.leaving = false;
@@ -490,6 +492,8 @@ int main() {
         }
         asked = asking;
         trinity::drawScreens(canvas, browser, status);
+        if (!status.saveFailed) saveTold = false;
+        else if (status.notice.empty() || status.notice == saveWarning) saveTold = true;
         watch.end();
     }
     covers.cancel();
