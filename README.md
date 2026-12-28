@@ -37,14 +37,14 @@ puts a HOME Menu app in front of it: pick a game by its cover, press A and play.
 - Recent, Games and Favorites tabs, with letter shortcuts.
 - In-game panel: brightness, battery, clock and screen size.
 
-| | Trinity | open_agb_firm | Game as `.cia` | mGBA |
+| | Trinity | open_agb_firm | Game as `.cia` | GBA emulators |
 |---|---|---|---|---|
 | How it runs | **Native, on hardware** | Native, on hardware | Native, on hardware | Emulator |
 | Games must be converted | **No** | No | Yes, one by one | No |
-| How it opens | HOME Menu | Holding START at power on | One icon per game | App |
-| Leaving a game | Restarts the console | Powers the console off | Back to HOME | Back to the list |
-| Save states and fast forward | No | No | No | Yes |
-| Game Boy and Game Boy Color | No | No | No | Yes |
+| How it opens | HOME Menu | Holding START at power on | One icon per game | Varies |
+| Leaving a game | Restarts the console | Powers the console off | Back to HOME | Varies |
+| Save states and fast forward | No | No | No | Usually |
+| Game Boy and Game Boy Color | No | No | No | Some |
 
 ## Install
 

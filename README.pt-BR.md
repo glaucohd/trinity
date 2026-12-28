@@ -35,14 +35,14 @@ coloca na frente dele um aplicativo do menu HOME: escolha o jogo pela capa, aper
 - Abas Recentes, Jogos e Favoritos, com atalho por letra.
 - Painel durante o jogo: brilho, bateria, hora e tamanho da tela.
 
-| | Trinity | open_agb_firm | Jogo em `.cia` | mGBA |
+| | Trinity | open_agb_firm | Jogo em `.cia` | Emuladores de GBA |
 |---|---|---|---|---|
 | Como roda | **Nativo, no hardware** | Nativo, no hardware | Nativo, no hardware | Emulador |
 | Precisa converter o jogo | **Não** | Não | Sim, um por um | Não |
-| Como abre | Menu HOME | START ao ligar | Um ícone por jogo | Aplicativo |
-| Sair do jogo | Reinicia o console | Desliga o console | Volta ao HOME | Volta à lista |
-| Save state e avanço rápido | Não | Não | Não | Sim |
-| Game Boy e Game Boy Color | Não | Não | Não | Sim |
+| Como abre | Menu HOME | START ao ligar | Um ícone por jogo | Varia |
+| Sair do jogo | Reinicia o console | Desliga o console | Volta ao HOME | Varia |
+| Save state e avanço rápido | Não | Não | Não | Em geral, sim |
+| Game Boy e Game Boy Color | Não | Não | Não | Alguns |
 
 ## Instalar
 
