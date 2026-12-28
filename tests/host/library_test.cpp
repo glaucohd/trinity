@@ -72,6 +72,21 @@ void testLibrary() {
     assert(apart({"sdmc:/P/USA/Game.gba", "sdmc:/P/EUR/Game.gba", "sdmc:/Q/USA/Game.gba", "sdmc:/Q/EUR/Game.gba"}) == "P/USA");
     assert(apart({"Game.gba", "sdmc:/roms/Game.gba"}) == "/");  // a damaged list
     assert(apart({"/a/ççççççççx/Game.gba", "/a/ççççççççy/Game.gba"}) == "...ççççx");
+
+    const auto window = [](std::vector<std::string> paths, std::size_t letters) {
+        Library repeated;
+        for (const std::string& path : paths) repeated.upsert({path, Platform::Gba, "Game", path});
+        const GameEntry& first = *repeated.find(paths[0]);
+        return aroundMarks(wholeFolder(first.path), repeated.foldersPart(first), letters);
+    };
+    const std::string wide(60, 'w');
+    // Different near the start, and the same for much longer than two lines hold.
+    assert(window({"sdmc:/" + wide + "/USA/" + wide + "/" + wide + "/Game.gba", "sdmc:/" + wide + "/EUR/" + wide + "/" + wide + "/Game.gba"}, 5) == "...wwww/USA/w...");
+    // Three copies: apart from one near the start, from the other near the end.
+    assert(window({"/P/" + wide + "/USA/Game.gba", "/Q/" + wide + "/USA/Game.gba", "/P/" + wide + "/EUR/Game.gba"}, 4) == "/P/ww...www/USA/");
+    assert(window({"/roms/Game.gba", "/roms/gba/Game.gba"}, 4) == "/roms/");
+    assert(window({"/a/b/Game.gba", "/a/c/Game.gba"}, 40) == "/a/b/" && wholeFolder("Game.gba") == "/");
+    assert(window({"/" + wide + "çççx/Game.gba", "/" + wide + "çççy/Game.gba"}, 3) == "...ççx/");
     const std::size_t before = library.size();
     library.forget("gone");
     library.forget("never there");

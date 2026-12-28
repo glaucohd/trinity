@@ -21,6 +21,7 @@ struct Status {
     bool saveShared = false;        // it does not, because another game uses it
     std::string twinFolder;         // folder of this one, if there is another of the same name
     std::string folder;             // the whole path of that folder
+    std::vector<std::size_t> folderMarks;  // where it differs from those of the others
     std::string fileSize;           // of the same game, empty if the card did not tell
     Carousel carousel;
     bool downloadCovers = true;

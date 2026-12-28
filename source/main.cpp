@@ -9,6 +9,7 @@
 #include <set>
 #include <string>
 #include <string_view>
+#include <tuple>
 #include <utility>
 #include <vector>
 
@@ -219,9 +220,13 @@ int main() {
         if (saved) preferences = writer.writing();
         return saved;
     };
+    // Until this, a writing that is still going may fail, and unsaved() does not know.
+    const auto settle = [&] {
+        if (!writer.idle()) writer.wait(), finishWriting();
+    };
     // The screen waits: only for what cannot go on without it.
     const auto save = [&] {
-        if (!writer.idle()) writer.wait(), finishWriting();
+        settle();
         writer.start(current());
         writer.wait();
         return finishWriting();
@@ -282,13 +287,20 @@ int main() {
         const auto favorites = pressed ? library.favorites() : std::vector<std::string>();
         if (status.readTotal > 0) gesture = {};
         else readInput(browser, status);  // the list is still changing under the player's fingers
-        if (hidKeysDown() & KEY_START) break;
         // The same frame may change the list and ask to play: whatever draws next needs the carousel to match the list.
         status.carousel.follow(browser.selectedIndex(), browser.games().size(), browser.tab());
         if (browser.takeJump()) status.letterFrames = 60;
         else if (pressed) status.letterFrames = 0;
         else if (status.letterFrames > 0) --status.letterFrames;
         if (pressed) status.notice.clear();
+        // The player was told that the card does not take the changes: from then on nothing stops them.
+        const bool told = status.saveFailed || saveHidden;
+        if (hidKeysDown() & KEY_START) {
+            settle();
+            if (told || !unsaved() || save()) break;
+            status.saveFailed = true;
+            status.notice = trinity::say("Changes not saved. START leaves anyway.", "Não salvou as mudanças. START sai mesmo assim.");
+        }
         stillFrames = hidKeysHeld() != 0 || !status.carousel.settled() ? 0 : std::min(stillFrames + 1, 1000);
         covers.setQuiet(stillFrames > 20);
         const auto draw = [&] {
@@ -330,11 +342,17 @@ int main() {
             coversAsked = false;  // if the game does not open, they go on
             draw(), draw();  // the second waits for the first to reach the screen
             const auto recent = library.recent();
+            settle();
+            const bool matters = unsaved();  // a favorite or a setting, not only the game that is about to be played
             library.markPlayed(game->id);
-            save();  // the game may take over from inside open()
-            status.notice = launcher.open(*game, draw, [&] { status.leaving = true; });
-            status.leaving = false;
-            if (status.notice.empty()) break;
+            // The game may take over from inside open(): this is the last chance to save, and to say that it failed.
+            if (!save() && matters && !told) {
+                status.notice = trinity::say("Changes not saved. A plays anyway.", "Não salvou as mudanças. A joga mesmo assim.");
+            } else {
+                status.notice = launcher.open(*game, draw, [&] { status.leaving = true; });
+                status.leaving = false;
+                if (status.notice.empty()) break;
+            }
             library.setRecent(recent);  // it was not played after all
             saveHidden = false, status.saveFailed = unsaved() && !save();
         }
@@ -362,12 +380,27 @@ int main() {
         tellProgress();
         status.folderUnreadable = scanner.progress().unreadable;
 
+        // What the question about deleting says. Returns whether it is not what it said before.
+        const auto readQuestion = [&](const trinity::GameEntry& entry) {
+            const auto before = std::make_tuple(status.saveGoes, status.saveShared, status.folderMarks);
+            const bool saved = trinity::hasSaveFiles(kSaveFolder, entry.path);
+            const bool shared = library.sharesSaveName(entry);
+            status.saveGoes = saved && !shared;
+            status.saveShared = saved && shared;
+            status.twinFolder = library.folderApart(entry);
+            status.folder = trinity::wholeFolder(entry.path);
+            status.folderMarks = library.foldersPart(entry);
+            return before != std::make_tuple(status.saveGoes, status.saveShared, status.folderMarks);
+        };
         if (browser.takeEraseRequest()) {
             const trinity::GameEntry gone = *browser.selected();  // a copy: the library is about to forget it
             if (!scanner.progress().done) {
                 status.notice = trinity::say("Wait for the list to finish loading.", "Espere a lista terminar de carregar.");
             } else if (scanner.progress().unreadable || !scanner.found().count(gone.id)) {  // a game that was not seen may share the save
                 status.notice = trinity::say("The SD card did not answer: open Trinity again", "O cartão não respondeu: abra o Trinity de novo");
+            } else if (readQuestion(gone)) {  // the scan found or lost a copy just now: the answer was to another question
+                browser.handle(trinity::Action::Erase);
+                status.notice = trinity::say("The list changed. Check and confirm again.", "A lista mudou. Confira e confirme de novo.");
             } else if (unlink(gone.path.c_str()) != 0 && errno != ENOENT) {
                 trinity::appendLog(kLogFile, "apagar " + gone.path + ": erro " + std::to_string(errno));
                 status.notice = trinity::say("Could not delete the game.", "Não consegui apagar o jogo.");
@@ -449,13 +482,7 @@ int main() {
         }
         const bool asking = chosen && browser.screen() == trinity::Screen::Erase;
         if (asking && (!asked || changed)) {  // the scan may still find another game that uses the save
-            const bool saved = trinity::hasSaveFiles(kSaveFolder, chosen->path);
-            const bool shared = library.sharesSaveName(*chosen);
-            status.saveGoes = saved && !shared;
-            status.saveShared = saved && shared;
-            status.twinFolder = library.folderApart(*chosen);
-            const std::size_t root = chosen->path.find('/');  // after "sdmc:"
-            status.folder = root == std::string::npos ? "/" : chosen->path.substr(root, chosen->path.rfind('/') + 1 - root);
+            readQuestion(*chosen);
             struct stat file{};
             const bool sized = stat(chosen->path.c_str(), &file) == 0;
             status.fileSize = sized ? std::to_string(std::max<long long>(1, (file.st_size + 524288LL) / 1048576)) + " MB" : "";
@@ -467,7 +494,10 @@ int main() {
     covers.cancel();
     covers.join();
     watch.report();
-    if (!writer.idle()) writer.wait(), finishWriting();
-    if (browser.selectedId() != preferences.selectedId || unsaved()) save();
+    settle();
+    if (browser.selectedId() != preferences.selectedId || unsaved()) {
+        // The system is closing us and nothing can be shown any more: insist once.
+        if (!save() && !save()) trinity::appendLog(kLogFile, "preferencias nao gravadas na saida");
+    }
     return 0;
 }

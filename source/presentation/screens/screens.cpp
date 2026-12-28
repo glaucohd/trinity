@@ -281,9 +281,24 @@ std::vector<std::string> pathLines(const Canvas& canvas, const std::string& path
     }
     if (lines.size() > most) {
         lines.erase(lines.begin(), lines.end() - static_cast<std::ptrdiff_t>(most));
-        lines.front() = "..." + lines.front();
+        std::string& first = lines.front();
+        while (!first.empty() && canvas.textWidth("..." + first, Font::Small) > width) {
+            do first.erase(0, 1);
+            while (!first.empty() && (static_cast<unsigned char>(first.front()) & 0xC0) == 0x80);
+        }
+        first = "..." + first;
     }
     return lines;
+}
+
+// The folder in two lines. If it does not fit, what is left out is never what tells it from the others.
+std::vector<std::string> folderLines(const Canvas& canvas, const Status& status, int width) {
+    constexpr std::size_t kLines = 2;
+    std::vector<std::string> lines = pathLines(canvas, status.folder, width, kLines + 1);
+    for (std::size_t letters = 48; lines.size() > kLines && letters >= 4; letters -= 2) {
+        lines = pathLines(canvas, aroundMarks(status.folder, status.folderMarks, letters), width, kLines + 1);
+    }
+    return lines.size() > kLines ? pathLines(canvas, status.folder, width, kLines) : lines;
 }
 
 void drawErase(Canvas& canvas, const GameEntry& game, const Status& status) {
@@ -299,7 +314,7 @@ void drawErase(Canvas& canvas, const GameEntry& game, const Status& status) {
     } else {  // there is another one of the same name: the whole path leaves no doubt
         canvas.text(game.displayName, 160, 52, Font::Body, theme::kText, Align::Center, kRowW - 20);
         int y = 71;
-        for (const std::string& line : pathLines(canvas, status.folder, kRowW - 20, 2)) {
+        for (const std::string& line : folderLines(canvas, status, kRowW - 20)) {
             canvas.text(line, 160, y, Font::Small, theme::kTextSecondary, Align::Center);
             y += 15;
         }

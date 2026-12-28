@@ -24,6 +24,12 @@ char indexLetter(const std::string& name);
 // "Metroid Fusion" for "Metroid Fusion (USA)": without the regions, languages and revisions at the end of a file name.
 std::string_view withoutRegion(std::string_view name);
 
+// "/roms/gba/" for "sdmc:/roms/gba/Game.gba".
+std::string wholeFolder(const std::string& path);
+
+// Only the `letters` bytes on each side of every mark, with "..." where something is left out.
+std::string aroundMarks(const std::string& text, const std::vector<std::size_t>& marks, std::size_t letters);
+
 // In-memory catalog. Knows nothing about files, preferences or the screen.
 class Library {
 public:
@@ -50,6 +56,8 @@ public:
     // The folder of a game that shares its name, from where it stops being equal to the folders of the others:
     // "USA/GBA" for "/roms/USA/GBA" and "/roms/EUR/GBA". Empty if no other game has that name.
     std::string folderApart(const GameEntry& game) const;
+    // Where wholeFolder() of a game stops being equal to that of each other game of the same name. Sorted, once each.
+    std::vector<std::size_t> foldersPart(const GameEntry& game) const;
     // Sorted by indexLetter, then by name, case-insensitive for ASCII, id as the tie-breaker. Valid until the next change.
     std::vector<const GameEntry*> query(const LibraryFilter& filter) const;
     // What to call each of them on the screen: withoutRegion(), unless that is also the name of another game.

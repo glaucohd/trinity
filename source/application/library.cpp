@@ -163,6 +163,37 @@ std::string Library::folderApart(const GameEntry& game) const {
     return "..." + folder.substr(from);
 }
 
+std::vector<std::size_t> Library::foldersPart(const GameEntry& game) const {
+    const std::string folder = wholeFolder(game.path);
+    std::set<std::size_t> marks;
+    for (const GameEntry& other : entries_) {
+        if (!sharesName(other, game)) continue;
+        const std::string theirs = wholeFolder(other.path);
+        std::size_t same = 0;
+        while (same < folder.size() && same < theirs.size() && folder[same] == theirs[same]) ++same;
+        marks.insert(same);
+    }
+    return {marks.begin(), marks.end()};
+}
+
+std::string wholeFolder(const std::string& path) { return folderOf(path) + "/"; }
+
+std::string aroundMarks(const std::string& text, const std::vector<std::size_t>& marks, std::size_t letters) {
+    const auto inside = [&](std::size_t at) { return at < text.size() && (static_cast<unsigned char>(text[at]) & 0xC0) == 0x80; };
+    std::string kept;
+    std::size_t end = 0;  // of what was already looked at
+    for (const std::size_t mark : marks) {
+        std::size_t from = mark > letters ? mark - letters : 0;
+        while (from > 0 && inside(from)) --from;  // never half a letter
+        std::size_t to = std::min(text.size(), mark + letters);
+        while (inside(to)) ++to;
+        if (from > end + 3) kept += "...";
+        else from = end;  // the dots would take as much room as the letters
+        if (to > from) kept += text.substr(from, to - from), end = to;
+    }
+    return end + 3 < text.size() ? kept + "..." : kept + text.substr(end);
+}
+
 void Library::setFavorites(const std::vector<std::string>& ids) {
     favorites_ = ids;
     std::sort(favorites_.begin(), favorites_.end());
