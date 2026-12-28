@@ -253,7 +253,7 @@ void Canvas::cover(const std::string& code, float centreX, float centreY, float 
     }
     C2D_ImageTint tint;
     C2D_PlainImageTint(&tint, theme::kBackground, fade);
-    C2D_Image image = C2D_SpriteSheetGetImage(covers_, covers_box_idx);
+    C2D_Image image = C2D_SpriteSheetGetImage(covers_, covers_idx);
     static constexpr Tex3DS_SubTexture kWhole = {256, 256, 0.0f, 1.0f, 1.0f, 0.0f};
     for (const std::string& wanted : {std::string(kNoCover), code}) {  // the last one found wins
         for (Picture& picture : pictures_) {

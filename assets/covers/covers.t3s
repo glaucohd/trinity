@@ -1,2 +1,2 @@
--f rgba8 -z auto --atlas --border edge
+-f rgba8 -z auto
 box.png
