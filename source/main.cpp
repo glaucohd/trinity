@@ -24,6 +24,7 @@
 #include "platform/ctr/cover_downloader.hpp"
 #include "platform/ctr/cover_reader.hpp"
 #include "platform/ctr/launcher.hpp"
+#include "platform/ctr/preferences_writer.hpp"
 #include "presentation/canvas.hpp"
 #include "presentation/navigation/browser.hpp"
 #include "presentation/screens/screens.hpp"
@@ -200,16 +201,28 @@ int main() {
     bool listChecked = false;  // against the card
 
     bool downloadCovers = preferences.downloadCovers;
-    const auto save = [&] {
+    trinity::ctr::PreferencesWriter writer(store);
+    const auto current = [&] {
         trinity::Preferences next = preferences;
         next.favorites = library.favorites();
         next.selectedId = browser.selectedId();
         next.recent = library.recent();
         next.downloadCovers = downloadCovers;
         next.language = trinity::language;
-        if (!store.save(next)) return false;
-        preferences = std::move(next);  // only what reached the card counts as saved
-        return true;
+        return next;
+    };
+    // The writing that just ended. Only what reached the card counts as saved.
+    const auto finishWriting = [&] {
+        const bool saved = writer.finish();
+        if (saved) preferences = writer.writing();
+        return saved;
+    };
+    // The screen waits: only for what cannot go on without it.
+    const auto save = [&] {
+        if (!writer.idle()) writer.wait(), finishWriting();
+        writer.start(current());
+        writer.wait();
+        return finishWriting();
     };
     trinity::Status status;
     // Once the scan ends. True if games are gone: the browser has to look at the library again.
@@ -233,8 +246,9 @@ int main() {
     };
     // What the player set on purpose and the card does not have yet.
     const auto unsaved = [&] {
-        return library.favorites() != preferences.favorites || library.recent() != preferences.recent || downloadCovers != preferences.downloadCovers ||
-               trinity::language != preferences.language;
+        const trinity::Preferences& last = writer.idle() ? preferences : writer.writing();
+        return library.favorites() != last.favorites || library.recent() != last.recent || downloadCovers != last.downloadCovers ||
+               trinity::language != last.language;
     };
     status.console = trinity::ctr::probeConsole();
     status.saved = trinity::savedNames(kSaveFolder);
@@ -249,6 +263,7 @@ int main() {
     int offlineFrames = 0;  // since the downloads gave up
     std::set<std::string> withoutCover;
     std::string described;  // id of the game that status.info is about
+    bool saveAsked = false;   // to be written as soon as the writer is free
     bool saveHidden = false;  // the player already read that the card does not take the preferences
     bool asked = false;    // the question about deleting it is on the screen
     hidSetRepeatParameters(18, 6);
@@ -323,9 +338,8 @@ int main() {
         status.opening = false;
         // After a failure every press tries again, and the notice stays until the card takes it or a tap hides it.
         if (pressed) {
-            const bool failed = unsaved() && !save();
-            saveHidden = failed && (saveHidden || dismissed);
-            status.saveFailed = failed && !saveHidden;
+            if (dismissed) saveHidden = true, status.saveFailed = false;
+            saveAsked = saveAsked || unsaved();
         }
 
         bool changed = false;
@@ -372,16 +386,26 @@ int main() {
         if (browser.takeLanguageSwitch()) {
             using trinity::Language;
             trinity::language = trinity::language == Language::English ? Language::Portuguese : Language::English;
-            saveHidden = false, status.saveFailed = !save();
+            saveHidden = false, saveAsked = true;
         }
         const bool switched = browser.takeCoverSwitch();
         if (switched && !downloadCovers && !trinity::ctr::wifiConnected()) {
             status.notice = trinity::say("No Wi-Fi. Connect the console first.", "Sem Wi-Fi. Conecte o console para ligar.");
         } else if (switched) {
             downloadCovers = !downloadCovers;
-            saveHidden = false, status.saveFailed = !save();
+            saveHidden = false, saveAsked = true;
             covers.cancel();
             coversAsked = false;
+        }
+        if (writer.ready()) {
+            const bool saved = finishWriting();
+            if (saved) saveHidden = false;
+            status.saveFailed = !saved && !saveHidden;
+        }
+        if (saveAsked && writer.idle()) {
+            saveAsked = false;
+            if (unsaved()) writer.start(current());
+            else status.saveFailed = false;  // changed back before the card took it
         }
         const bool offline = covers.state() == trinity::ctr::CoverDownloader::State::NoInternet;
         offlineFrames = offline && !covers.busy() ? offlineFrames + 1 : 0;
@@ -437,6 +461,7 @@ int main() {
     covers.cancel();
     covers.join();
     watch.report();
+    if (!writer.idle()) writer.wait(), finishWriting();
     if (browser.selectedId() != preferences.selectedId || unsaved()) save();
     return 0;
 }
