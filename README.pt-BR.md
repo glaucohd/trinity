@@ -15,7 +15,7 @@
 |---|---|---|
 | <img src="docs/images/carrossel.gif" width="270" alt="Passando pelas capas e pelas abas Recentes, Jogos e Favoritos"> | <img src="docs/images/lista.gif" width="270" alt="Pulando pelas letras e abrindo a confirmação de apagar um jogo"> | <img src="docs/images/painel.png" width="270" alt="Painel com brilho, tamanho da tela, apagar tela e sair"> |
 
-> **Versão de testes (0.7.0).** Funciona em um Old 3DS com Luma3DS 13.5. **Nunca foi testado em New 3DS nem em 2DS.** O
+> **Versão de testes (0.7.1).** Funciona em um Old 3DS com Luma3DS 13.5. **Nunca foi testado em New 3DS nem em 2DS.** O
 > motor roda com acesso total ao console: tenha um backup da NAND guardado fora do cartão antes de usar.
 
 ## Não é emulador
@@ -51,17 +51,17 @@ Para atualizar, instale a versão nova por cima: favoritos, capas e saves ficam.
 
 ## Usar
 
-O Trinity abre em inglês. Para mudar para português, aperte SELECT e depois X. A escolha fica gravada.
+O Trinity abre em inglês. Para mudar para português, toque no botão dos ajustes, no canto de baixo à esquerda (ou aperte SELECT), e escolha Português. A escolha fica gravada.
 
 | No menu | |
 |---|---|
 | Direcional | Escolhe o jogo |
-| Toque nas letras | Vai para a letra |
+| Caneta | Arraste a lista, toque numa letra, toque no jogo para escolher e de novo para jogar |
 | A | Joga |
 | X | Apaga o jogo e o save, depois de confirmar |
 | Y | Favorita |
 | L e R | Troca de aba |
-| SELECT | Ajustes: idioma e download de capas |
+| SELECT, ou o botão dos ajustes | Ajustes: idioma e download de capas |
 
 | Dentro do jogo | |
 |---|---|

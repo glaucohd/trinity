@@ -36,6 +36,10 @@ struct Status {
     bool folderUnreadable = false;  // a folder exists, but the card failed while reading it
 };
 
+// The rows of the list. They answer when the finger leaves, because it may be there to drag them.
+bool onList(const Browser& browser, int x, int y);
+// `up` is how far the finger went, in pixels. Returns the part that became whole rows.
+int dragList(Browser& browser, int up);
 void drawScreens(Canvas& canvas, const Browser& browser, const Status& status);
 void handleTouch(Browser& browser, int x, int y);
 bool onLetters(const Browser& browser, int x, int y);

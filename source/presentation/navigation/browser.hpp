@@ -25,6 +25,8 @@ public:
     void selectTab(std::size_t tab);
     // First tap selects, a tap on the selected row plays it.
     void tapRow(std::size_t visibleRow);
+    // Moves the list under the finger. The selection stays unless it would leave the screen.
+    void scroll(int rows);
     // The letters the list goes through, in its order. Empty in the recent tab, which is not in alphabetical order.
     const std::string& letters() const { return letters_; }
     char letter() const { return selected() ? indexLetter(selected()->displayName) : '#'; }

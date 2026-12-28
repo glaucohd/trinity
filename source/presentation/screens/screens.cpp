@@ -24,6 +24,7 @@ constexpr int kFooterLine = 205, kFooterMiddle = 223;
 constexpr int kHintLeft = 64, kHintY = 149, kHintA = 257;  // left: X in the list, B elsewhere
 constexpr int kValueY = 43, kValueStep = 27, kLanguageRow = 4, kCoversRow = 5;
 constexpr int kHintLanguage = 236;
+constexpr int kLanguageX = 150, kLanguageW = 78;  // two buttons side by side
 constexpr int kEraseButtonX = 70, kEraseButtonY = 102, kEraseButtonH = 34;
 
 // Only about the file. If the console is the problem, pressing A says which.
@@ -183,8 +184,16 @@ void hint(Canvas& canvas, char button, const char* label, int x, bool enabled = 
     canvas.text(label, x + 23, middle, Font::Small, enabled ? theme::kText : theme::kTextSecondary);
 }
 
-void drawFooter(Canvas& canvas) {
-    canvas.icon(Icon::Slashes, 10, 217, theme::kAccent);
+void drawFooter(Canvas& canvas, bool settings = false) {
+    if (settings) {  // two sliders: opens the settings with the stylus
+        canvas.roundRect(9, 209, 28, 18, 4, theme::kAccent);
+        for (const int row : {0, 1}) {
+            canvas.rect(14, 214 + row * 7, 18, 1, theme::kOnAccent);
+            canvas.rect(row == 0 ? 18 : 25, 212 + row * 7, 3, 5, theme::kOnAccent);
+        }
+    } else {
+        canvas.icon(Icon::Slashes, 10, 217, theme::kAccent);
+    }
     canvas.rect(8, 231, 28, 1, theme::kAccent);
     canvas.line(36, 231, 62, kFooterLine, theme::kAccent);
     canvas.rect(62, kFooterLine, 250, 1, theme::kAccent);
@@ -234,7 +243,7 @@ void drawLibrary(Canvas& canvas, const Browser& browser, const Status& status) {
         canvas.text(std::string(1, browser.letter()), 252, middle, Font::Title, theme::kOnAccent, Align::Center);
     }
 
-    drawFooter(canvas);
+    drawFooter(canvas, true);
     if (browser.selected()) {
         hint(canvas, 'X', say("Delete", "Apagar"), kHintLeft);
         hint(canvas, 'A', say("Play", "Jogar"), kHintA, canPlay(*browser.selected()));
@@ -298,6 +307,21 @@ void drawCoversRow(Canvas& canvas, const Status& status) {
     canvas.rect(kMargin, y + 26, kRowW, 1, theme::kDivider);
 }
 
+// Everything in both languages, for who cannot read the current one.
+void drawLanguageRow(Canvas& canvas) {
+    const int y = kValueY + kLanguageRow * kValueStep;
+    canvas.text("Language / Idioma", kMargin + 4, y + 13, Font::Small, theme::kTextSecondary);
+    canvas.roundRect(kLanguageX, y + 2, 2 * kLanguageW, 22, 6, theme::kBand);
+    for (const Language each : {Language::English, Language::Portuguese}) {
+        const int x = kLanguageX + (each == Language::Portuguese ? kLanguageW : 0);
+        const bool chosen = each == language;
+        if (chosen) canvas.roundRect(x + 2, y + 4, kLanguageW - 4, 18, 4, theme::kAccent);
+        canvas.text(each == Language::Portuguese ? "Português" : "English", x + kLanguageW / 2, y + 13, Font::Small,
+                    chosen ? theme::kOnAccent : theme::kText, Align::Center);
+    }
+    canvas.rect(kMargin, y + 26, kRowW, 1, theme::kDivider);
+}
+
 void drawAbout(Canvas& canvas, const Status& status) {
     const ConsoleInfo& info = status.console;
     drawTitle(canvas, say("Console and settings", "Console e ajustes"));
@@ -305,7 +329,7 @@ void drawAbout(Canvas& canvas, const Status& status) {
     drawValueRow(canvas, say("System", "Sistema"), info.systemVersion.value_or(say("Unknown", "Desconhecido")), 1);
     drawValueRow(canvas, "Luma3DS", describeLuma(info), 2);
     drawValueRow(canvas, "Trinity", TRINITY_VERSION, 3);
-    drawValueRow(canvas, "Language / Idioma", say("English", "Português"), kLanguageRow);  // in both, for who cannot read the current one
+    drawLanguageRow(canvas);
     drawCoversRow(canvas, status);
     drawFooter(canvas);
     hint(canvas, 'B', say("Back", "Voltar"), kHintLeft);
@@ -382,6 +406,16 @@ bool onLetters(const Browser& browser, int x, int y) {
     return browser.screen() == Screen::Library && x >= kLettersX - 4 && y >= kLettersY && y < kLettersY + railOf(browser).cells() * kLetterH;
 }
 
+bool onList(const Browser& browser, int x, int y) {
+    return browser.screen() == Screen::Library && x >= kMargin && x < kMargin + rowWidth(browser) && y >= kRowY && y < kFooterLine;
+}
+
+int dragList(Browser& browser, int up) {
+    const int rows = up / kRowStep;
+    browser.scroll(rows);
+    return rows * kRowStep;
+}
+
 void touchLetters(Browser& browser, int y, bool slid) {
     const LetterRail rail = railOf(browser);
     if (rail.letters == 0) return;
@@ -400,7 +434,10 @@ void handleTouch(Browser& browser, int x, int y) {
         return;
     }
     if (y >= kFooterLine) {
-        if (x < kHintLeft - 8) return;
+        if (x < kHintLeft - 8) {
+            if (browser.screen() == Screen::Library) browser.handle(Action::About);
+            return;
+        }
         if (x < kHintY - 7) return browser.handle(browser.screen() == Screen::Library ? Action::Erase : Action::Back);
         if (browser.screen() == Screen::About) return browser.handle(x < kHintLanguage - 7 ? Action::ToggleFavorite : Action::Erase);
         const bool play = x >= kHintA - 7;
@@ -408,7 +445,10 @@ void handleTouch(Browser& browser, int x, int y) {
         return;
     }
     if (browser.screen() == Screen::About && y >= kValueY + kLanguageRow * kValueStep) {
-        return browser.handle(y >= kValueY + kCoversRow * kValueStep ? Action::ToggleFavorite : Action::Erase);
+        if (y >= kValueY + kCoversRow * kValueStep) return browser.handle(Action::ToggleFavorite);
+        const Language touched = x >= kLanguageX + kLanguageW ? Language::Portuguese : Language::English;
+        if (x >= kLanguageX && touched != language) browser.handle(Action::Erase);
+        return;
     }
     if (browser.screen() != Screen::Library) return;
     if (y < kBandH) {

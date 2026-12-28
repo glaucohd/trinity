@@ -62,11 +62,20 @@ constexpr const char* kCatalogFile = "sdmc:/trinity/config/games.txt";
 
 void readInput(trinity::Browser& browser) {
     static bool letters = false, slid = false;  // the finger went down on the letters, and moved since
-    static int start = 0;
+    static bool list = false, dragged = false;   // the same for the rows of the list
+    static int start = 0, lastX = 0, lastY = 0;
     const u32 down = hidKeysDown();
     if ((down & KEY_TOUCH) || !(hidKeysHeld() & KEY_TOUCH)) letters = false;  // even if a button is answered first
+    if (list && ((down & ~KEY_TOUCH) || !(hidKeysHeld() & KEY_TOUCH))) {
+        list = false;
+        if (!(down & ~KEY_TOUCH) && !dragged && trinity::onList(browser, lastX, lastY)) return trinity::handleTouch(browser, lastX, lastY);
+    }
     for (const Binding& binding : kPressed) {
         if (down & binding.key) return browser.handle(binding.action);  // one per frame: each screen must be seen before it is answered
+    }
+    if (browser.screen() == trinity::Screen::About && (down & (KEY_LEFT | KEY_RIGHT))) {  // the languages are side by side
+        const auto wanted = down & KEY_RIGHT ? trinity::Language::Portuguese : trinity::Language::English;
+        if (wanted != trinity::language) return browser.handle(trinity::Action::Erase);
     }
     const u32 repeated = hidKeysDownRepeat();  // reading it clears it: once per frame
     for (const Binding& binding : kRepeated) {
@@ -77,11 +86,17 @@ void readInput(trinity::Browser& browser) {
     hidTouchRead(&touch);
     if (down & KEY_TOUCH) {
         letters = trinity::onLetters(browser, touch.px, touch.py), slid = false, start = touch.py;
+        list = !letters && trinity::onList(browser, touch.px, touch.py), dragged = false;
+        lastX = touch.px, lastY = touch.py;
         if (letters) trinity::touchLetters(browser, touch.py, false);
+        else if (list) return;
         else trinity::handleTouch(browser, touch.px, touch.py);
     } else if (letters) {
         slid = slid || std::abs(touch.py - start) >= 4;
         if (slid) trinity::touchLetters(browser, touch.py, true);
+    } else if (list) {
+        dragged = dragged || std::abs(start - touch.py) >= 8;
+        if (dragged) start -= trinity::dragList(browser, start - touch.py);
     }
 }
 

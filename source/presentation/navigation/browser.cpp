@@ -72,6 +72,14 @@ void Browser::tapRow(std::size_t visibleRow) {
     }
 }
 
+void Browser::scroll(int rows) {
+    if (screen_ != Screen::Library || games_.size() <= kVisibleRows) return;
+    const int last = static_cast<int>(games_.size() - kVisibleRows);
+    first_ = static_cast<std::size_t>(std::clamp(static_cast<int>(first_) + rows, 0, last));
+    const std::size_t inside = std::clamp(selected_, first_, first_ + kVisibleRows - 1);
+    if (inside != selected_) select(inside);
+}
+
 void Browser::handle(Action action) {
     if (screen_ == Screen::Erase) {
         playRequested_ = false;

@@ -70,6 +70,21 @@ void testBrowser() {
 
     // Touch: the first tap selects, the second plays; taps outside the list do nothing.
     browser.selectTab(Browser::kFavoritesTab);
+    {
+        Browser list(library);
+        list.selectTab(Browser::kGamesTab);
+        while (list.selectedIndex() != 0) list.handle(Action::Up);
+        const std::size_t last = list.games().size() - Browser::kVisibleRows;
+        list.scroll(1);  // the first row left the screen: the choice goes with the finger
+        assert(list.firstVisible() == 1 && list.selectedIndex() == 1 && !list.takePlayRequest());
+        list.scroll(1000);
+        assert(list.firstVisible() == last && list.selectedIndex() == last);
+        list.scroll(-1000);
+        assert(list.firstVisible() == 0 && list.selectedIndex() == std::min(last, Browser::kVisibleRows - 1));
+        list.handle(Action::About);
+        list.scroll(1);
+        assert(list.firstVisible() == 0);
+    }
     browser.tapRow(0);
     assert(browser.screen() == Screen::Library && !browser.selected());
     browser.selectTab(Browser::kGamesTab);
