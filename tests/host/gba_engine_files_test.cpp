@@ -23,8 +23,8 @@ void testGbaEngineFiles() {
     assert(files.externalFirmsEnabled());
 
     assert(files.clean() && files.install(rom, "21:45", data, firm.size()).empty());
-    assert(readFile(paths.firm) == firm && readFile(paths.launch) == rom + "\n21:45\n" && !exists(paths.temp));
-    assert(files.install(rom + "2", "21:45", data, firm.size()).empty() && readFile(paths.launch) == rom + "2\n21:45\n");  // ours: replaced
+    assert(readFile(paths.firm) == firm && readFile(paths.launch) == rom + "\n21:45\nen\n" && !exists(paths.temp));
+    assert(files.install(rom + "2", "21:45", data, firm.size()).empty() && readFile(paths.launch) == rom + "2\n21:45\nen\n");  // ours: replaced
     assert(files.clean() && !exists(paths.firm) && nothingLeft());
 
     // The engine started and removed its two files.

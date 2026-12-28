@@ -41,6 +41,9 @@ void testBrowser() {
     browser.handle(Action::About);
     browser.handle(Action::ToggleFavorite);
     assert(browser.takeCoverSwitch() && !browser.takeCoverSwitch() && library.favorites() == favorites);
+    assert(!browser.takeLanguageSwitch());
+    browser.handle(Action::Erase);  // on that screen X changes the language and never deletes
+    assert(browser.screen() == Screen::About && browser.takeLanguageSwitch() && !browser.takeLanguageSwitch());
     browser.handle(Action::Back);
     browser.selectTab(Browser::kFavoritesTab);
     {

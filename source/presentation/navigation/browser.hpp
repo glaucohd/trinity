@@ -39,6 +39,8 @@ public:
     bool takeEraseRequest() { return std::exchange(eraseRequested_, false); }
     // True once after Y on the console screen, which turns the downloads on or off.
     bool takeCoverSwitch() { return std::exchange(coverSwitch_, false); }
+    // True once after X on the console screen.
+    bool takeLanguageSwitch() { return std::exchange(languageSwitch_, false); }
     // True once after going to a letter, even the current one: it says where the player is.
     bool takeJump() { return std::exchange(jumped_, false); }
     const std::vector<const GameEntry*>& games() const { return games_; }
@@ -59,6 +61,7 @@ private:
     bool eraseRequested_ = false;
     bool jumped_ = false;
     bool coverSwitch_ = false;
+    bool languageSwitch_ = false;
     std::vector<const GameEntry*> games_;
     std::vector<std::string> titles_;
     std::string letters_;

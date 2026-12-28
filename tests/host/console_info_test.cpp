@@ -1,4 +1,5 @@
 #include "domain/console_info.hpp"
+#include "domain/language.hpp"
 
 #include <cstdio>
 #include <string>
@@ -29,11 +30,15 @@ void testOldFolder();
 void testCoverDownload();
 
 int main() {
+    language = Language::Portuguese;
     expect("old xl", describe(modelFromRaw(1)), "Old 3DS XL");
     expect("new xl", describe(modelFromRaw(4)), "New 3DS XL");
     expect("model out of range", describe(modelFromRaw(6)), "Desconhecido");
     expect("americas", describe(regionFromRaw(1)), "Américas");
     expect("region out of range", describe(regionFromRaw(7)), "Desconhecido");
+    language = Language::English;
+    expect("unknown in English", describe(modelFromRaw(6)), "Unknown");
+    language = Language::Portuguese;
 
     ConsoleInfo info;
     expect("no luma", describeLuma(info), "Não detectado");
@@ -45,7 +50,9 @@ int main() {
     info.lumaOnSd = false;
     expect("luma with build on nand", describeLuma(info), "13.3.3 (pela CTRNAND)");
 
-    std::printf(failures ? "%d failure(s)\n" : "9 checks passed\n", failures);
+    language = Language::English;
+
+    std::printf(failures ? "%d failure(s)\n" : "10 checks passed\n", failures);
     testLibrary();
     testScanner();
     testPreferences();

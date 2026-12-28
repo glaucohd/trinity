@@ -15,10 +15,10 @@
 |---|---|---|
 | <img src="docs/images/carrossel.gif" width="270" alt="Browsing covers and the Recent, Games and Favorites tabs"> | <img src="docs/images/lista.gif" width="270" alt="Jumping by letter and opening the delete confirmation"> | <img src="docs/images/painel.png" width="270" alt="Panel with brightness, screen size, screen off and exit"> |
 
-> **Test version (0.6.0).** Works on an Old 3DS with Luma3DS 13.5. **Never tested on a New 3DS or a 2DS.** The engine runs
+> **Test version (0.7.0).** Works on an Old 3DS with Luma3DS 13.5. **Never tested on a New 3DS or a 2DS.** The engine runs
 > with full access to the console: keep a NAND backup outside the SD card before using it.
 >
-> The app's menus are in Brazilian Portuguese only for now.
+> The app is in English and Brazilian Portuguese. To change it, press SELECT and then X.
 
 ## Not an emulator
 
@@ -61,7 +61,7 @@ To update, install the new version over the old one: favorites, covers and saves
 | X | Delete the game and its save, after confirming |
 | Y | Favorite |
 | L and R | Switch tabs |
-| SELECT | Information and cover downloads |
+| SELECT | Settings: language and cover downloads |
 
 | In a game | |
 |---|---|

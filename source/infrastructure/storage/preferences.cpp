@@ -95,6 +95,7 @@ Preferences parse(std::string_view bytes) {
         else if (key == "selected_id") result.selectedId = value;
         else if (key == "recent") result.recent.emplace_back(value);
         else if (key == "download_covers") result.downloadCovers = value != "0";
+        else if (key == "language") result.language = value == "pt" ? Language::Portuguese : Language::English;
     }
     return result;
 }
@@ -114,6 +115,7 @@ bool encode(const Preferences& prefs, std::string& bytes) {
     for (const auto& id : prefs.favorites) if (!append("favorite=", id)) return false;
     for (const auto& id : prefs.recent) if (!append("recent=", id)) return false;
     if (!prefs.downloadCovers && !append("download_covers=", "0")) return false;
+    if (prefs.language == Language::Portuguese && !append("language=", "pt")) return false;
     return append("selected_id=", prefs.selectedId) && append("end=", "1");
 }
 

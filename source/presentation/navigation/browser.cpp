@@ -84,6 +84,7 @@ void Browser::handle(Action action) {
     if (playRequested_) selectedId_ = selected()->id;  // where to be when the player comes back
     if (screen_ == Screen::About) {
         if (action == Action::ToggleFavorite) coverSwitch_ = true;
+        if (action == Action::Erase) languageSwitch_ = true;
         if (action == Action::Back || action == Action::About) screen_ = Screen::Library;
         return;
     }

@@ -34,7 +34,7 @@ fi
 # TRINITY_BANNER=3d uses the animated model of cia/banner_model.py.
 picture=(-i cia/banner.png); if [ "${TRINITY_BANNER:-}" = 3d ]; then picture=(-ci cia/banner.cgfx); fi
 "$tools/bannertool" makebanner "${picture[@]}" -a cia/jingle.wav -o build/trinity.bnr
-"$tools/bannertool" makesmdh -s Trinity -l "Biblioteca GBA" -p "glaucohd" -i assets/branding/icon.png \
+"$tools/bannertool" makesmdh -s Trinity -l "GBA library" -p "Glauco Nascimento" -i assets/branding/icon.png \
     -r regionfree -f visible,nosavebackups -o build/trinity-cia.smdh
 python3 cia/small_icon.py build/trinity-cia.smdh cia/icon-24.png
 # The start-up screen is makerom's "Homebrew". TRINITY_LOGO=nosso uses cia/logo.bin: the same file with

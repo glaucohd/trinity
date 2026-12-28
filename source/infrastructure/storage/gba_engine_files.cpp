@@ -1,5 +1,7 @@
 #include "infrastructure/storage/gba_engine_files.hpp"
 
+#include "domain/language.hpp"
+
 #include <algorithm>
 #include <cerrno>
 #include <cstdio>
@@ -128,14 +130,14 @@ std::string GbaEngineFiles::install(const std::string& romPath, const std::strin
     print.add(firm, size);
     // The note goes before the file it describes, and the file arrives whole through a rename: whenever the console
     // loses power, the next start knows what is ours.
-    if (store(paths_.temp, firm, size) && store(paths_.launch, romPath + "\n" + clock + "\n") && store(paths_.note, print.text()) &&
+    if (store(paths_.temp, firm, size) && store(paths_.launch, romPath + "\n" + clock + "\n" + say("en", "pt") + "\n") && store(paths_.note, print.text()) &&
         std::rename(paths_.temp.c_str(), paths_.firm.c_str()) == 0) {
         const auto placed = fingerprint(paths_.firm);
         if (placed && placed->text() == print.text()) return {};
         std::remove(paths_.firm.c_str());  // ours, and damaged: there was no file here a moment ago
     }
     clean();
-    return "O cartão não aceitou a gravação";
+    return say("The SD card refused the file", "O cartão não aceitou a gravação");
 }
 
 }  // namespace trinity

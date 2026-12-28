@@ -1,5 +1,6 @@
 #include "presentation/screens/screens.hpp"
 
+#include "domain/language.hpp"
 #include "presentation/navigation/letter_rail.hpp"
 #include "presentation/theme.hpp"
 
@@ -21,7 +22,8 @@ constexpr int kRowY = 43, kRowH = 26, kRowStep = 27;
 constexpr int kLettersX = 288, kLettersW = 26, kLettersY = 43, kLetterH = 16;
 constexpr int kFooterLine = 205, kFooterMiddle = 223;
 constexpr int kHintLeft = 64, kHintY = 149, kHintA = 257;  // left: X in the list, B elsewhere
-constexpr int kValueY = 43, kValueStep = 27, kCoversRow = 5;
+constexpr int kValueY = 43, kValueStep = 27, kLanguageRow = 4, kCoversRow = 5;
+constexpr int kHintLanguage = 236;
 constexpr int kEraseButtonX = 70, kEraseButtonY = 102, kEraseButtonH = 34;
 
 // Only about the file. If the console is the problem, pressing A says which.
@@ -33,9 +35,9 @@ bool canPlay(const GameEntry& game) {
 const char* problemOf(const GameEntry& game) {
     switch (game.availability) {
         case Availability::PendingValidation: return "";
-        case Availability::Suspicious: return "Arquivo suspeito: pode não abrir";
-        case Availability::Invalid: return "Arquivo ilegível";
-        case Availability::Missing: return "Não encontrado no cartão";
+        case Availability::Suspicious: return say("Suspicious file: it may not open", "Arquivo suspeito: pode não abrir");
+        case Availability::Invalid: return say("Unreadable file", "Arquivo ilegível");
+        case Availability::Missing: return say("Not found on the SD card", "Não encontrado no cartão");
     }
     return "";
 }
@@ -72,13 +74,13 @@ void stepLine(Canvas& canvas, int x0, int x1, int x2, int y, u32 color) {
 // In place of the covers, which would jump around while the list fills up.
 void drawReading(Canvas& canvas, const Status& status) {
     constexpr int kLeft = 70, kWidth = 260, kTop = 122;
-    canvas.text(status.readAgain ? "Lendo os jogos novos" : "Lendo os seus jogos", 200, 88, Font::Title, theme::kText, Align::Center);
+    canvas.text(status.readAgain ? say("Reading the new games", "Lendo os jogos novos") : say("Reading your games", "Lendo os seus jogos"), 200, 88, Font::Title, theme::kText, Align::Center);
     canvas.roundRect(kLeft, kTop, kWidth, 12, 6, theme::kBand);
     const int done = std::min(status.readDone, status.readTotal);
     canvas.roundRect(kLeft, kTop, std::max(12, kWidth * done / status.readTotal), 12, 6, theme::kAccent);
-    canvas.text(std::to_string(done) + " de " + std::to_string(status.readTotal), 200, 152, Font::Body, theme::kText, Align::Center);
-    canvas.text("Isso pode levar um tempo.", 200, 178, Font::Small, theme::kTextSecondary, Align::Center);
-    canvas.text("Da próxima vez, a lista abre na hora.", 200, 196, Font::Small, theme::kTextSecondary, Align::Center);
+    canvas.text(std::to_string(done) + say(" of ", " de ") + std::to_string(status.readTotal), 200, 152, Font::Body, theme::kText, Align::Center);
+    canvas.text(say("This may take a while.", "Isso pode levar um tempo."), 200, 178, Font::Small, theme::kTextSecondary, Align::Center);
+    canvas.text(say("Next time, the list opens right away.", "Da próxima vez, a lista abre na hora."), 200, 196, Font::Small, theme::kTextSecondary, Align::Center);
 }
 
 // The save, on the list: 11 x 11.
@@ -90,10 +92,10 @@ void disk(Canvas& canvas, int x, int y, u32 color, u32 behind) {
 
 bool hasSave(const Status& status, const GameEntry& game) { return status.saved.count(game.displayName) != 0; }
 
-// "Ação · 2004 · Tem save": only what is known.
+// "Action · 2004 · Has a save": only what is known.
 std::string describe(const GameEntry& game, const Status& status) {
     std::string line;
-    for (const std::string& part : {status.info.genre, status.info.year, std::string(hasSave(status, game) ? "Tem save" : "")}) {
+    for (const std::string& part : {genreName(status.info.genre), status.info.year, std::string(hasSave(status, game) ? say("Has a save", "Tem save") : "")}) {
         if (!part.empty()) line += (line.empty() ? "" : "  ·  ") + part;
     }
     return line;
@@ -114,10 +116,10 @@ void drawTop(Canvas& canvas, const Browser& browser, const Status& status) {
     if (!game) {
         const bool favorites = browser.tab() == Browser::kFavoritesTab;
         const bool recent = browser.tab() == Browser::kRecentTab;
-        const char* title = favorites ? "Nenhum favorito" : recent ? "Nada jogado ainda" : "Nenhum jogo de GBA";
-        const char* hint = favorites ? "Pressione Y em um jogo para adicioná-lo" : recent ? "Os últimos jogos que você abrir ficam aqui" : "Coloque arquivos .gba na pasta roms/gba";
-        if (!favorites && !recent && status.folderUnreadable) title = "Leitura incompleta", hint = "O cartão não respondeu a tudo";
-        if (status.scanning) title = "Procurando jogos", hint = "Lendo o cartão";
+        const char* title = favorites ? say("No favorites", "Nenhum favorito") : recent ? say("Nothing played yet", "Nada jogado ainda") : say("No GBA games", "Nenhum jogo de GBA");
+        const char* hint = favorites ? say("Press Y on a game to add it", "Pressione Y em um jogo para adicioná-lo") : recent ? say("The last games you open stay here", "Os últimos jogos que você abrir ficam aqui") : say("Put .gba files in the roms/gba folder", "Coloque arquivos .gba na pasta roms/gba");
+        if (!favorites && !recent && status.folderUnreadable) title = say("Incomplete reading", "Leitura incompleta"), hint = say("The SD card did not answer everything", "O cartão não respondeu a tudo");
+        if (status.scanning) title = say("Looking for games", "Procurando jogos"), hint = say("Reading the SD card", "Lendo o cartão");
         canvas.text(title, 200, 112, Font::Title, theme::kText, Align::Center);
         canvas.text(hint, 200, 142, Font::Small, theme::kTextSecondary, Align::Center);
         return;
@@ -134,7 +136,8 @@ void drawTop(Canvas& canvas, const Browser& browser, const Status& status) {
     const std::string problem = problemOf(*game);
     canvas.text(problem.empty() ? describe(*game, status) : problem, 200, 206, Font::Small,
                 problem.empty() ? theme::kTextSecondary : theme::kWarning, Align::Center);
-    canvas.text(std::to_string(browser.selectedIndex() + 1) + " de " + std::to_string(browser.games().size()), 388, 227, Font::Small,
+    canvas.text(say("SELECT: settings", "SELECT: ajustes"), 46, 227, Font::Small, theme::kTextSecondary);
+    canvas.text(std::to_string(browser.selectedIndex() + 1) + say(" of ", " de ") + std::to_string(browser.games().size()), 388, 227, Font::Small,
                 theme::kTextSecondary, Align::Right);
 }
 
@@ -144,13 +147,13 @@ void shoulder(Canvas& canvas, char button, int x) {
 }
 
 void drawTabs(Canvas& canvas, const Browser& browser) {
-    constexpr const char* kNames[] = {"Recentes", "Jogos", "Favoritos"};
+    const char* const names[] = {say("Recent", "Recentes"), say("Games", "Jogos"), say("Favorites", "Favoritos")};
     canvas.rect(0, 0, 320, kBandH, theme::kBand);
     shoulder(canvas, 'L', 8);
     shoulder(canvas, 'R', 290);
     for (std::size_t tab = 0; tab < Browser::kTabs; ++tab) {
         const bool open = tab == browser.tab();
-        canvas.text(kNames[tab], kTabMiddle[tab], 19, Font::Body, open ? theme::kText : theme::kTextSecondary, Align::Center);
+        canvas.text(names[tab], kTabMiddle[tab], 19, Font::Body, open ? theme::kText : theme::kTextSecondary, Align::Center);
         if (open) canvas.rect(kTabMiddle[tab] - 34, kBandH - 4, 68, 3, theme::kAccent);
     }
 }
@@ -233,9 +236,9 @@ void drawLibrary(Canvas& canvas, const Browser& browser, const Status& status) {
 
     drawFooter(canvas);
     if (browser.selected()) {
-        hint(canvas, 'X', "Apagar", kHintLeft);
-        hint(canvas, 'A', "Jogar", kHintA, canPlay(*browser.selected()));
-        hint(canvas, 'Y', browser.selected()->favorite ? "Desfavoritar" : "Favoritar", kHintY);
+        hint(canvas, 'X', say("Delete", "Apagar"), kHintLeft);
+        hint(canvas, 'A', say("Play", "Jogar"), kHintA, canPlay(*browser.selected()));
+        hint(canvas, 'Y', browser.selected()->favorite ? say("Unfavorite", "Desfavoritar") : say("Favorite", "Favoritar"), kHintY);
         split(canvas, kHintY - 7);
         split(canvas, kHintA - 7);
     }
@@ -244,12 +247,12 @@ void drawLibrary(Canvas& canvas, const Browser& browser, const Status& status) {
 // In place of the list, whose buttons do nothing until the read is over.
 void drawWait(Canvas& canvas, const Status& status) {
     canvas.rect(0, 0, 320, kBandH, theme::kBand);
-    canvas.text("Preparando a lista", kMargin + 4, 19, Font::Body, theme::kText);
+    canvas.text(say("Preparing the list", "Preparando a lista"), kMargin + 4, 19, Font::Body, theme::kText);
     canvas.icon(Icon::Slashes, 282, 14, theme::kAccent);
-    canvas.text("Aguarde um pouco", 160, 96, Font::Title, theme::kText, Align::Center);
-    canvas.text("Os jogos aparecem aqui quando terminar.", 160, 124, Font::Small, theme::kTextSecondary, Align::Center);
+    canvas.text(say("Please wait", "Aguarde um pouco"), 160, 96, Font::Title, theme::kText, Align::Center);
+    canvas.text(say("The games show up here when it is done.", "Os jogos aparecem aqui quando terminar."), 160, 124, Font::Small, theme::kTextSecondary, Align::Center);
     canvas.roundRect(kMargin, 152, kRowW, kRowH, 6, theme::kBand);
-    if (!status.reading.empty()) canvas.text("Lendo: " + status.reading, 160, 152 + kRowH / 2, Font::Small, theme::kText, Align::Center, kRowW - 24);
+    if (!status.reading.empty()) canvas.text(say("Reading: ", "Lendo: ") + status.reading, 160, 152 + kRowH / 2, Font::Small, theme::kText, Align::Center, kRowW - 24);
     drawFooter(canvas);
 }
 
@@ -267,28 +270,28 @@ void drawValueRow(Canvas& canvas, const char* label, const std::string& value, i
 }
 
 void drawErase(Canvas& canvas, const GameEntry& game, const Status& status) {
-    drawTitle(canvas, status.twinFolder.empty() ? "Apagar jogo" : "Apagar o da pasta " + status.twinFolder);
+    drawTitle(canvas, status.twinFolder.empty() ? say("Delete game", "Apagar jogo") : say("Delete the one in folder ", "Apagar o da pasta ") + status.twinFolder);
     int y = 58;
     for (const std::string& line : canvas.wrap(game.displayName, Font::Title, kRowW - 20, 2)) {
         canvas.text(line, 160, y, Font::Title, theme::kText, Align::Center);
         y += 24;
     }
     const std::string freed = status.fileSize.empty() ? "" : " (" + status.fileSize + ")";
-    canvas.text(status.saveGoes ? "O jogo" + freed + " e o save serão apagados." : "O jogo" + freed + " será apagado.", 160, 158, Font::Small,
+    canvas.text(say("The game", "O jogo") + freed + (status.saveGoes ? say(" and its save will be deleted.", " e o save serão apagados.") : say(" will be deleted.", " será apagado.")), 160, 158, Font::Small,
                 theme::kText, Align::Center);
-    canvas.text(status.saveShared ? "O save fica: outro jogo de mesmo nome usa ele." : "Não dá para desfazer.", 160, 178, Font::Small, theme::kTextSecondary, Align::Center);
+    canvas.text(status.saveShared ? say("The save stays: a game of the same name uses it.", "O save fica: outro jogo de mesmo nome usa ele.") : say("This cannot be undone.", "Não dá para desfazer."), 160, 178, Font::Small, theme::kTextSecondary, Align::Center);
     canvas.roundRect(kEraseButtonX, kEraseButtonY, 320 - 2 * kEraseButtonX, kEraseButtonH, 8, theme::kDanger);
     canvas.roundRect(kEraseButtonX + 22, kEraseButtonY + kEraseButtonH / 2 - 9, 18, 18, 9, theme::kOnDanger);
     canvas.key('A', kEraseButtonX + 31, kEraseButtonY + kEraseButtonH / 2, theme::kDanger);
-    canvas.text("Apagar de vez", kEraseButtonX + 50, kEraseButtonY + kEraseButtonH / 2, Font::Body, theme::kOnDanger);
+    canvas.text(say("Delete for good", "Apagar de vez"), kEraseButtonX + 50, kEraseButtonY + kEraseButtonH / 2, Font::Body, theme::kOnDanger);
     drawFooter(canvas);
-    hint(canvas, 'B', "Cancelar", kHintLeft);
+    hint(canvas, 'B', say("Cancel", "Cancelar"), kHintLeft);
 }
 
 void drawCoversRow(Canvas& canvas, const Status& status) {
     const int y = kValueY + kCoversRow * kValueStep, right = kMargin + kRowW - 4;
     const bool on = status.downloadCovers;
-    canvas.text("Baixar capas automático", kMargin + 4, y + 13, Font::Small, theme::kTextSecondary);
+    canvas.text(say("Download covers", "Baixar capas automático"), kMargin + 4, y + 13, Font::Small, theme::kTextSecondary);
     canvas.text(status.covers, right - 44, y + 13, Font::Small, theme::kText, Align::Right, 100);
     canvas.roundRect(right - 36, y + 4, 36, 18, 9, on ? theme::kAccent : theme::kDivider);
     canvas.roundRect(right - (on ? 15 : 33), y + 7, 12, 12, 6, on ? theme::kOnAccent : theme::kTextSecondary);
@@ -297,17 +300,19 @@ void drawCoversRow(Canvas& canvas, const Status& status) {
 
 void drawAbout(Canvas& canvas, const Status& status) {
     const ConsoleInfo& info = status.console;
-    drawTitle(canvas, "Este console");
-    drawValueRow(canvas, "Modelo", describe(info.model), 0);
-    drawValueRow(canvas, "Região", describe(info.region), 1);
-    drawValueRow(canvas, "Sistema", info.systemVersion.value_or("Desconhecido"), 2);
-    drawValueRow(canvas, "Luma3DS", describeLuma(info), 3);
-    drawValueRow(canvas, "Trinity", TRINITY_VERSION, 4);
+    drawTitle(canvas, say("Console and settings", "Console e ajustes"));
+    drawValueRow(canvas, "Console", describe(info.model) + "  ·  " + describe(info.region), 0);
+    drawValueRow(canvas, say("System", "Sistema"), info.systemVersion.value_or(say("Unknown", "Desconhecido")), 1);
+    drawValueRow(canvas, "Luma3DS", describeLuma(info), 2);
+    drawValueRow(canvas, "Trinity", TRINITY_VERSION, 3);
+    drawValueRow(canvas, "Language / Idioma", say("English", "Português"), kLanguageRow);  // in both, for who cannot read the current one
     drawCoversRow(canvas, status);
     drawFooter(canvas);
-    hint(canvas, 'B', "Voltar", kHintLeft);
-    hint(canvas, 'Y', status.downloadCovers ? "Desligar" : "Ligar", kHintY);
+    hint(canvas, 'B', say("Back", "Voltar"), kHintLeft);
+    hint(canvas, 'Y', status.downloadCovers ? say("Turn off", "Desligar") : say("Turn on", "Ligar"), kHintY);
+    hint(canvas, 'X', say("Language", "Idioma"), kHintLanguage);
     split(canvas, kHintY - 7);
+    split(canvas, kHintLanguage - 7);
 }
 
 // Moves for as long as Trinity is in charge. No percentage: nobody knows how long the switch takes.
@@ -322,7 +327,7 @@ void drawOpening(Canvas& canvas, const GameEntry& game, const std::string& title
         canvas.text(line, 138, y, Font::Body, theme::kText);
         y += 19;
     }
-    canvas.text("Iniciando jogo…", 138, y + 3, Font::Small, theme::kTextSecondary);
+    canvas.text(say("Starting game…", "Iniciando jogo…"), 138, y + 3, Font::Small, theme::kTextSecondary);
     canvas.outline(20, 164, 280, 12, 6, theme::kDivider, theme::kBackground);
     // A light that crosses the track, clipped at both ends.
     constexpr int kTrackX = 23, kTrackW = 274, kLight = 90;
@@ -364,7 +369,7 @@ void drawScreens(Canvas& canvas, const Browser& browser, const Status& status) {
     }
     const std::string notice = status.opening          ? ""
                                : !status.notice.empty() ? status.notice
-                               : status.saveFailed      ? "Não consegui salvar no cartão"
+                               : status.saveFailed      ? say("Could not save to the SD card", "Não consegui salvar no cartão")
                                                         : "";
     if (!notice.empty()) {
         canvas.roundRect(kMargin, 204, kRowW, 32, 4, theme::kWarning);
@@ -397,12 +402,13 @@ void handleTouch(Browser& browser, int x, int y) {
     if (y >= kFooterLine) {
         if (x < kHintLeft - 8) return;
         if (x < kHintY - 7) return browser.handle(browser.screen() == Screen::Library ? Action::Erase : Action::Back);
-        const bool play = browser.screen() != Screen::About && x >= kHintA - 7;
+        if (browser.screen() == Screen::About) return browser.handle(x < kHintLanguage - 7 ? Action::ToggleFavorite : Action::Erase);
+        const bool play = x >= kHintA - 7;
         browser.handle(play ? Action::Play : Action::ToggleFavorite);
         return;
     }
-    if (browser.screen() == Screen::About && y >= kValueY + kCoversRow * kValueStep) {
-        return browser.handle(Action::ToggleFavorite);
+    if (browser.screen() == Screen::About && y >= kValueY + kLanguageRow * kValueStep) {
+        return browser.handle(y >= kValueY + kCoversRow * kValueStep ? Action::ToggleFavorite : Action::Erase);
     }
     if (browser.screen() != Screen::Library) return;
     if (y < kBandH) {

@@ -1,6 +1,6 @@
 diff --git a/include/arm11/eeprom_type.h b/include/arm11/eeprom_type.h
 new file mode 100644
-index 0000000..5590669
+index 0000000..c3857ea
 --- /dev/null
 +++ b/include/arm11/eeprom_type.h
 @@ -0,0 +1,20 @@
@@ -42,14 +42,15 @@ index cfc755d..75a1f38 100644
 +void OAF_videoSetOriginal(bool original);
 \ No newline at end of file
 diff --git a/include/arm11/open_agb_firm.h b/include/arm11/open_agb_firm.h
-index 653a3e7..f4a835d 100644
+index 653a3e7..f87c35f 100644
 --- a/include/arm11/open_agb_firm.h
 +++ b/include/arm11/open_agb_firm.h
-@@ -28,8 +28,16 @@ extern "C"
+@@ -28,8 +28,17 @@ extern "C"
  #endif
  
  Result oafParseConfigEarly(void);
 +const char* oafGameTitle(void);
++bool oafPortuguese(void); // The language of the panel: otherwise English.
 +int oafClock(void);        // Minutes since midnight, or -1 if unknown.
 +int oafBrightness(void);   // 1 to TRINITY_BRIGHTNESS_LEVELS.
 +void oafSetBrightness(int level);
@@ -75,7 +76,7 @@ index 1f5de20..cc5fe94 100644
  
  #ifdef __cplusplus
 diff --git a/source/arm11/main.c b/source/arm11/main.c
-index 5bf6b90..4442e5c 100644
+index 5bf6b90..5809d5f 100644
 --- a/source/arm11/main.c
 +++ b/source/arm11/main.c
 @@ -16,20 +16,117 @@
@@ -196,12 +197,13 @@ index 5bf6b90..4442e5c 100644
  	Result res = oafParseConfigEarly();
  	GFX_init(GFX_BGR8, GFX_BGR565, GFX_TOP_2D);
  	changeBacklight(0); // Apply backlight config.
-@@ -38,10 +135,39 @@ int main(void)
+@@ -38,10 +135,40 @@ int main(void)
  
  	if(res == RES_OK && (res = oafInitAndRun()) == RES_OK)
  	{
 +		u32 homeFrames = 0;
 +		strcpy(g_panel.title, oafGameTitle());
++		g_panel.portuguese = oafPortuguese();
 +		bool powerRefused = false;
  		while(1)
  		{
@@ -237,7 +239,7 @@ index 5bf6b90..4442e5c 100644
  
  			oafUpdate();
  		}
-@@ -54,6 +180,7 @@ int main(void)
+@@ -54,6 +181,7 @@ int main(void)
  	GFX_deinit();
  	fUnmount(FS_DRIVE_SDMC); // TODO: Move elsewhere. __systemDeinit() already calls it.
  
@@ -382,10 +384,10 @@ index f6fb588..6cdb7d1 100644
  	if(g_convFinishedEvent != 0)
  	{
 diff --git a/source/arm11/open_agb_firm.c b/source/arm11/open_agb_firm.c
-index 05baff8..a5ddb78 100644
+index 05baff8..b763290 100644
 --- a/source/arm11/open_agb_firm.c
 +++ b/source/arm11/open_agb_firm.c
-@@ -38,12 +38,99 @@
+@@ -38,12 +38,106 @@
  #include "arm11/drivers/lgy11.h"
  #include "kernel.h"
  #include "kevent.h"
@@ -403,6 +405,7 @@ index 05baff8..a5ddb78 100644
 +#define TRINITY_LIGHT   "sdmc:/trinity/config/brightness.txt"
 +
 +static char g_gameTitle[256];
++static bool g_portuguese = false;
 +static int g_clockOffset = -1; // Minutes from the RTC, which ignores the time set by the user, to the console's clock.
 +
 +static int rtcMinutes(void)
@@ -415,6 +418,11 @@ index 05baff8..a5ddb78 100644
 +const char* oafGameTitle(void)
 +{
 +	return g_gameTitle;
++}
++
++bool oafPortuguese(void)
++{
++	return g_portuguese;
 +}
 +
 +int oafClock(void)
@@ -470,9 +478,10 @@ index 05baff8..a5ddb78 100644
 +	trinityLog("leu o pedido", res);
 +	if(res != RES_OK) return res;
 +
-+	// The second line is the console's time. fsLoadPathFromFile() ended the first one where the line break was.
++	// The second line is the console's time and the third the language. fsLoadPathFromFile() ended the first one where the line break was.
 +	const size_t length = strlen(path);
 +	const int clock = (length + 6 < 512 ? trinityParseClock(path + length + 1) : -1);
++	g_portuguese = length + 1 < 512 && trinityParsePortuguese(path + length + 1);
 +	const int rtc = rtcMinutes();
 +	if(clock >= 0 && rtc >= 0) g_clockOffset = (clock - rtc + 24 * 60) % (24 * 60);
 +
@@ -485,7 +494,7 @@ index 05baff8..a5ddb78 100644
  static u32 fixRomPadding(const u32 romFileSize)
  {
  	// Pad unused ROM area with 0xFFs (trimmed ROMs).
-@@ -89,30 +176,38 @@ static Result loadGbaRom(const char *const path, u32 *const romSizeOut)
+@@ -89,30 +183,38 @@ static Result loadGbaRom(const char *const path, u32 *const romSizeOut)
  			ee_puts("Warning: ROM file is too big. Expect crashes.");
  		}
  
@@ -537,7 +546,7 @@ index 05baff8..a5ddb78 100644
  
  	s16 newVal = g_oafConfig.backlight + amount;
  	newVal = (newVal > max ? max : newVal);
-@@ -122,6 +217,33 @@ void changeBacklight(s16 amount)
+@@ -122,6 +224,33 @@ void changeBacklight(s16 amount)
  	GFX_setLcdLuminance(newVal);
  }
  
@@ -571,7 +580,7 @@ index 05baff8..a5ddb78 100644
  static void updateBacklight(void)
  {
  	// Check for special button combos.
-@@ -283,7 +405,8 @@ Result oafInitAndRun(void)
+@@ -283,7 +412,8 @@ Result oafInitAndRun(void)
  		{
  			// Try to load the ROM path from autoboot.txt.
  			// If this file doesn't exist show the file browser.
@@ -581,7 +590,7 @@ index 05baff8..a5ddb78 100644
  			if(res == RES_FR_NO_FILE)
  			{
  				res = showFileBrowser(filePath);
-@@ -297,15 +420,20 @@ Result oafInitAndRun(void)
+@@ -297,15 +427,20 @@ Result oafInitAndRun(void)
  			if(romFilePath == NULL) { res = RES_OUT_OF_MEM; break; }
  			strcpy(romFilePath, filePath);
  
@@ -602,7 +611,7 @@ index 05baff8..a5ddb78 100644
  
  			// Adjust the path for the save file and get save type.
  			gameCfg2SavePath(filePath, g_oafConfig.saveSlot);
-@@ -315,7 +443,11 @@ Result oafInitAndRun(void)
+@@ -315,7 +450,11 @@ Result oafInitAndRun(void)
  			else if(g_oafConfig.useGbaDb || g_oafConfig.saveOverride)
  				saveType = getSaveType(&g_oafConfig, romSize, filePath);
  			else
@@ -615,7 +624,7 @@ index 05baff8..a5ddb78 100644
  
  			patchRom(romFilePath, &romSize);
  			free(romFilePath);
-@@ -326,6 +458,7 @@ Result oafInitAndRun(void)
+@@ -326,6 +465,7 @@ Result oafInitAndRun(void)
  
  			// Prepare ARM9 for GBA mode + save loading.
  			res = LGY_prepareGbaMode(g_oafConfig.directBoot, saveType, filePath);
@@ -623,7 +632,7 @@ index 05baff8..a5ddb78 100644
  			if(res == RES_OK)
  			{
  				// Initialize video output (frame capture, post processing ect.).
-@@ -341,6 +474,7 @@ Result oafInitAndRun(void)
+@@ -341,6 +481,7 @@ Result oafInitAndRun(void)
  				// Sync LgyCap start with LCD VBlank.
  				GFX_waitForVBlank0();
  				LGY11_switchMode();
@@ -632,7 +641,7 @@ index 05baff8..a5ddb78 100644
  		} while(0);
  	}
 diff --git a/source/arm11/save_type.c b/source/arm11/save_type.c
-index 21c631c..37152a7 100644
+index 21c631c..47cdfe5 100644
 --- a/source/arm11/save_type.c
 +++ b/source/arm11/save_type.c
 @@ -20,6 +20,8 @@

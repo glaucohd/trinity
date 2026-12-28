@@ -5,6 +5,7 @@ set -eu
 cd "$(dirname "$0")"
 OAF=401c3dff900f658d3edf77ababcfaf5dca54a0a8
 LIBN3DS=ccbb6a94d60bea2e6a1901263251636b192bad3f
+python3 panel/make_font.py --check
 IMAGE=$(awk '/^IMAGE/{print $3}' ../Makefile)
 mkdir -p build
 if [ ! -d build/oaf ]; then

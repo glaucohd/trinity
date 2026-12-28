@@ -244,12 +244,18 @@ static void drawButton(const TrinitySurface *s, const Rect r, const char *const 
 	drawCentered(s, kButton, r.x + r.width / 2, r.y + r.height / 2 + 5, text, main ? ON_ACCENT : TEXT);
 }
 
-static void drawSize(const TrinitySurface *s, const bool original)
+static const char* say(const TrinityPanel *panel, const char *const english, const char *const portuguese)
 {
+	return panel->portuguese ? portuguese : english;
+}
+
+static void drawSize(const TrinitySurface *s, const TrinityPanel *panel)
+{
+	const bool original = panel->original;
 	fill(s, kSize, BACKGROUND);
 	roundRect(s, kSize, 10, SURFACE);
 	roundRect(s, original ? kOriginal : kFull, 8, ACCENT);
-	drawCentered(s, kButton, kFull.x + kFull.width / 2, kFull.y + 19, "Tela cheia", original ? SECONDARY : ON_ACCENT);
+	drawCentered(s, kButton, kFull.x + kFull.width / 2, kFull.y + 19, say(panel, "Full screen", "Tela cheia"), original ? SECONDARY : ON_ACCENT);
 	drawCentered(s, kButton, kOriginal.x + kOriginal.width / 2, kOriginal.y + 19, "Original", original ? ON_ACCENT : SECONDARY);
 }
 
@@ -271,7 +277,7 @@ void trinityPanelDraw(const TrinitySurface *s, const TrinityPanel *panel, const 
 	}
 	if(part == TRINITY_DRAW_SIZE)
 	{
-		if(panel->screen == TRINITY_SCREEN_MAIN && panel->canResize) drawSize(s, panel->original);
+		if(panel->screen == TRINITY_SCREEN_MAIN && panel->canResize) drawSize(s, panel);
 		return;
 	}
 
@@ -280,40 +286,41 @@ void trinityPanelDraw(const TrinitySurface *s, const TrinityPanel *panel, const 
 	drawStatus(s, panel);
 	fill(s, (Rect){16, 42, 288, 1}, DIVIDER);
 
+	const char *const brightness = say(panel, "Brightness of both screens", "Brilho das duas telas");
 	switch(panel->screen)
 	{
 		case TRINITY_SCREEN_MAIN:
 			roundRect(s, (Rect){16, 50, 288, 62}, 12, SURFACE);
 			drawSun(s, 34, 62);
-			drawSpan(s, kText, 46, 66, "Brilho das duas telas", strchr("Brilho das duas telas", '\0'), SECONDARY);
+			drawSpan(s, kText, 46, 66, brightness, brightness + strlen(brightness), SECONDARY);
 			roundRect(s, kMinus, 9, RAISED);
 			roundRect(s, kPlus, 9, RAISED);
 			fill(s, (Rect){kMinus.x + 15, kMinus.y + 16, 14, 2}, TEXT);
 			fill(s, (Rect){kPlus.x + 15, kPlus.y + 16, 14, 2}, TEXT);
 			fill(s, (Rect){kPlus.x + 21, kPlus.y + 10, 2, 14}, TEXT);
 			drawBrightness(s, panel->brightness);
-			if(panel->canResize) drawSize(s, panel->original);
-			drawCentered(s, kText, 160, 168, "Antes de sair, salve dentro do jogo.", WARNING);
-			drawButton(s, kLeft, "Apagar tela", false);
-			drawButton(s, kRight, "Sair do jogo", false);
-			drawCentered(s, kText, 160, 230, "HOME: toque para apagar, segure para sair", SECONDARY);
+			if(panel->canResize) drawSize(s, panel);
+			drawCentered(s, kText, 160, 168, say(panel, "Save inside the game before you leave.", "Antes de sair, salve dentro do jogo."), WARNING);
+			drawButton(s, kLeft, say(panel, "Screen off", "Apagar tela"), false);
+			drawButton(s, kRight, say(panel, "Leave game", "Sair do jogo"), false);
+			drawCentered(s, kText, 160, 230, say(panel, "HOME: tap for screen off, hold to leave", "HOME: toque para apagar, segure para sair"), SECONDARY);
 			break;
 		case TRINITY_SCREEN_CONFIRM:
-			drawCentered(s, kHeading, 160, 85, "Sair do jogo?", TEXT);
-			drawCentered(s, kText, 160, 112, "O que você não salvou dentro", SECONDARY);
-			drawCentered(s, kText, 160, 129, "do jogo será perdido.", SECONDARY);
-			drawButton(s, kLeft, "Continuar", true);
-			drawButton(s, kRight, "Sair", false);
-			drawCentered(s, kText, 160, 230, "O console reinicia e volta ao menu", SECONDARY);
+			drawCentered(s, kHeading, 160, 85, say(panel, "Leave the game?", "Sair do jogo?"), TEXT);
+			drawCentered(s, kText, 160, 112, say(panel, "What you did not save inside", "O que você não salvou dentro"), SECONDARY);
+			drawCentered(s, kText, 160, 129, say(panel, "the game will be lost.", "do jogo será perdido."), SECONDARY);
+			drawButton(s, kLeft, say(panel, "Keep playing", "Continuar"), true);
+			drawButton(s, kRight, say(panel, "Leave", "Sair"), false);
+			drawCentered(s, kText, 160, 230, say(panel, "The console restarts into the HOME Menu", "O console reinicia e volta ao menu"), SECONDARY);
 			break;
 		default:
-			drawCentered(s, kHeading, 160, 80, "O save não foi gravado", WARNING);
-			drawCentered(s, kText, 160, 106, "O cartão não respondeu. O jogo continua aberto.", TEXT);
+			drawCentered(s, kHeading, 160, 80, say(panel, "The save was not written", "O save não foi gravado"), WARNING);
+			drawCentered(s, kText, 160, 106, say(panel, "The SD card did not answer. The game is still open.", "O cartão não respondeu. O jogo continua aberto."), TEXT);
 			drawCentered(s, kText, 160, 126, panel->error != NULL ? panel->error : "", SECONDARY);
-			drawCentered(s, kText, 160, 146, "POWER de novo: desliga e perde o save.", SECONDARY);
-			drawButton(s, kLeft, "Voltar ao jogo", false);
-			drawButton(s, kRight, "Tentar de novo", true);
-			drawCentered(s, kText, 160, 230, "Segure HOME para tentar de novo", SECONDARY);
+			drawCentered(s, kText, 160, 146, say(panel, "POWER again: turns off and loses the save.", "POWER de novo: desliga e perde o save."), SECONDARY);
+			drawButton(s, kLeft, say(panel, "Back to game", "Voltar ao jogo"), false);
+			drawButton(s, kRight, say(panel, "Try again", "Tentar de novo"), true);
+			drawCentered(s, kText, 160, 230, say(panel, "Hold HOME to try again", "Segure HOME para tentar de novo"), SECONDARY);
 			break;
 	}
 }
@@ -389,6 +396,12 @@ void trinityTitleFromPath(char title[256], const char *const path)
 	if(length > 255) length = 255;
 	memcpy(title, name, length);
 	title[length] = '\0';
+}
+
+bool trinityParsePortuguese(const char *const rest)
+{
+	const char *const line = strchr(rest, '\n');
+	return line != NULL && line[1] == 'p' && line[2] == 't';
 }
 
 int trinityParseClock(const char *const t)

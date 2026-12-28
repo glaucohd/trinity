@@ -1,5 +1,7 @@
 #include "platform/ctr/launcher.hpp"
 
+#include "domain/language.hpp"
+
 #include <3ds.h>
 
 #include <algorithm>
@@ -49,8 +51,8 @@ std::string code(Result result) {
 
 std::string lumaProblem(const ConsoleInfo& console) {
     const u32 version = console.lumaVersion.value_or(0) >> 16;
-    if (version != 0x0D04 && version != 0x0D05) return "GBA: só conferi o Luma 13.4 e o 13.5";
-    if (!console.lumaOnSd.value_or(false)) return "GBA: o Luma precisa iniciar pelo cartão SD";
+    if (version != 0x0D04 && version != 0x0D05) return say("GBA: only tested with Luma 13.4 and 13.5", "GBA: só conferi o Luma 13.4 e o 13.5");
+    if (!console.lumaOnSd.value_or(false)) return say("GBA: Luma must start from the SD card", "GBA: o Luma precisa iniciar pelo cartão SD");
     return {};
 }
 
@@ -90,10 +92,9 @@ std::string pictureAddresses() {
 
 }  // namespace
 
-Launcher::Launcher(const ConsoleInfo& console) : engine_(kEnginePaths), problem_(lumaProblem(console)) {
+Launcher::Launcher(const ConsoleInfo& console) : console_(console), engine_(kEnginePaths) {
     if (const std::string last = engine_.lastLaunch(); !last.empty()) log("na abertura anterior, " + last);
     if (!engine_.clean()) log("sobrou arquivo da abertura anterior");  // open() checks again and tells the player
-    if (problem_.empty() && !engine_.externalFirmsEnabled()) problem_ = "GBA: ligue \"external FIRMs\" no Luma";
 }
 
 std::string Launcher::open(const GameEntry& game, const std::function<void()>& draw) const {
@@ -106,17 +107,19 @@ std::string Launcher::open(const GameEntry& game, const std::function<void()>& d
 }
 
 std::string Launcher::start(const GameEntry& game, const std::function<void()>& draw) const {
-    if (game.availability == Availability::Invalid) return "O arquivo está ilegível: não dá para abrir";
-    if (game.availability == Availability::Missing) return "Jogo não encontrado no cartão";
-    return problem_.empty() ? openGba(game.path, draw) : problem_;
+    if (game.availability == Availability::Invalid) return say("The file is unreadable: it cannot be opened", "O arquivo está ilegível: não dá para abrir");
+    if (game.availability == Availability::Missing) return say("Game not found on the SD card", "Jogo não encontrado no cartão");
+    if (const std::string problem = lumaProblem(console_); !problem.empty()) return problem;
+    if (!engine_.externalFirmsEnabled()) return say("GBA: turn on \"external FIRMs\" in Luma", "GBA: ligue \"external FIRMs\" no Luma");
+    return openGba(game.path, draw);
 }
 
 std::string Launcher::openGba(const std::string& path, const std::function<void()>& draw) const {
     bool isNew = false;
-    if (R_FAILED(APT_CheckNew3DS(&isNew))) return "Não consegui saber o modelo do console";
+    if (R_FAILED(APT_CheckNew3DS(&isNew))) return say("Could not tell the console model", "Não consegui saber o modelo do console");
     if (const Result result = pmAppInit(); R_FAILED(result)) {
         log("pm:app " + code(result));
-        return "O sistema não liberou a troca para o GBA";
+        return say("The system did not allow the switch to GBA", "O sistema não liberou a troca para o GBA");
     }
 
     // Nothing may interrupt between placing the engine and the switch.
@@ -144,7 +147,7 @@ std::string Launcher::openGba(const std::string& path, const std::function<void(
         }
         log("troca recusada " + code(result));
         engine_.clean();
-        problem = "O sistema recusou a troca para o GBA";
+        problem = say("The system refused the switch to GBA", "O sistema recusou a troca para o GBA");
     }
     pmAppExit();
     aptSetHomeAllowed(true);

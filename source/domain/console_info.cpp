@@ -1,9 +1,11 @@
 #include "domain/console_info.hpp"
 
+#include "domain/language.hpp"
+
 namespace trinity {
 
 namespace {
-constexpr const char* kUnknown = "Desconhecido";
+const char* unknown() { return say("Unknown", "Desconhecido"); }
 }
 
 std::optional<ConsoleModel> modelFromRaw(std::uint8_t raw) {
@@ -17,7 +19,7 @@ std::optional<Region> regionFromRaw(std::uint8_t raw) {
 }
 
 std::string describe(const std::optional<ConsoleModel>& model) {
-    if (!model) return kUnknown;
+    if (!model) return unknown();
     switch (*model) {
         case ConsoleModel::Old3ds: return "Old 3DS";
         case ConsoleModel::Old3dsXl: return "Old 3DS XL";
@@ -26,30 +28,30 @@ std::string describe(const std::optional<ConsoleModel>& model) {
         case ConsoleModel::New3dsXl: return "New 3DS XL";
         case ConsoleModel::New2dsXl: return "New 2DS XL";
     }
-    return kUnknown;
+    return unknown();
 }
 
 std::string describe(const std::optional<Region>& region) {
-    if (!region) return kUnknown;
+    if (!region) return unknown();
     switch (*region) {
-        case Region::Japan: return "Japão";
-        case Region::Americas: return "Américas";
-        case Region::Europe: return "Europa";
-        case Region::Australia: return "Austrália";
+        case Region::Japan: return say("Japan", "Japão");
+        case Region::Americas: return say("Americas", "Américas");
+        case Region::Europe: return say("Europe", "Europa");
+        case Region::Australia: return say("Australia", "Austrália");
         case Region::China: return "China";
-        case Region::Korea: return "Coreia";
+        case Region::Korea: return say("Korea", "Coreia");
         case Region::Taiwan: return "Taiwan";
     }
-    return kUnknown;
+    return unknown();
 }
 
 std::string describeLuma(const ConsoleInfo& info) {
-    if (!info.lumaVersion) return "Não detectado";
+    if (!info.lumaVersion) return say("Not detected", "Não detectado");
     const std::uint32_t version = *info.lumaVersion;
     const unsigned build = (version >> 8) & 0xFF;
     std::string text = std::to_string(version >> 24) + "." + std::to_string((version >> 16) & 0xFF);
     if (build != 0) text += "." + std::to_string(build);
-    if (info.lumaOnSd) text += *info.lumaOnSd ? " (pelo SD)" : " (pela CTRNAND)";
+    if (info.lumaOnSd) text += *info.lumaOnSd ? say(" (from SD)", " (pelo SD)") : say(" (from CTRNAND)", " (pela CTRNAND)");
     return text;
 }
 

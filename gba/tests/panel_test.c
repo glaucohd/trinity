@@ -61,6 +61,9 @@ int main(int argc, char **argv)
 	assert(trinityParseClock("21:45") == 21 * 60 + 45 && trinityParseClock("00:00\n") == 0);
 	assert(trinityParseClock("") == -1 && trinityParseClock("24:00") == -1 && trinityParseClock("12:6") == -1);
 
+	assert(trinityParsePortuguese("21:45\npt\n") && trinityParsePortuguese("\npt") && !trinityParsePortuguese("21:45\nen\n"));
+	assert(!trinityParsePortuguese("21:45\n") && !trinityParsePortuguese("") && !trinityParsePortuguese("pt"));
+
 	TrinityPanel p = {.screen = TRINITY_SCREEN_MAIN, .brightness = 5, .battery = 80, .clock = 21 * 60 + 45, .canResize = true};
 	trinityTitleFromPath(p.title, "sdmc:/roms/gba/Mega Man Zero.gba");
 	assert(strcmp(p.title, "Mega Man Zero") == 0);
@@ -107,6 +110,13 @@ int main(int argc, char **argv)
 	s = surface(320, false); trinityPanelDraw(&s, &p, TRINITY_DRAW_ALL); assert(pixels[0] == 0xA5);  // off: nothing
 	p.screen = TRINITY_SCREEN_SAVE_ERROR; p.error = "Disk error";
 	s = surface(320, false); trinityPanelDraw(&s, &p, TRINITY_DRAW_ALL); intact(&s); save(&s, folder, "error");
+	p.portuguese = true;
+	s = surface(320, false); trinityPanelDraw(&s, &p, TRINITY_DRAW_ALL); intact(&s); save(&s, folder, "error-pt");
+	p.screen = TRINITY_SCREEN_CONFIRM;
+	s = surface(320, false); trinityPanelDraw(&s, &p, TRINITY_DRAW_ALL); intact(&s); save(&s, folder, "confirm-pt");
+	p.screen = TRINITY_SCREEN_MAIN;
+	s = surface(320, false); trinityPanelDraw(&s, &p, TRINITY_DRAW_ALL); intact(&s); save(&s, folder, "main-pt");
+	p.screen = TRINITY_SCREEN_SAVE_ERROR;
 	assert(trinityPanelTouch(&p, 240, 195) == TRINITY_LEAVE && p.screen == TRINITY_SCREEN_SAVE_ERROR);
 	assert(trinityPanelTouch(&p, 60, 195) == TRINITY_SCREEN_CHANGED && p.screen == TRINITY_SCREEN_OFF);
 

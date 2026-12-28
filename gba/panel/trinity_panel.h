@@ -36,6 +36,7 @@ typedef struct
 	int clock;           // minutes since midnight, or -1
 	bool canResize;
 	bool original;       // the game's own size instead of the full screen
+	bool portuguese;     // otherwise English
 } TrinityPanel;
 
 typedef enum
@@ -60,6 +61,9 @@ bool trinityTouchStep(TrinityTouch *touch, bool touching);
 
 // The file name of the game without folder and extension.
 void trinityTitleFromPath(char title[256], const char *path);
+
+// `rest` is what follows the game in Trinity's request: a line with the clock, then "en" or "pt". Older ones had no language.
+bool trinityParsePortuguese(const char *rest);
 
 // "HH:MM" to minutes, or -1.
 int trinityParseClock(const char *text);

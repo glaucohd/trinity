@@ -1,11 +1,13 @@
 #include "fixtures.hpp"
 #include "domain/game_info.hpp"
+#include "domain/language.hpp"
 
 #include <cassert>
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
 #include <iterator>
+#include <sstream>
 
 #include "infrastructure/storage/save_probe.hpp"
 
@@ -17,6 +19,15 @@ void testGameInfo() {
     const auto fireRed = findGameInfo(table, "AGB-BPRE");
     assert(fireRed && fireRed->year == "2004" && fireRed->players == "5" && fireRed->genre == "RPG" && fireRed->developer == "Game Freak");
     assert(!findGameInfo(table, "") && !findGameInfo(table, "AGB-") && !findGameInfo(table, "NTR-BPRE") && !findGameInfo("", "AGB-BPRE"));
+    std::istringstream lines(table);
+    for (std::string line; std::getline(lines, line);) {  // every genre in use has an English name
+        const std::string genre = findGameInfo(line, "AGB-" + line.substr(0, 4))->genre;
+        const bool same = genre.empty() || genre == "RPG" || genre == "Pinball" || genre == "Casual";
+        assert((genreName(genre) == genre) == same);
+        language = Language::Portuguese;
+        assert(genreName(genre) == genre);
+        language = Language::English;
+    }
     const auto last = findGameInfo("AAAA|||Luta|\nBBBB|2001||", "AGB-BBBB");  // cut short, without a last line break
     assert(last && last->year == "2001" && last->players.empty() && last->genre.empty() && last->developer.empty());
     assert(findGameInfo("AAAA", "AGB-AAAA") == std::nullopt);

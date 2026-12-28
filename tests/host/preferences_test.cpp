@@ -17,7 +17,7 @@ const std::string damaged = "/preferences.damaged";
 void checkEqual(const Preferences& a, const Preferences& b) {
     assert(a.gbaFolders == b.gbaFolders && a.ndsFolders == b.ndsFolders);
     assert(a.favorites == b.favorites && a.selectedId == b.selectedId && a.recent == b.recent);
-    assert(a.downloadCovers == b.downloadCovers);
+    assert(a.downloadCovers == b.downloadCovers && a.language == b.language);
 }
 
 void testCycles() {
@@ -36,6 +36,7 @@ void testCycles() {
         prefs.selectedId = prefs.favorites[i % 2];
         prefs.recent.insert(prefs.recent.begin(), "gba:/jogo " + std::to_string(i) + ".gba");
         prefs.downloadCovers = i % 3;
+        prefs.language = i % 2 ? Language::Portuguese : Language::English;
         if (i == 9) prefs.ndsFolders.clear();
         assert(PreferencesStore(dir).save(prefs));
         assert(!exists(dir + temp));

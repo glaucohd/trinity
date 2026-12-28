@@ -25,8 +25,8 @@ private:
     std::string start(const GameEntry& game, const std::function<void()>& draw) const;
     std::string openGba(const std::string& path, const std::function<void()>& draw) const;
 
+    ConsoleInfo console_;
     GbaEngineFiles engine_;
-    std::string problem_;  // empty when games can be opened
 };
 
 }  // namespace trinity::ctr

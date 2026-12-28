@@ -3,6 +3,8 @@
 #include <string>
 #include <vector>
 
+#include "domain/language.hpp"
+
 namespace trinity {
 
 struct Preferences {
@@ -12,6 +14,7 @@ struct Preferences {
     std::string selectedId;
     std::vector<std::string> recent;  // last played first
     bool downloadCovers = true;
+    Language language = Language::English;
 };
 
 enum class LoadStatus {

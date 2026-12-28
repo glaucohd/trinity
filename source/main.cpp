@@ -13,6 +13,7 @@
 #include <vector>
 
 #include "domain/game_info.hpp"
+#include "domain/language.hpp"
 #include "infrastructure/catalog/catalog_file.hpp"
 #include "infrastructure/catalog/rom_scanner.hpp"
 #include "infrastructure/storage/old_folder.hpp"
@@ -131,8 +132,8 @@ private:
 std::string describe(const trinity::ctr::CoverDownloader& covers, bool wanted) {
     using State = trinity::ctr::CoverDownloader::State;
     if (!wanted) return {};
-    if (covers.state() == State::NoInternet) return "Sem internet";
-    return covers.state() == State::Working && covers.left() > 0 ? "Faltam " + std::to_string(covers.left()) : std::string();
+    if (covers.state() == State::NoInternet) return trinity::say("No internet", "Sem internet");
+    return covers.state() == State::Working && covers.left() > 0 ? trinity::language == trinity::Language::Portuguese ? "Faltam " + std::to_string(covers.left()) : std::to_string(covers.left()) + " left" : std::string();
 }
 
 }  // namespace
@@ -145,6 +146,7 @@ int main() {
     trinity::PreferencesStore store(kConfigFolder);
     trinity::Preferences preferences;
     store.load(preferences);
+    trinity::language = preferences.language;
 
     trinity::Library library;
     library.setFavorites(preferences.favorites);
@@ -168,6 +170,7 @@ int main() {
         next.selectedId = browser.selectedId();
         next.recent = library.recent();
         next.downloadCovers = downloadCovers;
+        next.language = trinity::language;
         if (!store.save(next)) return false;
         preferences = std::move(next);  // only what reached the card counts as saved
         return true;
@@ -194,7 +197,8 @@ int main() {
     };
     // What the player set on purpose and the card does not have yet.
     const auto unsaved = [&] {
-        return library.favorites() != preferences.favorites || library.recent() != preferences.recent || downloadCovers != preferences.downloadCovers;
+        return library.favorites() != preferences.favorites || library.recent() != preferences.recent || downloadCovers != preferences.downloadCovers ||
+               trinity::language != preferences.language;
     };
     status.console = trinity::ctr::probeConsole();
     status.saved = trinity::savedNames(kSaveFolder);
@@ -255,9 +259,9 @@ int main() {
         }
         if (play && aptShouldClose()) break;
         if (play && !scanner.found().count(game->id)) {  // it was on the kept list only
-            status.notice = scanner.progress().unreadable ? "O cartão não respondeu: abra o Trinity de novo" : "Jogo não encontrado no cartão";
+            status.notice = scanner.progress().unreadable ? trinity::say("The SD card did not answer: open Trinity again", "O cartão não respondeu: abra o Trinity de novo") : trinity::say("Game not found on the SD card", "Jogo não encontrado no cartão");
         } else if (play && library.sharesSaveName(*game)) {
-            status.notice = "Nome repetido: renomeie um dos arquivos.";
+            status.notice = trinity::say("Repeated name: rename one of the files.", "Nome repetido: renomeie um dos arquivos.");
         } else if (play) {
             covers.cancel();
             while ((covers.busy() || !(reader.idle() || reader.ready())) && aptMainLoop()) draw();  // the network has to be closed before the console changes mode
@@ -297,12 +301,12 @@ int main() {
         if (browser.takeEraseRequest()) {
             const trinity::GameEntry gone = *browser.selected();  // a copy: the library is about to forget it
             if (!scanner.progress().done) {
-                status.notice = "Espere a lista terminar de carregar.";
+                status.notice = trinity::say("Wait for the list to finish loading.", "Espere a lista terminar de carregar.");
             } else if (scanner.progress().unreadable || !scanner.found().count(gone.id)) {  // a game that was not seen may share the save
-                status.notice = "O cartão não respondeu: abra o Trinity de novo";
+                status.notice = trinity::say("The SD card did not answer: open Trinity again", "O cartão não respondeu: abra o Trinity de novo");
             } else if (unlink(gone.path.c_str()) != 0 && errno != ENOENT) {
                 trinity::appendLog(kLogFile, "apagar " + gone.path + ": erro " + std::to_string(errno));
-                status.notice = "Não consegui apagar o jogo.";
+                status.notice = trinity::say("Could not delete the game.", "Não consegui apagar o jogo.");
             } else {
                 // The engine names the save after the file: a game of the same name in another folder still uses it.
                 // And only what the question said: the list may have changed since.
@@ -315,13 +319,18 @@ int main() {
                 status.saved = trinity::savedNames(kSaveFolder);
                 browser.refresh();
                 status.carousel.follow(browser.selectedIndex(), browser.games().size(), browser.tab());
-                status.notice = clean ? "Jogo apagado." : "Jogo apagado, mas o save ficou no cartão.";
+                status.notice = clean ? trinity::say("Game deleted.", "Jogo apagado.") : trinity::say("Game deleted, but the save stayed on the card.", "Jogo apagado, mas o save ficou no cartão.");
             }
         }
 
+        if (browser.takeLanguageSwitch()) {
+            using trinity::Language;
+            trinity::language = trinity::language == Language::English ? Language::Portuguese : Language::English;
+            status.saveFailed = !save();
+        }
         const bool switched = browser.takeCoverSwitch();
         if (switched && !downloadCovers && !trinity::ctr::wifiConnected()) {
-            status.notice = "Sem Wi-Fi. Conecte o console para ligar.";
+            status.notice = trinity::say("No Wi-Fi. Connect the console first.", "Sem Wi-Fi. Conecte o console para ligar.");
         } else if (switched) {
             downloadCovers = !downloadCovers;
             status.saveFailed = !save();
