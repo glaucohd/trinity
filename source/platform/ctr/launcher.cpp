@@ -9,6 +9,7 @@
 #include <cstdio>
 #include <ctime>
 #include <sys/stat.h>
+#include <utility>
 
 #include "infrastructure/storage/log_file.hpp"
 
@@ -116,7 +117,35 @@ Launcher::Launcher(const ConsoleInfo& console) : console_(console), engine_(kEng
     if (!engine_.clean()) log("sobrou arquivo da abertura anterior");  // open() checks again and tells the player
 }
 
-std::string Launcher::open(const GameEntry& game, const std::function<void()>& draw, const std::function<void()>& leave) const {
+Launcher::~Launcher() {
+    if (takePrepared()) engine_.clean();  // no game was opened: nothing stays in the luma folder
+}
+
+void Launcher::prepare() {
+    bool isNew = false;
+    if (std::exchange(asked_, true) || !lumaProblem(console_).empty() || !engine_.externalFirmsEnabled() || R_FAILED(APT_CheckNew3DS(&isNew))) return;
+    isNew_ = isNew;
+    s32 priority = 0x30;
+    svcGetThreadPriority(&priority, CUR_THREAD_HANDLE);
+    // Below the covers. Without a thread, open() does it all.
+    thread_ = threadCreate([](void* argument) {
+        Launcher& mine = *static_cast<Launcher*>(argument);
+        const u64 began = osGetTime();
+        mine.prepared_ = mine.engine_.prepare(mine.isNew_ ? agb_n3ds_firm : agb_o3ds_firm, mine.isNew_ ? agb_n3ds_firm_size : agb_o3ds_firm_size);
+        mine.prepareMs_ = osGetTime() - began;
+    }, this, 32 * 1024, std::min<s32>(priority + 2, 0x3F), -2, false);
+}
+
+bool Launcher::takePrepared() {
+    if (thread_) {
+        threadJoin(thread_, U64_MAX);
+        threadFree(thread_);
+        thread_ = nullptr;
+    }
+    return std::exchange(prepared_, false);
+}
+
+std::string Launcher::open(const GameEntry& game, const std::function<void()>& draw, const std::function<void()>& leave) {
     openedAt = svcGetSystemTick();
     log("versao " TRINITY_VERSION ", abrir " + game.path);
     log("imagens das telas em " + pictureAddresses());
@@ -125,7 +154,7 @@ std::string Launcher::open(const GameEntry& game, const std::function<void()>& d
     return problem;
 }
 
-std::string Launcher::start(const GameEntry& game, const std::function<void()>& draw, const std::function<void()>& leave) const {
+std::string Launcher::start(const GameEntry& game, const std::function<void()>& draw, const std::function<void()>& leave) {
     if (game.availability == Availability::Invalid) return say("The file is unreadable: it cannot be opened", "O arquivo está ilegível: não dá para abrir");
     if (game.availability == Availability::Missing) return say("Game not found on the SD card", "Jogo não encontrado no cartão");
     if (const std::string problem = lumaProblem(console_); !problem.empty()) return problem;
@@ -133,7 +162,7 @@ std::string Launcher::start(const GameEntry& game, const std::function<void()>& 
     return openGba(game.path, draw, leave);
 }
 
-std::string Launcher::openGba(const std::string& path, const std::function<void()>& draw, const std::function<void()>& leave) const {
+std::string Launcher::openGba(const std::string& path, const std::function<void()>& draw, const std::function<void()>& leave) {
     bool isNew = false;
     if (R_FAILED(APT_CheckNew3DS(&isNew))) return say("Could not tell the console model", "Não consegui saber o modelo do console");
     if (const Result result = pmAppInit(); R_FAILED(result)) {
@@ -150,9 +179,12 @@ std::string Launcher::openGba(const std::string& path, const std::function<void(
     const std::time_t now = std::time(nullptr);
     if (const std::tm* local = std::localtime(&now)) std::strftime(clock, sizeof(clock), "%H:%M", local);
     std::string problem;
+    bool ready = false;
     whileDrawing(draw, [&] {
-        problem = engine_.install(path, clock, isNew ? agb_n3ds_firm : agb_o3ds_firm, isNew ? agb_n3ds_firm_size : agb_o3ds_firm_size);
+        ready = takePrepared();
+        problem = engine_.install(path, clock, isNew ? agb_n3ds_firm : agb_o3ds_firm, isNew ? agb_n3ds_firm_size : agb_o3ds_firm_size, ready);
     });
+    log(ready ? "motor ja estava no cartao, feito antes em " + std::to_string(prepareMs_) + " ms" : "motor gravado agora");
     if (problem.empty()) {
         alignas(4) static const u8 params[kFirmParamsSize] = {};  // the engine reads the game from its own file
         log((isNew ? "motor New 3DS gravado, pedindo a troca as " : "motor Old 3DS gravado, pedindo a troca as ") + stamp());

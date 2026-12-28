@@ -103,8 +103,12 @@ std::string GbaEngineFiles::lastLaunch() const {
     return look(paths_.firm) == Presence::Present ? "o motor nem chegou a ler o jogo" : "a preparacao foi interrompida";
 }
 
-bool GbaEngineFiles::clean() const {
-    if (!removeIfPresent(paths_.launch) || !removeIfPresent(paths_.temp)) return false;
+bool GbaEngineFiles::clean() const { return removeIfPresent(paths_.temp) && cleanLaunch(); }
+
+bool GbaEngineFiles::prepare(const std::uint8_t* firm, std::size_t size) const { return store(paths_.temp, firm, size); }
+
+bool GbaEngineFiles::cleanLaunch() const {
+    if (!removeIfPresent(paths_.launch)) return false;
     const Presence noted = look(paths_.note);
     if (noted == Presence::Absent) return true;
     const auto ours = readShort(paths_.note);
@@ -118,19 +122,20 @@ bool GbaEngineFiles::clean() const {
     return std::remove(paths_.note.c_str()) == 0;
 }
 
-std::string GbaEngineFiles::install(const std::string& romPath, const std::string& clock, const std::uint8_t* firm, std::size_t size) const {
+std::string GbaEngineFiles::install(const std::string& romPath, const std::string& clock, const std::uint8_t* firm, std::size_t size, bool prepared) const {
     if (romPath.empty() || romPath.size() > kMaxPath || romPath.size() - (romPath.rfind('/') + 1) > kMaxName ||
         romPath.find_first_of("\r\n\t") != std::string::npos) {
         return say("This file name is not accepted", "Esse nome de arquivo não é aceito");
     }
-    if (!clean()) return say("Could not prepare the SD card", "Não consegui preparar o cartão");
-    if (look(paths_.firm) != Presence::Absent) return say("There is another agb.firm in the luma folder", "Já existe outro agb.firm na pasta luma");
+    prepared = prepared && look(paths_.temp) == Presence::Present;
+    if (!(prepared ? cleanLaunch() : clean())) return say("Could not prepare the SD card", "Não consegui preparar o cartão");
+    if (look(paths_.firm) != Presence::Absent) return clean(), say("There is another agb.firm in the luma folder", "Já existe outro agb.firm na pasta luma");
 
     Fingerprint print;
     print.add(firm, size);
     // The note goes before the file it describes, and the file arrives whole through a rename: whenever the console
     // loses power, the next start knows what is ours.
-    if (store(paths_.temp, firm, size) && store(paths_.launch, romPath + "\n" + clock + "\n" + say("en", "pt") + "\n") && store(paths_.note, print.text()) &&
+    if ((prepared || prepare(firm, size)) && store(paths_.launch, romPath + "\n" + clock + "\n" + say("en", "pt") + "\n") && store(paths_.note, print.text()) &&
         std::rename(paths_.temp.c_str(), paths_.firm.c_str()) == 0) {
         const auto placed = fingerprint(paths_.firm);
         if (placed && placed->text() == print.text()) return {};

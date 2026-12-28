@@ -33,9 +33,20 @@ void testGbaEngineFiles() {
     assert(std::remove(paths.firm.c_str()) == 0 && std::remove(paths.launch.c_str()) == 0);
     assert(files.lastLaunch() == "o motor chegou a ler o jogo" && files.clean() && nothingLeft());
 
+    // Written ahead: the same result, also if the copy is gone or is not the engine any more.
+    const auto ahead = [&] { return files.install(rom, "21:45", data, firm.size(), true); };
+    assert(files.prepare(data, firm.size()) && readFile(paths.temp) == firm && !exists(paths.firm) && files.lastLaunch().empty());
+    assert(ahead().empty() && readFile(paths.firm) == firm && readFile(paths.launch) == rom + "\n21:45\nen\n" && !exists(paths.temp));
+    assert(files.prepare(data, firm.size()) && ahead().empty() && readFile(paths.firm) == firm && files.clean() && !exists(paths.firm) && nothingLeft());
+    assert(ahead().empty() && readFile(paths.firm) == firm && files.clean() && nothingLeft());  // no copy: written now
+    writeFile(paths.temp, "estragado");
+    assert(!ahead().empty() && !exists(paths.firm) && nothingLeft());
+    assert(files.prepare(data, firm.size()) && files.clean() && nothingLeft());
+
     // Someone else's file: refused, and kept.
     writeFile(paths.firm, "outro");
     assert(!files.install(rom, "21:45", data, firm.size()).empty() && readFile(paths.firm) == "outro" && nothingLeft());
+    assert(files.prepare(data, firm.size()) && !ahead().empty() && readFile(paths.firm) == "outro" && nothingLeft());
     writeFile(paths.note, "176640 00000000");
     assert(files.clean() && readFile(paths.firm) == "outro" && nothingLeft());
     assert(std::remove(paths.firm.c_str()) == 0);

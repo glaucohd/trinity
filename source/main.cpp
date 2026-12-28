@@ -257,7 +257,7 @@ int main() {
     };
     status.console = trinity::ctr::probeConsole();
     status.saved = trinity::savedNames(kSaveFolder);
-    const trinity::ctr::Launcher launcher(status.console);
+    trinity::ctr::Launcher launcher(status.console);
 
     trinity::ctr::CoverReader reader(kCoverFolder);
     std::string arrived;  // a cover that finished downloading while the reader was looking for it
@@ -304,6 +304,7 @@ int main() {
         }
         stillFrames = hidKeysHeld() != 0 || !status.carousel.settled() ? 0 : std::min(stillFrames + 1, 1000);
         covers.setQuiet(stillFrames > 20);
+        if (listChecked && stillFrames > 20) launcher.prepare();  // the list and the first covers come before it
         const auto draw = [&] {
             trinity::drawScreens(canvas, browser, status);
             ++status.openingFrame;

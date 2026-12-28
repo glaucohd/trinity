@@ -25,11 +25,15 @@ public:
     std::string lastLaunch() const;
     // False if something of ours is still there.
     bool clean() const;
-    // `clock` is the console's time as HH:MM, for the engine's panel.
+    // The long part of install(), done ahead: writes the engine under a name nobody loads and reads it back.
+    // Nothing else here may run at the same time.
+    bool prepare(const std::uint8_t* firm, std::size_t size) const;
+    // `clock` is the console's time as HH:MM, for the engine's panel. `prepared`: prepare() worked with this same engine.
     // Returns what to tell the player if it failed; empty means everything was written and read back.
-    std::string install(const std::string& romPath, const std::string& clock, const std::uint8_t* firm, std::size_t size) const;
+    std::string install(const std::string& romPath, const std::string& clock, const std::uint8_t* firm, std::size_t size, bool prepared = false) const;
 
 private:
+    bool cleanLaunch() const;  // all but the copy that prepare() leaves
     GbaEnginePaths paths_;
 };
 
