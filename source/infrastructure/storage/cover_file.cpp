@@ -12,7 +12,9 @@
 namespace trinity {
 
 std::vector<std::uint8_t> readCover(const std::string& path) {
-    std::vector<std::uint8_t> bytes(kCoverFileSize + 1);  // one more, to notice a longer file
+    std::vector<std::uint8_t> bytes;
+    bytes.reserve(kCoverWithHalf);  // once: addHalf needs no more
+    bytes.resize(kCoverFileSize + 1);  // one more, to notice a longer file
     if (readStart(path.c_str(), bytes.data(), bytes.size()) != static_cast<long>(kCoverFileSize) ||
         std::memcmp(bytes.data(), "LTC1", 4) != 0) return {};
     bytes.pop_back();
