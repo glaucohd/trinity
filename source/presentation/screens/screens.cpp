@@ -358,31 +358,22 @@ void drawAbout(Canvas& canvas, const Status& status) {
     split(canvas, kHintLanguage - 7);
 }
 
-// Moves for as long as Trinity is in charge. No percentage: nobody knows how long the switch takes.
-void drawOpening(Canvas& canvas, const GameEntry& game, const std::string& title, int frame, bool leaving) {
+// The name is on the top screen. No percentage: nobody knows how long the switch takes.
+void drawOpening(Canvas& canvas, const GameEntry& game, int frame, bool leaving) {
     stepLine(canvas, 12, 214, 308, 26, theme::kAccent);
     canvas.icon(Icon::Slashes, 281, 5, theme::kAccent);
-    canvas.cover(game.code, 72, 98, 104, 0);
-    int y = 84;
-    const auto lines = canvas.wrap(title, Font::Body, 166, 3);
-    y -= (static_cast<int>(lines.size()) - 1) * 9;
-    for (const std::string& line : lines) {
-        canvas.text(line, 138, y, Font::Body, theme::kText);
-        y += 19;
-    }
-    if (!leaving) canvas.text(say("Starting game...", "Iniciando jogo..."), 138, y + 3, Font::Small, theme::kTextSecondary);
+    canvas.cover(game.code, 160, 94, 112, 0);
+    canvas.text(say("Opening the game", "Abrindo o jogo"), 160, 168, Font::Body, theme::kText, Align::Center);
     if (leaving) {  // no bar: it would stop halfway and look like a crash
-        canvas.text(say("Opening the game", "Abrindo o jogo"), 160, 168, Font::Body, theme::kText, Align::Center);
         canvas.text(say("Please wait...", "Aguarde..."), 160, 189, Font::Small, theme::kTextSecondary, Align::Center);
-        canvas.icon(Icon::Slashes, 12, 213, theme::kAccent);
-        return stepLine(canvas, 12, 86, 308, 227, theme::kAccent);
+    } else {
+        // A light that crosses the track, clipped at both ends.
+        constexpr int kTrackX = 63, kTrackW = 194, kLight = 70;
+        canvas.outline(kTrackX - 3, 183, kTrackW + 6, 12, 6, theme::kDivider, theme::kBackground);
+        const int head = frame * 4 % (kTrackW + kLight);
+        const int from = std::max(0, head - kLight), to = std::min(kTrackW, head);
+        if (to - from >= 6) canvas.roundRect(kTrackX + from, 186, to - from, 6, 2, theme::kAccent);
     }
-    canvas.outline(20, 164, 280, 12, 6, theme::kDivider, theme::kBackground);
-    // A light that crosses the track, clipped at both ends.
-    constexpr int kTrackX = 23, kTrackW = 274, kLight = 90;
-    const int head = frame * 4 % (kTrackW + kLight);
-    const int from = std::max(0, head - kLight), to = std::min(kTrackW, head);
-    if (to - from >= 6) canvas.roundRect(kTrackX + from, 167, to - from, 6, 2, theme::kAccent);
     canvas.icon(Icon::Slashes, 12, 213, theme::kAccent);
     stepLine(canvas, 12, 86, 308, 227, theme::kAccent);
 }
@@ -406,7 +397,7 @@ void drawScreens(Canvas& canvas, const Browser& browser, const Status& status) {
     drawTop(canvas, browser, status);
     canvas.beginBottom();
     if (status.opening && browser.selected()) {
-        drawOpening(canvas, *browser.selected(), browser.title(browser.selectedIndex()), status.openingFrame, status.leaving);
+        drawOpening(canvas, *browser.selected(), status.openingFrame, status.leaving);
     } else if (status.readTotal > 0) {
         drawWait(canvas, status);
     } else if (browser.screen() == Screen::About) {
