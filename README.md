@@ -2,112 +2,121 @@
 
 <h1 align="center">Trinity</h1>
 
-<p align="center"><b>Seus jogos de Game Boy Advance no Nintendo 3DS, rodando de verdade. Não é emulador.</b></p>
+<p align="center"><b>English</b> · <a href="README.pt-BR.md">Português</a></p>
 
-<p align="center"><img src="docs/images/brasil.png" width="100" alt="Bandeira do Brasil em pixel art"><br>
-<b>Projeto brasileiro</b>, feito por <a href="https://github.com/glaucohd">Glauco Nascimento</a></p>
+<p align="center"><b>Your Game Boy Advance games running natively on the Nintendo 3DS. Not an emulator.</b></p>
 
-<p align="center"><b>Não precisa converter nada.</b> Copie o arquivo <code>.gba</code> para o cartão, escolha na tela e jogue.</p>
+<p align="center"><img src="docs/images/brasil.png" width="100" alt="Pixel art flag of Brazil"><br>
+<b>Made in Brazil</b> by <a href="https://github.com/glaucohd">Glauco Nascimento</a></p>
 
-| Escolher pela capa | Lista, letras e apagar | Durante o jogo |
+<p align="center"><b>No conversion needed.</b> Copy the <code>.gba</code> file to the SD card, pick it on screen and play.</p>
+
+| Pick by cover | List, letters and delete | While playing |
 |---|---|---|
-| <img src="docs/images/carrossel.gif" width="270" alt="Passando pelas capas e pelas abas Recentes, Jogos e Favoritos"> | <img src="docs/images/lista.gif" width="270" alt="Pulando pelas letras e abrindo a confirmação de apagar um jogo"> | <img src="docs/images/painel.png" width="270" alt="Painel com brilho, tamanho da tela, apagar tela e sair"> |
+| <img src="docs/images/carrossel.gif" width="270" alt="Browsing covers and the Recent, Games and Favorites tabs"> | <img src="docs/images/lista.gif" width="270" alt="Jumping by letter and opening the delete confirmation"> | <img src="docs/images/painel.png" width="270" alt="Panel with brightness, screen size, screen off and exit"> |
 
-> **Versão de testes (0.6.0).** Funciona em um Old 3DS com Luma3DS 13.5. **Nunca foi testado em New 3DS nem em 2DS.** O
-> motor roda com acesso total ao console: tenha um backup da NAND guardado fora do cartão antes de usar.
+> **Test version (0.6.0).** Works on an Old 3DS with Luma3DS 13.5. **Never tested on a New 3DS or a 2DS.** The engine runs
+> with full access to the console: keep a NAND backup outside the SD card before using it.
+>
+> The app's menus are in Brazilian Portuguese only for now.
 
-## Não é emulador
+## Not an emulator
 
-O 3DS já traz dentro dele o processador do Game Boy Advance e um modo próprio para rodar esses jogos. É o recurso nativo que a
-Nintendo usou nos jogos de GBA que lançou para o 3DS.
+The 3DS already has the Game Boy Advance processor inside it, and a dedicated mode to run those games. It is the native
+feature Nintendo used for the GBA games it released on the 3DS.
 
-- **Um emulador** imita o Game Boy Advance por programa.
-- **O Trinity** liga esse modo nativo e entrega o jogo a ele. Quem roda o jogo é o próprio hardware do console.
+- **An emulator** imitates the Game Boy Advance in software.
+- **Trinity** turns that native mode on and hands the game to it. The console's own hardware runs the game.
 
-É por isso que não há save state nem avanço rápido: esses são recursos de emulador.
+That is why there are no save states or fast forward: those are emulator features.
 
-Quem liga o modo GBA é o motor [open_agb_firm](https://github.com/profi200/open_agb_firm), com remendos nossos. O Trinity
-coloca na frente dele um aplicativo do menu HOME: escolha o jogo pela capa, aperte A e jogue.
+The GBA mode is started by the [open_agb_firm](https://github.com/profi200/open_agb_firm) engine, with our patches. Trinity
+puts a HOME Menu app in front of it: pick a game by its cover, press A and play.
 
-- Capas baixadas sozinhas pelo Wi-Fi.
-- Abas Recentes, Jogos e Favoritos, com atalho por letra.
-- Painel durante o jogo: brilho, bateria, hora e tamanho da tela.
+- Covers downloaded automatically over Wi-Fi.
+- Recent, Games and Favorites tabs, with letter shortcuts.
+- In-game panel: brightness, battery, clock and screen size.
 
-| | Trinity | open_agb_firm | Jogo em `.cia` | mGBA |
+| | Trinity | open_agb_firm | Game as `.cia` | mGBA |
 |---|---|---|---|---|
-| Como roda | **Nativo, no hardware** | Nativo, no hardware | Nativo, no hardware | Emulador |
-| Precisa converter o jogo | **Não** | Não | Sim, um por um | Não |
-| Como abre | Menu HOME | START ao ligar | Um ícone por jogo | Aplicativo |
-| Sair do jogo | Reinicia o console | Desliga o console | Volta ao HOME | Volta à lista |
-| Save state e avanço rápido | Não | Não | Não | Sim |
-| Game Boy e Game Boy Color | Não | Não | Não | Sim |
+| How it runs | **Native, on hardware** | Native, on hardware | Native, on hardware | Emulator |
+| Games must be converted | **No** | No | Yes, one by one | No |
+| How it opens | HOME Menu | Holding START at power on | One icon per game | App |
+| Leaving a game | Restarts the console | Powers the console off | Back to HOME | Back to the list |
+| Save states and fast forward | No | No | No | Yes |
+| Game Boy and Game Boy Color | No | No | No | Yes |
 
-## Instalar
+## Install
 
-Você precisa de um 3DS desbloqueado com [Luma3DS](https://github.com/LumaTeam/Luma3DS) e do FBI.
+You need a 3DS with custom firmware ([Luma3DS](https://github.com/LumaTeam/Luma3DS)) and FBI.
 
-1. Baixe o arquivo `.cia` mais novo na página [Releases](https://github.com/glaucohd/trinity/releases).
-2. Ligue o console segurando SELECT e ative **Enable loading external FIRMs and modules** no Luma.
-3. Copie o `.cia` para a pasta `CIAS` do cartão.
-4. Copie seus jogos `.gba` para `roms/gba`. Subpastas funcionam.
-5. No FBI, abra **SD → CIAS**, escolha o Trinity e depois **Install CIA**.
+1. Download the latest `.cia` from the [Releases](https://github.com/glaucohd/trinity/releases) page.
+2. Turn the console on holding SELECT and enable **Enable loading external FIRMs and modules** in Luma.
+3. Copy the `.cia` to the `CIAS` folder on the SD card.
+4. Copy your `.gba` games to `roms/gba`. Subfolders work.
+5. In FBI, open **SD → CIAS**, choose Trinity, then **Install CIA**.
 
-Para atualizar, instale a versão nova por cima: favoritos, capas e saves ficam. Para remover, veja
-[Instalar e remover](docs/sd-installation.md).
+To update, install the new version over the old one: favorites, covers and saves are kept. To remove it, see
+[Install and remove](docs/sd-installation.md) (in Portuguese).
 
-## Usar
+## Use
 
-| No menu | |
+| In the menu | |
 |---|---|
-| Direcional | Escolhe o jogo |
-| Toque nas letras | Vai para a letra |
-| A | Joga |
-| X | Apaga o jogo e o save, depois de confirmar |
-| Y | Favorita |
-| L e R | Troca de aba |
-| SELECT | Informações e download de capas |
+| D-Pad | Choose a game |
+| Touch the letters | Jump to that letter |
+| A | Play |
+| X | Delete the game and its save, after confirming |
+| Y | Favorite |
+| L and R | Switch tabs |
+| SELECT | Information and cover downloads |
 
-| Dentro do jogo | |
+| In a game | |
 |---|---|
-| Um toque no HOME | Liga ou apaga o painel |
-| Segurar o HOME | Grava o save no cartão e reinicia no menu do 3DS |
-| X + cima ou baixo | Muda o brilho |
+| Tap HOME | Turn the panel on or off |
+| Hold HOME | Write the save to the SD card and restart into the HOME Menu |
+| X + up or down | Change the brightness |
 
-**Salve dentro do jogo e saia pelo HOME.** Se a bateria acabar antes da saída, esse save se perde.
+**Save inside the game and leave with HOME.** If the battery dies before you leave, that save is lost.
 
-As capas vêm do [libretro-thumbnails](https://github.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance), no GitHub. Para
-desligar o download, aperte SELECT e depois Y. Para usar as suas, veja [como colocar capas](tools/covers/COMO-COLOCAR-CAPAS.txt).
+Covers come from [libretro-thumbnails](https://github.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance) on GitHub. To turn
+the download off, press SELECT and then Y. To use your own, see
+[how to add covers](tools/covers/COMO-COLOCAR-CAPAS.txt) (in Portuguese).
 
-## Se algo der errado
+## If something goes wrong
 
-- **Tela preta por mais de um minuto:** segure POWER até desligar, ligue normal e abra o Trinity sem abrir nenhum jogo.
-- **Para relatar um problema:** mande o arquivo `trinity/log.txt` do cartão, o modelo do console e a versão do Luma. O
-  diário mostra os nomes dos jogos abertos.
+- **Black screen for more than a minute:** hold POWER until it turns off, turn it on normally and open Trinity without
+  starting a game.
+- **To report a problem:** send the `trinity/log.txt` file from the SD card, the console model and the Luma version. The log
+  shows the names of the games you opened.
 
-## Compilar
+## Build
 
-Precisa de Docker. O `.cia` só foi gerado em Mac com Apple silicon.
+Needs Docker. The `.cia` has only been built on an Apple silicon Mac.
 
 ```sh
-sh gba/build.sh   # o motor, em gba/build/
+sh gba/build.sh   # the engine, into gba/build/
 make docker       # build/Trinity.3dsx
 make cia          # build/Trinity.cia
-make test         # testes no computador
+make test         # tests on the computer
 ```
 
-Mais: [arquitetura](docs/architecture.md) · [motor](gba/README.md) · [testes](docs/testing.md) · [riscos](docs/risks.md) ·
-[próximos passos](docs/backlog.md)
+More (in Portuguese): [architecture](docs/architecture.md) · [engine](gba/README.md) · [tests](docs/testing.md) ·
+[risks](docs/risks.md) · [next steps](docs/backlog.md)
 
-## Créditos
+## Credits
 
-O coração do Trinity é o **[open_agb_firm](https://github.com/profi200/open_agb_firm)**, de **profi200**, **derrek**, **d0k3** e colaboradores. É ele que
-faz os jogos rodarem direto no hardware do 3DS. Usamos também o trabalho do [fork de Igor-Domin](https://github.com/Igor-Domin/open_agb_firm), que
-mostrou como abrir o motor pelo menu do 3DS e voltar pelo HOME. Obrigado!
+The heart of Trinity is **[open_agb_firm](https://github.com/profi200/open_agb_firm)**, by **profi200**, **derrek**, **d0k3**
+and contributors. It is what makes the games run directly on the 3DS hardware. We also use the work of
+[Igor-Domin's fork](https://github.com/Igor-Domin/open_agb_firm), which showed how to open the engine from the 3DS menu and
+return with HOME. Thank you!
 
-Problemas com o Trinity devem ser relatados aqui, não a eles. As demais licenças estão em
+Please report Trinity problems here, not to them. The other licenses are in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-## Licença
+This project was developed with the help of AI.
 
-[GPL-3.0](LICENSE). Não acompanha jogos, BIOS, firmware nem chaves. Projeto independente, sem ligação com a Nintendo; Game Boy
-Advance e Nintendo 3DS são marcas dela.
+## License
+
+[GPL-3.0](LICENSE). No games, BIOS, firmware or keys included. Independent project, not affiliated with Nintendo; Game Boy
+Advance and Nintendo 3DS are its trademarks.
