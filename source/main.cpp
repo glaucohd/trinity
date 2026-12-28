@@ -87,7 +87,7 @@ void readInput(trinity::Browser& browser, const trinity::Status& status) {
         if (repeated & binding.key) return gesture = {}, browser.handle(binding.action);
     }
 
-    if (down & ~KEY_TOUCH) gesture = {};  // the buttons that do nothing here as well
+    if (down & ~KEY_TOUCH) return void(gesture = {});  // the buttons that do nothing here as well
 
     if (gesture.on == Gesture::List && (!touching || (down & KEY_TOUCH))) {  // the finger left: a tap, if nothing changed meanwhile
         const Gesture tap = std::exchange(gesture, {});
@@ -249,6 +249,7 @@ int main() {
     int offlineFrames = 0;  // since the downloads gave up
     std::set<std::string> withoutCover;
     std::string described;  // id of the game that status.info is about
+    bool saveHidden = false;  // the player already read that the card does not take the preferences
     bool asked = false;    // the question about deleting it is on the screen
     hidSetRepeatParameters(18, 6);
     hidScanInput();  // the A that opened Trinity may still be down: it must not open a game
@@ -260,7 +261,7 @@ int main() {
         const bool pressed = hidKeysDown() != 0;
         touchPosition finger;
         hidTouchRead(&finger);
-        const bool dismissed = (hidKeysDown() & KEY_TOUCH) && trinity::onNotice(status, finger.py);  // it covers buttons: a tap takes it away
+        const bool dismissed = (hidKeysDown() & KEY_TOUCH) && status.notice.empty() && trinity::onNotice(status, finger.py);  // it covers buttons: a tap takes it away
         if (status.readTotal > 0) gesture = {};
         else readInput(browser, status);  // the list is still changing under the player's fingers
         if (hidKeysDown() & KEY_START) break;
@@ -316,11 +317,15 @@ int main() {
             status.notice = launcher.open(*game, draw);
             if (status.notice.empty()) break;
             library.setRecent(recent);  // it was not played after all
-            status.saveFailed = unsaved() && !save();
+            saveHidden = false, status.saveFailed = unsaved() && !save();
         }
         status.opening = false;
         // After a failure every press tries again, and the notice stays until the card takes it or a tap hides it.
-        if (pressed) status.saveFailed = unsaved() && !save() && !dismissed;
+        if (pressed) {
+            const bool failed = unsaved() && !save();
+            saveHidden = failed && (saveHidden || dismissed);
+            status.saveFailed = failed && !saveHidden;
+        }
 
         bool changed = false;
         if (!scanner.progress().done) {
@@ -355,7 +360,7 @@ int main() {
                 library.forget(gone.id);
                 const bool listed = trinity::saveCatalog(kCatalogFile, library.query({}));  // if not, the next scan notices
                 trinity::appendLog(kLogFile, "apagado " + gone.path + (clean ? "" : ", mas o save ficou") + (listed ? "" : ", lista antiga"));
-                status.saveFailed = unsaved() && !save();
+                saveHidden = false, status.saveFailed = unsaved() && !save();
                 status.saved = trinity::savedNames(kSaveFolder);
                 browser.refresh();
                 status.carousel.follow(browser.selectedIndex(), browser.games().size(), browser.tab());
@@ -366,14 +371,14 @@ int main() {
         if (browser.takeLanguageSwitch()) {
             using trinity::Language;
             trinity::language = trinity::language == Language::English ? Language::Portuguese : Language::English;
-            status.saveFailed = !save();
+            saveHidden = false, status.saveFailed = !save();
         }
         const bool switched = browser.takeCoverSwitch();
         if (switched && !downloadCovers && !trinity::ctr::wifiConnected()) {
             status.notice = trinity::say("No Wi-Fi. Connect the console first.", "Sem Wi-Fi. Conecte o console para ligar.");
         } else if (switched) {
             downloadCovers = !downloadCovers;
-            status.saveFailed = !save();
+            saveHidden = false, status.saveFailed = !save();
             covers.cancel();
             coversAsked = false;
         }

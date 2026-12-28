@@ -66,6 +66,10 @@ void testLibrary() {
     assert(apart({"sdmc:/Game.gba", "sdmc:/roms/Game.gba"}) == "/" && apart({"sdmc:/roms/Game.gba", "sdmc:/Game.gba"}) == "roms");
     assert(apart({"sdmc:/roms/Game.gba", "sdmc:/roms/gba/Game.gba"}) == "roms");
     assert(apart({"sdmc:/roms/gba/Game.gba", "sdmc:/roms/Game.gba"}) == "roms/gba");
+    const std::string set = "sdmc:/Nintendo Game Boy Advance - Colecao Completa/";
+    assert(apart({set + "USA/Game.gba", set + "EUR/Game.gba", "sdmc:/Outros/Game.gba"}) == "USA");
+    assert(apart({"sdmc:/Outros/Game.gba", set + "USA/Game.gba", set + "EUR/Game.gba"}) == "Outros");
+    assert(apart({"sdmc:/P/USA/Game.gba", "sdmc:/P/EUR/Game.gba", "sdmc:/Q/USA/Game.gba", "sdmc:/Q/EUR/Game.gba"}) == "P/USA");
     assert(apart({"Game.gba", "sdmc:/roms/Game.gba"}) == "/");  // a damaged list
     assert(apart({"/a/ççççççççx/Game.gba", "/a/ççççççççy/Game.gba"}) == "...ççççx");
     const std::size_t before = library.size();

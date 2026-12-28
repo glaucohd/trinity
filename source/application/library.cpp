@@ -134,18 +134,29 @@ bool Library::sharesSaveName(const GameEntry& game) const {
 std::string Library::folderApart(const GameEntry& game) const {
     constexpr std::size_t kBefore = 8;  // letters shown before the first different one
     const std::string folder = folderOf(game.path);
-    std::size_t equal = std::string::npos;
+    std::vector<std::string> others;
+    std::size_t equal = 0;  // to the most similar one: what tells those two apart has to be on the screen
     for (const GameEntry& other : entries_) {
         if (!sharesName(other, game)) continue;
-        const std::string theirs = folderOf(other.path);
+        others.push_back(folderOf(other.path));
+        const std::string& theirs = others.back();
         std::size_t same = 0;
         while (same < folder.size() && same < theirs.size() && folder[same] == theirs[same]) ++same;
-        equal = std::min(equal, same);
+        equal = std::max(equal, same);
     }
-    if (equal == std::string::npos) return "";
+    if (others.empty()) return "";
     if (folder.empty()) return "/";
-    const std::size_t bar = equal == 0 ? 0 : folder.rfind('/', equal - 1);
-    std::size_t from = bar + 1;
+    std::size_t from = (equal == 0 ? 0 : folder.rfind('/', equal - 1)) + 1;
+    // "/P/USA" is not "/Q/USA": go up until no other folder ends the same way.
+    const auto repeated = [&] {
+        const std::string end = folder.substr(from - 1);
+        return std::any_of(others.begin(), others.end(), [&](const std::string& other) {
+            return other != folder && other.size() >= end.size() && other.compare(other.size() - end.size(), end.size(), end) == 0;
+        });
+    };
+    bool higher = false;
+    while (from > 1 && repeated()) from = folder.rfind('/', from - 2) + 1, higher = true;
+    if (higher) return folder.substr(from);
     if (equal <= from + kBefore) return folder.substr(from);
     from = equal - kBefore;
     while (from > 0 && (static_cast<unsigned char>(folder[from]) & 0xC0) == 0x80) --from;  // never inside a letter
