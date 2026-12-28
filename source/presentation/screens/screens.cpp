@@ -341,10 +341,10 @@ void drawOpening(Canvas& canvas, const GameEntry& game, const std::string& title
         canvas.text(line, 138, y, Font::Body, theme::kText);
         y += 19;
     }
-    canvas.text(say("Starting game...", "Iniciando jogo..."), 138, y + 3, Font::Small, theme::kTextSecondary);
+    if (!leaving) canvas.text(say("Starting game...", "Iniciando jogo..."), 138, y + 3, Font::Small, theme::kTextSecondary);
     if (leaving) {  // no bar: it would stop halfway and look like a crash
-        canvas.text(say("Entering GBA mode", "Entrando no modo GBA"), 160, 169, Font::Body, theme::kText, Align::Center);
-        canvas.text(say("The screen stays still for a few seconds.", "A tela fica parada por alguns segundos."), 160, 189, Font::Small, theme::kTextSecondary, Align::Center);
+        canvas.text(say("Opening the game", "Abrindo o jogo"), 160, 169, Font::Body, theme::kText, Align::Center);
+        canvas.text(say("Just a few seconds.", "Só alguns segundos."), 160, 189, Font::Small, theme::kTextSecondary, Align::Center);
         canvas.icon(Icon::Slashes, 12, 213, theme::kAccent);
         return stepLine(canvas, 12, 86, 308, 227, theme::kAccent);
     }
