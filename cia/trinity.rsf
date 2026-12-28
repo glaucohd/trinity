@@ -115,6 +115,7 @@ AccessControlInfo:
     - fs:USER
     - gsp::Gpu
     - hid:USER
+    - mcu::HWC      # the console's clock, only read, to time the switch in the log
     - ndm:u
     - pm:app       # asks the console to switch to its GBA mode
     - ptm:u

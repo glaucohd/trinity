@@ -42,10 +42,10 @@ index cfc755d..75a1f38 100644
 +void OAF_videoSetOriginal(bool original);
 \ No newline at end of file
 diff --git a/include/arm11/open_agb_firm.h b/include/arm11/open_agb_firm.h
-index 653a3e7..f87c35f 100644
+index 653a3e7..1423bbc 100644
 --- a/include/arm11/open_agb_firm.h
 +++ b/include/arm11/open_agb_firm.h
-@@ -28,8 +28,17 @@ extern "C"
+@@ -28,8 +28,18 @@ extern "C"
  #endif
  
  Result oafParseConfigEarly(void);
@@ -59,6 +59,7 @@ index 653a3e7..f87c35f 100644
 +void oafSaveScreenChoice(void);
  void changeBacklight(s16 amount);
  Result oafInitAndRun(void);
++void trinityNoteStart(void); // Trinity: when the engine started, for the log.
 +void trinityLog(const char *const stage, const Result res); // Trinity
  void oafUpdate(void);
  void oafFinish(void);
@@ -76,10 +77,10 @@ index 1f5de20..cc5fe94 100644
  
  #ifdef __cplusplus
 diff --git a/source/arm11/main.c b/source/arm11/main.c
-index 5bf6b90..66cd557 100644
+index 5bf6b90..4141928 100644
 --- a/source/arm11/main.c
 +++ b/source/arm11/main.c
-@@ -16,20 +16,117 @@
+@@ -16,20 +16,118 @@
   *   along with this program.  If not, see <http://www.gnu.org/licenses/>.
   */
  
@@ -194,10 +195,11 @@ index 5bf6b90..66cd557 100644
  int main(void)
  {
 +	bool goHome = false;
++	trinityNoteStart();
  	Result res = oafParseConfigEarly();
  	GFX_init(GFX_BGR8, GFX_BGR565, GFX_TOP_2D);
  	changeBacklight(0); // Apply backlight config.
-@@ -38,10 +135,41 @@ int main(void)
+@@ -38,10 +136,41 @@ int main(void)
  
  	if(res == RES_OK && (res = oafInitAndRun()) == RES_OK)
  	{
@@ -240,7 +242,7 @@ index 5bf6b90..66cd557 100644
  
  			oafUpdate();
  		}
-@@ -54,6 +182,7 @@ int main(void)
+@@ -54,6 +183,7 @@ int main(void)
  	GFX_deinit();
  	fUnmount(FS_DRIVE_SDMC); // TODO: Move elsewhere. __systemDeinit() already calls it.
  
@@ -385,10 +387,10 @@ index f6fb588..6cdb7d1 100644
  	if(g_convFinishedEvent != 0)
  	{
 diff --git a/source/arm11/open_agb_firm.c b/source/arm11/open_agb_firm.c
-index 05baff8..b763290 100644
+index 05baff8..2c503cf 100644
 --- a/source/arm11/open_agb_firm.c
 +++ b/source/arm11/open_agb_firm.c
-@@ -38,12 +38,106 @@
+@@ -38,12 +38,126 @@
  #include "arm11/drivers/lgy11.h"
  #include "kernel.h"
  #include "kevent.h"
@@ -432,11 +434,29 @@ index 05baff8..b763290 100644
 +	return (g_clockOffset < 0 || rtc < 0 ? -1 : (rtc + g_clockOffset) % (24 * 60));
 +}
 +
-+// One line per stage, so that a failure on a console can be told apart from the card alone.
++// The console's own clock, the same one Trinity notes before the switch: hours, minutes, seconds and 1/32768 of a second.
++static void readStamp(char *const out, const u32 size)
++{
++	RtcTimeDate now = {0}; // BCD.
++	u8 ticks[2] = {0};
++	MCU_getRtcTimeDate(&now);
++	MCU_readRegArray(MCU_REG_RTC_TICK_LO, ticks, sizeof(ticks));
++	ee_snprintf(out, size, "%02X:%02X:%02X+%02X%02X", now.hour, now.min, now.sec, ticks[1], ticks[0]);
++}
++
++static char g_startStamp[24] = "";
++
++void trinityNoteStart(void)
++{
++	readStamp(g_startStamp, sizeof(g_startStamp));
++}
++
++// One line per stage, so that a failure on a console can be told apart from the card alone, and to see which one takes long.
 +void trinityLog(const char *const stage, const Result res)
 +{
-+	char line[96];
-+	const u32 size = ee_snprintf(line, sizeof(line), "motor: %s (%s)\n", stage, oafResult2String(res));
++	char line[128], stamp[24];
++	readStamp(stamp, sizeof(stamp));
++	const u32 size = ee_snprintf(line, sizeof(line), "motor %s: %s (%s)\n", stamp, stage, oafResult2String(res));
 +	FHandle f;
 +	if(fOpen(&f, "sdmc:/trinity/log.txt", FA_OPEN_APPEND | FA_WRITE) != RES_OK) return;
 +	fWrite(f, line, (size < sizeof(line) ? size : sizeof(line) - 1), NULL);
@@ -476,7 +496,9 @@ index 05baff8..b763290 100644
 +{
 +	Result res = fsLoadPathFromFile(TRINITY_LAUNCH, path);
 +	if(res == RES_FR_NO_PATH) return RES_FR_NO_FILE;
-+	trinityLog("leu o pedido", res);
++	char stage[48];
++	ee_snprintf(stage, sizeof(stage), "leu o pedido, ligado desde %s", g_startStamp);
++	trinityLog(stage, res);
 +	if(res != RES_OK) return res;
 +
 +	// The second line is the console's time and the third the language. fsLoadPathFromFile() ended the first one where the line break was.
@@ -495,7 +517,7 @@ index 05baff8..b763290 100644
  static u32 fixRomPadding(const u32 romFileSize)
  {
  	// Pad unused ROM area with 0xFFs (trimmed ROMs).
-@@ -89,30 +183,38 @@ static Result loadGbaRom(const char *const path, u32 *const romSizeOut)
+@@ -89,30 +203,38 @@ static Result loadGbaRom(const char *const path, u32 *const romSizeOut)
  			ee_puts("Warning: ROM file is too big. Expect crashes.");
  		}
  
@@ -547,7 +569,7 @@ index 05baff8..b763290 100644
  
  	s16 newVal = g_oafConfig.backlight + amount;
  	newVal = (newVal > max ? max : newVal);
-@@ -122,6 +224,33 @@ void changeBacklight(s16 amount)
+@@ -122,6 +244,33 @@ void changeBacklight(s16 amount)
  	GFX_setLcdLuminance(newVal);
  }
  
@@ -581,7 +603,7 @@ index 05baff8..b763290 100644
  static void updateBacklight(void)
  {
  	// Check for special button combos.
-@@ -283,7 +412,8 @@ Result oafInitAndRun(void)
+@@ -283,7 +432,8 @@ Result oafInitAndRun(void)
  		{
  			// Try to load the ROM path from autoboot.txt.
  			// If this file doesn't exist show the file browser.
@@ -591,7 +613,7 @@ index 05baff8..b763290 100644
  			if(res == RES_FR_NO_FILE)
  			{
  				res = showFileBrowser(filePath);
-@@ -297,15 +427,20 @@ Result oafInitAndRun(void)
+@@ -297,15 +447,20 @@ Result oafInitAndRun(void)
  			if(romFilePath == NULL) { res = RES_OUT_OF_MEM; break; }
  			strcpy(romFilePath, filePath);
  
@@ -612,7 +634,7 @@ index 05baff8..b763290 100644
  
  			// Adjust the path for the save file and get save type.
  			gameCfg2SavePath(filePath, g_oafConfig.saveSlot);
-@@ -315,7 +450,11 @@ Result oafInitAndRun(void)
+@@ -315,7 +470,11 @@ Result oafInitAndRun(void)
  			else if(g_oafConfig.useGbaDb || g_oafConfig.saveOverride)
  				saveType = getSaveType(&g_oafConfig, romSize, filePath);
  			else
@@ -625,7 +647,7 @@ index 05baff8..b763290 100644
  
  			patchRom(romFilePath, &romSize);
  			free(romFilePath);
-@@ -326,6 +465,7 @@ Result oafInitAndRun(void)
+@@ -326,6 +485,7 @@ Result oafInitAndRun(void)
  
  			// Prepare ARM9 for GBA mode + save loading.
  			res = LGY_prepareGbaMode(g_oafConfig.directBoot, saveType, filePath);
@@ -633,7 +655,7 @@ index 05baff8..b763290 100644
  			if(res == RES_OK)
  			{
  				// Initialize video output (frame capture, post processing ect.).
-@@ -341,6 +481,7 @@ Result oafInitAndRun(void)
+@@ -341,6 +501,7 @@ Result oafInitAndRun(void)
  				// Sync LgyCap start with LCD VBlank.
  				GFX_waitForVBlank0();
  				LGY11_switchMode();

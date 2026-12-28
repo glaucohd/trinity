@@ -43,6 +43,25 @@ void log(const std::string& line) {
     appendLog("sdmc:/trinity/log.txt", "trinity " + std::to_string(ms) + " ms: " + line);
 }
 
+std::string code(Result result);
+
+// The console's own clock, which goes on through the switch: the engine writes the same one in the log. Only read, and
+// only for the log: whatever goes wrong here changes nothing else.
+std::string stamp() {
+    srvSetBlockingPolicy(true);  // "true" is not to wait
+    const Result ready = mcuHwcInit();
+    srvSetBlockingPolicy(false);
+    if (R_FAILED(ready)) return "sem relogio " + code(ready);
+    u8 time[3] = {}, ticks[2] = {};  // seconds, minutes and hours in BCD; then 1/32768 of a second
+    Result result = MCUHWC_ReadRegister(0x30, time, sizeof(time));
+    if (R_SUCCEEDED(result)) result = MCUHWC_ReadRegister(0x3D, ticks, sizeof(ticks));
+    mcuHwcExit();
+    if (R_FAILED(result)) return "sem relogio " + code(result);
+    char text[24];
+    std::snprintf(text, sizeof(text), "%02X:%02X:%02X+%02X%02X", time[2], time[1], time[0], ticks[1], ticks[0]);
+    return text;
+}
+
 std::string code(Result result) {
     char text[16];
     std::snprintf(text, sizeof(text), "0x%08lX", static_cast<unsigned long>(result));
@@ -93,7 +112,7 @@ std::string pictureAddresses() {
 }  // namespace
 
 Launcher::Launcher(const ConsoleInfo& console) : console_(console), engine_(kEnginePaths) {
-    if (const std::string last = engine_.lastLaunch(); !last.empty()) log("na abertura anterior, " + last);
+    if (const std::string last = engine_.lastLaunch(); !last.empty()) log("de volta as " + stamp() + ", na abertura anterior " + last);
     if (!engine_.clean()) log("sobrou arquivo da abertura anterior");  // open() checks again and tells the player
 }
 
@@ -136,7 +155,7 @@ std::string Launcher::openGba(const std::string& path, const std::function<void(
     });
     if (problem.empty()) {
         alignas(4) static const u8 params[kFirmParamsSize] = {};  // the engine reads the game from its own file
-        log(isNew ? "motor New 3DS gravado, pedindo a troca" : "motor Old 3DS gravado, pedindo a troca");
+        log((isNew ? "motor New 3DS gravado, pedindo a troca as " : "motor Old 3DS gravado, pedindo a troca as ") + stamp());
         leave();
         draw(), draw();  // the second waits for the first to reach the screen, where it stays during the switch
         const Result result = PMAPP_LaunchFIRMSetParams(kAgbFirm, sizeof(params), params);

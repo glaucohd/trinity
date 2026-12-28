@@ -24,7 +24,7 @@ index 7859c4b..146f116 100644
 \ No newline at end of file
 diff --git a/include/arm9/save_file.h b/include/arm9/save_file.h
 new file mode 100644
-index 0000000..9e6ce63
+index 0000000..6022162
 --- /dev/null
 +++ b/include/arm9/save_file.h
 @@ -0,0 +1,113 @@
@@ -197,7 +197,7 @@ index 3a6f5e5..dd5df89 100644
  {
  	// Restart DMA followed by LgyCap.
 diff --git a/source/arm9/drivers/lgy9.c b/source/arm9/drivers/lgy9.c
-index 8ace58a..1c45f91 100644
+index 8ace58a..aba045e 100644
 --- a/source/arm9/drivers/lgy9.c
 +++ b/source/arm9/drivers/lgy9.c
 @@ -26,9 +26,11 @@
