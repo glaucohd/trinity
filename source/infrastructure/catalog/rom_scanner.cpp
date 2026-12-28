@@ -115,6 +115,7 @@ struct RomScanner::State {
     void list(const std::string& folder, const std::string& name, unsigned char type) {
         const bool isFolder = type == DT_DIR;
         if (name.empty() || name.front() == '.') return;
+        if (type == DT_REG && !romName(name)) return;  // a picture, a text: no need to ask the card about it
         if (!isFolder && romName(name)) {
             ++progress.listed;
             const auto path = folder + (folder.back() == '/' ? "" : "/") + name;
