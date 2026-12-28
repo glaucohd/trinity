@@ -6,6 +6,18 @@
 4. Descobrir por que `cia/logo.bin` derrubou o menu HOME, mudando uma coisa por vez.
 5. Nome muito longo ainda aparece cortado na lista.
 
+## Antes de publicar
+
+Parado em 28/12/2026 na 0.7.8, enviada para o 3DS do Glauco e ainda sem resposta do teste.
+
+- Conferir no console: idioma sem travada, tela "Abrindo o jogo", artefatos na troca, save depois do HOME, Gunstar.
+- Revisão da 0.7.7: o agy liberou; o Codex pediu, em casos raros:
+  - favorito que se perde sem aviso se o jogo abrir ou o menu fechar logo depois e o cartão recusar a gravação;
+  - pedir nova confirmação se outra cópia do jogo for achada no instante em que se confirma apagar;
+  - pastas muito longas e parecidas ainda podem esconder a diferença (`pathLines`), e a primeira linha passa da margem.
+- Regravar os GIFs do README com o visual novo e em inglês.
+- Juntar os textos completos das licenças que vão com o `.cia`.
+
 ## Ideia para depois: caixas em 3D na tela de cima
 
 Pedido do Glauco em 28/12/2026. Em vez de só a frente da capa, mostrar a caixa inteira, um pouco virada, com a
