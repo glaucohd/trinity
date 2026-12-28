@@ -16,6 +16,7 @@ Em 28/12/2026 o Glauco testou a 0.7.8 no Old 3DS dele e aprovou, sem detalhar ca
   Fechar pelo HOME ou POWER não mostra aviso: insiste uma vez e anota no log.
 - Regravar os GIFs do README com o visual novo e em inglês.
 - Juntar os textos completos das licenças que vão com o `.cia`.
+- Gerar o instalador sempre com `TRINITY_BANNER=3d make cia`: sem isso, o banner animado do menu HOME vira o parado.
 
 ## Ideia para depois: caixas em 3D na tela de cima
 
