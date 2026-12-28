@@ -16,10 +16,19 @@
 > **Versão de testes (0.6.0).** Funciona em um Old 3DS com Luma3DS 13.5. **Nunca foi testado em New 3DS nem em 2DS.** O
 > motor roda com acesso total ao console: tenha um backup da NAND guardado fora do cartão antes de usar.
 
-## O que é
+## Não é emulador
 
-Um aplicativo do menu HOME: escolha o jogo pela capa, aperte A e jogue. O jogo roda no hardware do 3DS, pelo motor
-[open_agb_firm](https://github.com/profi200/open_agb_firm) com remendos nossos.
+O 3DS já traz dentro dele o processador do Game Boy Advance e um modo próprio para rodar esses jogos. É o recurso nativo que a
+Nintendo usou nos jogos de GBA que lançou para o 3DS.
+
+- **Um emulador** imita o Game Boy Advance por programa.
+- **O Trinity** liga esse modo nativo e entrega o jogo a ele. Quem roda o jogo é o próprio hardware do console.
+
+É por isso que o console reinicia ao sair do jogo, e que não há save state nem avanço rápido: no modo GBA, o sistema do 3DS
+não fica rodando por trás.
+
+Quem liga o modo GBA é o motor [open_agb_firm](https://github.com/profi200/open_agb_firm), com remendos nossos. O Trinity
+coloca na frente dele um aplicativo do menu HOME: escolha o jogo pela capa, aperte A e jogue.
 
 - Capas baixadas sozinhas pelo Wi-Fi.
 - Abas Recentes, Jogos e Favoritos, com atalho por letra.
@@ -27,7 +36,7 @@ Um aplicativo do menu HOME: escolha o jogo pela capa, aperte A e jogue. O jogo r
 
 | | Trinity | open_agb_firm | Jogo em `.cia` | mGBA |
 |---|---|---|---|---|
-| Como roda | No hardware | No hardware | No hardware | Emulador |
+| Como roda | **Nativo, no hardware** | Nativo, no hardware | Nativo, no hardware | Emulador |
 | Precisa converter o jogo | **Não** | Não | Sim, um por um | Não |
 | Como abre | Menu HOME | START ao ligar | Um ícone por jogo | Aplicativo |
 | Sair do jogo | Reinicia o console | Desliga o console | Volta ao HOME | Volta à lista |
