@@ -18,39 +18,21 @@
 
 ## O que é
 
-O 3DS consegue rodar jogos de Game Boy Advance no próprio hardware, sem imitar nada por programa. O Trinity é um aplicativo
-do menu HOME que usa isso: você escolhe o jogo pela capa, aperta A e ele abre. Não precisa segurar START ao ligar o console.
+Um aplicativo do menu HOME: escolha o jogo pela capa, aperte A e jogue. O jogo roda no hardware do 3DS, pelo motor
+[open_agb_firm](https://github.com/profi200/open_agb_firm) com remendos nossos.
 
-São duas partes: o **menu**, feito do zero para este projeto, e o **motor**, que é o
-[open_agb_firm](https://github.com/profi200/open_agb_firm) com remendos nossos. Quem faz o jogo rodar é o motor, e o mérito
-dessa parte é dos autores dele.
+- Capas baixadas sozinhas pelo Wi-Fi.
+- Abas Recentes, Jogos e Favoritos, com atalho por letra.
+- Painel durante o jogo: brilho, bateria, hora e tamanho da tela.
 
-### Comparando
-
-| | Trinity | open_agb_firm original | Jogo convertido em `.cia` | mGBA no 3DS |
+| | Trinity | open_agb_firm | Jogo em `.cia` | mGBA |
 |---|---|---|---|---|
-| Como roda o jogo | No hardware | No hardware | No hardware | Emulador |
+| Como roda | No hardware | No hardware | No hardware | Emulador |
 | Precisa converter o jogo | **Não** | Não | Sim, um por um | Não |
-| Como abre | Ícone no menu HOME | Segurando START ao ligar | Um ícone para cada jogo | Aplicativo |
-| Escolha do jogo | Capas, recentes e favoritos | Lista de arquivos | Menu HOME | Lista de arquivos |
-| Painel de brilho e tela durante o jogo | Sim | Não | Não | Menu do emulador |
-| Sair do jogo | Reinicia o console | Desliga o console | Volta ao menu HOME | Volta à lista |
+| Como abre | Menu HOME | START ao ligar | Um ícone por jogo | Aplicativo |
+| Sair do jogo | Reinicia o console | Desliga o console | Volta ao HOME | Volta à lista |
 | Save state e avanço rápido | Não | Não | Não | Sim |
-| Game Boy e Game Boy Color | Não | Não | Não neste formato | Sim |
-
-Quer save state, trapaças ou Game Boy Color? Use o [mGBA](https://mgba.io). Quer o motor puro, com todos os ajustes? Use o
-[open_agb_firm](https://github.com/profi200/open_agb_firm). O Trinity é para quem quer ligar, escolher pela capa e jogar.
-
-## O que ele faz
-
-- Abre o `.gba` direto do cartão, sem converter nem instalar jogo por jogo.
-- Capas em carrossel, baixadas sozinhas pelo Wi-Fi.
-- Abas Recentes, Jogos e Favoritos, com as letras ao lado da lista para ir direto a um jogo.
-- Apagar um jogo do cartão, com o save, depois de confirmar.
-- Painel dentro do jogo: brilho, bateria, hora, **Tela cheia** ou **Original** (240 × 160) e sair.
-- Save conferido antes de substituir o anterior, que fica guardado ao lado.
-
-**O que ele não faz:** save state, avanço rápido, trapaças, Game Boy e Game Boy Color. Para isso, use um emulador, como o mGBA.
+| Game Boy e Game Boy Color | Não | Não | Não | Sim |
 
 ## Instalar
 
@@ -69,34 +51,24 @@ Para atualizar, instale a versão nova por cima: favoritos, capas e saves ficam.
 
 | No menu | |
 |---|---|
-| Cima e baixo | Um jogo por vez |
-| Esquerda e direita | Vai para o jogo do lado |
-| Toque nas letras | Vai para essa letra; arrastando, passa por todas |
+| Direcional | Escolhe o jogo |
+| Toque nas letras | Vai para a letra |
 | A | Joga |
-| X | Apaga o jogo, depois de confirmar |
-| Y | Favorita ou desfavorita |
-| L e R | Troca entre Recentes, Jogos e Favoritos |
-| SELECT | Informações do console |
-| HOME | Sai para o menu do 3DS |
+| X | Apaga o jogo e o save, depois de confirmar |
+| Y | Favorita |
+| L e R | Troca de aba |
+| SELECT | Informações e download de capas |
 
 | Dentro do jogo | |
 |---|---|
 | Um toque no HOME | Liga ou apaga o painel |
-| Segurar o HOME | Grava o save no cartão, reinicia e volta ao menu do 3DS |
+| Segurar o HOME | Grava o save no cartão e reinicia no menu do 3DS |
 | X + cima ou baixo | Muda o brilho |
 
-**Salve dentro do jogo antes de sair.** O HOME só leva para o cartão o save que o jogo já fez. Se a bateria acabar antes da
-saída, esse save se perde.
+**Salve dentro do jogo e saia pelo HOME.** Se a bateria acabar antes da saída, esse save se perde.
 
-## Capas
-
-Com o Wi-Fi ligado, o Trinity baixa sozinho as capas que faltam e guarda em `trinity/boxes/` no cartão. Elas vêm do
-repositório público [libretro-thumbnails](https://github.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance). O app só
-pede a imagem pelo nome do jogo; como em qualquer site, o GitHub vê o endereço da sua internet. Para desligar, aperte
-SELECT e depois Y.
-
-Nenhuma capa acompanha o app. Para usar a sua, siga
-[COMO-COLOCAR-CAPAS.txt](tools/covers/COMO-COLOCAR-CAPAS.txt): capa que já está no cartão nunca é trocada.
+As capas vêm do [libretro-thumbnails](https://github.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance), no GitHub. Para
+desligar o download, aperte SELECT e depois Y. Para usar as suas, veja [como colocar capas](tools/covers/COMO-COLOCAR-CAPAS.txt).
 
 ## Se algo der errado
 
@@ -106,7 +78,7 @@ Nenhuma capa acompanha o app. Para usar a sua, siga
 
 ## Compilar
 
-Precisa de Docker. A imagem do devkitARM é fixada por digest. O `.cia` só foi gerado em Mac com Apple silicon.
+Precisa de Docker. O `.cia` só foi gerado em Mac com Apple silicon.
 
 ```sh
 sh gba/build.sh   # o motor, em gba/build/
@@ -114,9 +86,6 @@ make docker       # build/Trinity.3dsx
 make cia          # build/Trinity.cia
 make test         # testes no computador
 ```
-
-`make cia` baixa `makerom` e `bannertool` para `build/tools`, com o hash conferido, sem instalar nada no sistema. O `UniqueId`
-em `cia/trinity.rsf` não pode mudar: o console passaria a ver outro aplicativo.
 
 Mais: [arquitetura](docs/architecture.md) · [motor](gba/README.md) · [testes](docs/testing.md) · [riscos](docs/risks.md) ·
 [próximos passos](docs/backlog.md)
@@ -127,8 +96,8 @@ O coração do Trinity é o **[open_agb_firm](https://github.com/profi200/open_a
 faz os jogos rodarem direto no hardware do 3DS. Usamos também o trabalho do [fork de Igor-Domin](https://github.com/Igor-Domin/open_agb_firm), que
 mostrou como abrir o motor pelo menu do 3DS e voltar pelo HOME. Obrigado!
 
-Eles não participam do Trinity nem respondem por ele. Se algo der errado aqui, avise neste repositório, não no deles.
-As demais ferramentas e bibliotecas, com suas licenças, estão em [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Problemas com o Trinity devem ser relatados aqui, não a eles. As demais licenças estão em
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Licença
 
