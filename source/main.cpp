@@ -60,43 +60,62 @@ constexpr const char* kConfigFolder = "sdmc:/trinity/config";
 constexpr const char* kLogFile = "sdmc:/trinity/log.txt";
 constexpr const char* kCatalogFile = "sdmc:/trinity/config/games.txt";
 
-void readInput(trinity::Browser& browser) {
-    static bool letters = false, slid = false;  // the finger went down on the letters, and moved since
-    static bool list = false, dragged = false;   // the same for the rows of the list
-    static int start = 0, lastX = 0, lastY = 0;
+// What the finger is doing since it went down.
+struct Gesture {
+    enum { None, Letters, List } on = None;
+    bool moved = false;
+    int startX = 0, startY = 0;        // startY follows the rows that were already dragged
+    std::string gameId, selectedId;    // under the finger, and the chosen one: the list may change before it leaves
+};
+Gesture gesture;
+
+std::string idOf(const trinity::GameEntry* game) { return game ? game->id : std::string(); }
+
+void readInput(trinity::Browser& browser, const trinity::Status& status) {
     const u32 down = hidKeysDown();
-    if ((down & KEY_TOUCH) || !(hidKeysHeld() & KEY_TOUCH)) letters = false;  // even if a button is answered first
-    if (list && ((down & ~KEY_TOUCH) || !(hidKeysHeld() & KEY_TOUCH))) {
-        list = false;
-        if (!(down & ~KEY_TOUCH) && !dragged && trinity::onList(browser, lastX, lastY)) return trinity::handleTouch(browser, lastX, lastY);
-    }
+    const bool touching = (hidKeysHeld() & KEY_TOUCH) != 0;
+    const u32 repeated = hidKeysDownRepeat();  // reading it clears it: once per frame
+    // A button ends whatever the finger was doing.
     for (const Binding& binding : kPressed) {
-        if (down & binding.key) return browser.handle(binding.action);  // one per frame: each screen must be seen before it is answered
+        if (down & binding.key) return gesture = {}, browser.handle(binding.action);  // one per frame: each screen must be seen before it is answered
     }
     if (browser.screen() == trinity::Screen::About && (down & (KEY_LEFT | KEY_RIGHT))) {  // the languages are side by side
         const auto wanted = down & KEY_RIGHT ? trinity::Language::Portuguese : trinity::Language::English;
-        if (wanted != trinity::language) return browser.handle(trinity::Action::Erase);
+        if (wanted != trinity::language) return gesture = {}, browser.handle(trinity::Action::Erase);
     }
-    const u32 repeated = hidKeysDownRepeat();  // reading it clears it: once per frame
     for (const Binding& binding : kRepeated) {
-        if (repeated & binding.key) return browser.handle(binding.action);
+        if (repeated & binding.key) return gesture = {}, browser.handle(binding.action);
     }
-    if (!(hidKeysHeld() & KEY_TOUCH)) return;
+
+    if (gesture.on == Gesture::List && (!touching || (down & KEY_TOUCH))) {  // the finger left: a tap, if nothing changed meanwhile
+        const Gesture tap = std::exchange(gesture, {});
+        const trinity::GameEntry* game = trinity::gameAt(browser, tap.startX, tap.startY);
+        if (!tap.moved && game && game->id == tap.gameId && idOf(browser.selected()) == tap.selectedId) {
+            return trinity::handleTouch(browser, tap.startX, tap.startY);
+        }
+    }
+    if (!touching) return void(gesture = {});
     touchPosition touch;
     hidTouchRead(&touch);
     if (down & KEY_TOUCH) {
-        letters = trinity::onLetters(browser, touch.px, touch.py), slid = false, start = touch.py;
-        list = !letters && trinity::onList(browser, touch.px, touch.py), dragged = false;
-        lastX = touch.px, lastY = touch.py;
-        if (letters) trinity::touchLetters(browser, touch.py, false);
-        else if (list) return;
-        else trinity::handleTouch(browser, touch.px, touch.py);
-    } else if (letters) {
-        slid = slid || std::abs(touch.py - start) >= 4;
-        if (slid) trinity::touchLetters(browser, touch.py, true);
-    } else if (list) {
-        dragged = dragged || std::abs(start - touch.py) >= 8;
-        if (dragged) start -= trinity::dragList(browser, start - touch.py);
+        gesture = {};
+        if (trinity::onNotice(status, touch.py)) return;
+        gesture.startX = touch.px, gesture.startY = touch.py;
+        if (trinity::onLetters(browser, touch.px, touch.py)) {
+            gesture.on = Gesture::Letters;
+            trinity::touchLetters(browser, touch.py, false);
+        } else if (trinity::onList(browser, touch.px, touch.py)) {
+            gesture.on = Gesture::List;
+            gesture.gameId = idOf(trinity::gameAt(browser, touch.px, touch.py)), gesture.selectedId = idOf(browser.selected());
+        } else {
+            trinity::handleTouch(browser, touch.px, touch.py);
+        }
+    } else if (gesture.on == Gesture::Letters) {
+        gesture.moved = gesture.moved || std::abs(touch.py - gesture.startY) >= 4;
+        if (gesture.moved) trinity::touchLetters(browser, touch.py, true);
+    } else if (gesture.on == Gesture::List) {
+        gesture.moved = gesture.moved || std::abs(gesture.startY - touch.py) >= 8 || std::abs(gesture.startX - touch.px) >= 8;
+        if (gesture.moved) gesture.startY -= trinity::dragList(browser, gesture.startY - touch.py);
     }
 }
 
@@ -237,7 +256,8 @@ int main() {
         if (!covers.busy()) watch.report();
         hidScanInput();
         const bool pressed = hidKeysDown() != 0;
-        if (status.readTotal == 0) readInput(browser);  // the list is still changing under the player's fingers
+        if (status.readTotal > 0) gesture = {};
+        else readInput(browser, status);  // the list is still changing under the player's fingers
         if (hidKeysDown() & KEY_START) break;
         // The same frame may change the list and ask to play: whatever draws next needs the carousel to match the list.
         status.carousel.follow(browser.selectedIndex(), browser.games().size(), browser.tab());
@@ -394,8 +414,8 @@ int main() {
             const bool shared = library.sharesSaveName(*chosen);
             status.saveGoes = saved && !shared;
             status.saveShared = saved && shared;
-            const std::string folder = chosen->path.substr(0, chosen->path.rfind('/'));
-            status.twinFolder = shared ? folder.substr(folder.rfind('/') + 1) : "";
+            const std::size_t root = chosen->path.find('/');  // after "sdmc:"
+            status.twinFolder = shared ? chosen->path.substr(root, chosen->path.rfind('/') - root) : "";
             struct stat file{};
             const bool sized = stat(chosen->path.c_str(), &file) == 0;
             status.fileSize = sized ? std::to_string(std::max<long long>(1, (file.st_size + 524288LL) / 1048576)) + " MB" : "";

@@ -30,6 +30,7 @@ typedef struct
 	TrinityScreen screen;
 	char title[256];
 	const char *error;   // for TRINITY_SCREEN_SAVE_ERROR
+	bool powerLeaves;    // on that screen, POWER now turns off without the save
 	int brightness;      // 1 to TRINITY_BRIGHTNESS_LEVELS
 	int battery;         // percent
 	bool charging;

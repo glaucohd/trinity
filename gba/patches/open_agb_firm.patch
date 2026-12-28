@@ -76,7 +76,7 @@ index 1f5de20..cc5fe94 100644
  
  #ifdef __cplusplus
 diff --git a/source/arm11/main.c b/source/arm11/main.c
-index 5bf6b90..5809d5f 100644
+index 5bf6b90..66cd557 100644
 --- a/source/arm11/main.c
 +++ b/source/arm11/main.c
 @@ -16,20 +16,117 @@
@@ -197,7 +197,7 @@ index 5bf6b90..5809d5f 100644
  	Result res = oafParseConfigEarly();
  	GFX_init(GFX_BGR8, GFX_BGR565, GFX_TOP_2D);
  	changeBacklight(0); // Apply backlight config.
-@@ -38,10 +135,40 @@ int main(void)
+@@ -38,10 +135,41 @@ int main(void)
  
  	if(res == RES_OK && (res = oafInitAndRun()) == RES_OK)
  	{
@@ -233,13 +233,14 @@ index 5bf6b90..5809d5f 100644
 +					break;
 +				}
 +				powerRefused = powerRefused || power;
++				g_panel.powerLeaves = powerRefused;
 +				g_panel.error = oafResult2String(res);
 +				showScreen(TRINITY_SCREEN_SAVE_ERROR);
 +			}
  
  			oafUpdate();
  		}
-@@ -54,6 +181,7 @@ int main(void)
+@@ -54,6 +182,7 @@ int main(void)
  	GFX_deinit();
  	fUnmount(FS_DRIVE_SDMC); // TODO: Move elsewhere. __systemDeinit() already calls it.
  

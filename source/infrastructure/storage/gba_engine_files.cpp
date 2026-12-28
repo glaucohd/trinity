@@ -121,10 +121,10 @@ bool GbaEngineFiles::clean() const {
 std::string GbaEngineFiles::install(const std::string& romPath, const std::string& clock, const std::uint8_t* firm, std::size_t size) const {
     if (romPath.empty() || romPath.size() > kMaxPath || romPath.size() - (romPath.rfind('/') + 1) > kMaxName ||
         romPath.find_first_of("\r\n\t") != std::string::npos) {
-        return "Esse nome de arquivo não é aceito";
+        return say("This file name is not accepted", "Esse nome de arquivo não é aceito");
     }
-    if (!clean()) return "Não consegui preparar o cartão";
-    if (look(paths_.firm) != Presence::Absent) return "Já existe outro agb.firm na pasta luma";
+    if (!clean()) return say("Could not prepare the SD card", "Não consegui preparar o cartão");
+    if (look(paths_.firm) != Presence::Absent) return say("There is another agb.firm in the luma folder", "Já existe outro agb.firm na pasta luma");
 
     Fingerprint print;
     print.add(firm, size);

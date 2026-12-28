@@ -19,7 +19,7 @@ struct Status {
     std::set<std::string> saved;    // names of the games with a save
     bool saveGoes = false;          // deleting the selected game deletes a save as well
     bool saveShared = false;        // it does not, because another game uses it
-    std::string twinFolder;         // where the same game is, if there is another of the same name
+    std::string twinFolder;         // folder of this one, if there is another of the same name
     std::string fileSize;           // of the same game, empty if the card did not tell
     Carousel carousel;
     bool downloadCovers = true;
@@ -38,6 +38,9 @@ struct Status {
 
 // The rows of the list. They answer when the finger leaves, because it may be there to drag them.
 bool onList(const Browser& browser, int x, int y);
+const GameEntry* gameAt(const Browser& browser, int x, int y);  // of the row there, if any
+// A notice covers the buttons at the bottom: they must not answer under it.
+bool onNotice(const Status& status, int y);
 // `up` is how far the finger went, in pixels. Returns the part that became whole rows.
 int dragList(Browser& browser, int up);
 void drawScreens(Canvas& canvas, const Browser& browser, const Status& status);

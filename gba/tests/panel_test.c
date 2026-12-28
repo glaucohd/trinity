@@ -109,6 +109,8 @@ int main(int argc, char **argv)
 	assert(trinityPanelTouch(&p, 240, 195) == TRINITY_NOTHING);
 	s = surface(320, false); trinityPanelDraw(&s, &p, TRINITY_DRAW_ALL); assert(pixels[0] == 0xA5);  // off: nothing
 	p.screen = TRINITY_SCREEN_SAVE_ERROR; p.error = "Disk error";
+	s = surface(320, false); trinityPanelDraw(&s, &p, TRINITY_DRAW_ALL); intact(&s); save(&s, folder, "error-home");
+	p.powerLeaves = true;
 	s = surface(320, false); trinityPanelDraw(&s, &p, TRINITY_DRAW_ALL); intact(&s); save(&s, folder, "error");
 	p.portuguese = true;
 	s = surface(320, false); trinityPanelDraw(&s, &p, TRINITY_DRAW_ALL); intact(&s); save(&s, folder, "error-pt");

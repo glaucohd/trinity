@@ -15,7 +15,7 @@
 |---|---|---|
 | <img src="docs/images/carrossel.gif" width="270" alt="Passando pelas capas e pelas abas Recentes, Jogos e Favoritos"> | <img src="docs/images/lista.gif" width="270" alt="Pulando pelas letras e abrindo a confirmação de apagar um jogo"> | <img src="docs/images/painel.png" width="270" alt="Painel com brilho, tamanho da tela, apagar tela e sair"> |
 
-> **Versão de testes (0.7.2).** Funciona em um Old 3DS com Luma3DS 13.5. **Nunca foi testado em New 3DS nem em 2DS.** O
+> **Versão de testes (0.7.3).** Funciona em um Old 3DS com Luma3DS 13.5. **Nunca foi testado em New 3DS nem em 2DS.** O
 > motor roda com acesso total ao console: tenha um backup da NAND guardado fora do cartão antes de usar.
 
 ## Não é emulador

@@ -317,7 +317,8 @@ void trinityPanelDraw(const TrinitySurface *s, const TrinityPanel *panel, const 
 			drawCentered(s, kHeading, 160, 80, say(panel, "The save was not written", "O save não foi gravado"), WARNING);
 			drawCentered(s, kText, 160, 106, say(panel, "The SD card did not answer. The game is still open.", "O cartão não respondeu. O jogo continua aberto."), TEXT);
 			drawCentered(s, kText, 160, 126, panel->error != NULL ? panel->error : "", SECONDARY);
-			drawCentered(s, kText, 160, 146, say(panel, "POWER again: turns off and loses the save.", "POWER de novo: desliga e perde o save."), SECONDARY);
+			drawCentered(s, kText, 160, 146, panel->powerLeaves ? say(panel, "POWER again: turns off and loses the save.", "POWER de novo: desliga e perde o save.")
+			                                             : say(panel, "POWER: tries again too.", "POWER: também tenta de novo."), SECONDARY);
 			drawButton(s, kLeft, say(panel, "Back to game", "Voltar ao jogo"), false);
 			drawButton(s, kRight, say(panel, "Try again", "Tentar de novo"), true);
 			drawCentered(s, kText, 160, 230, say(panel, "Hold HOME to try again", "Segure HOME para tentar de novo"), SECONDARY);

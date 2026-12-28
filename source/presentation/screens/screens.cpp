@@ -24,6 +24,7 @@ constexpr int kFooterLine = 205, kFooterMiddle = 223;
 constexpr int kHintLeft = 64, kHintY = 149, kHintA = 257;  // left: X in the list, B elsewhere
 constexpr int kValueY = 43, kValueStep = 27, kLanguageRow = 4, kCoversRow = 5;
 constexpr int kHintLanguage = 236;
+constexpr int kNoticeY = 204;
 constexpr int kLanguageX = 150, kLanguageW = 78;  // two buttons side by side
 constexpr int kEraseButtonX = 70, kEraseButtonY = 102, kEraseButtonH = 34;
 
@@ -274,12 +275,29 @@ void drawTitle(Canvas& canvas, const std::string& title) {
 void drawValueRow(Canvas& canvas, const char* label, const std::string& value, int row) {
     const int y = kValueY + row * kValueStep;
     canvas.text(label, kMargin + 4, y + 13, Font::Small, theme::kTextSecondary);
-    canvas.text(value, kMargin + kRowW - 4, y + 13, Font::Body, theme::kText, Align::Right, 210);
+    canvas.text(value, kMargin + kRowW - 4, y + 13, Font::Body, theme::kText, Align::Right, kRowW - 20 - canvas.textWidth(label, Font::Small));
     canvas.rect(kMargin, y + 26, kRowW, 1, theme::kDivider);
 }
 
+// Cut in the middle: two folders usually differ at the end.
+std::string shortened(const Canvas& canvas, const std::string& text, int width) {
+    if (canvas.textWidth(text, Font::Body) <= width) return text;
+    const auto whole = [&](std::size_t at) {  // never inside a letter
+        while (at < text.size() && (static_cast<unsigned char>(text[at]) & 0xC0) == 0x80) ++at;
+        return at;
+    };
+    std::string cut = "...";
+    for (std::size_t kept = text.size(); kept > 0; --kept) {
+        cut = text.substr(0, whole(kept / 3)) + "..." + text.substr(whole(text.size() - (kept - kept / 3)));
+        if (canvas.textWidth(cut, Font::Body) <= width) break;
+    }
+    return cut;
+}
+
 void drawErase(Canvas& canvas, const GameEntry& game, const Status& status) {
-    drawTitle(canvas, status.twinFolder.empty() ? say("Delete game", "Apagar jogo") : say("Delete the one in folder ", "Apagar o da pasta ") + status.twinFolder);
+    const std::string from = say("Delete from ", "Apagar de ");
+    drawTitle(canvas, status.twinFolder.empty() ? say("Delete game", "Apagar jogo")
+                                                : from + shortened(canvas, status.twinFolder, 258 - canvas.textWidth(from, Font::Body)));
     int y = 58;
     for (const std::string& line : canvas.wrap(game.displayName, Font::Title, kRowW - 20, 2)) {
         canvas.text(line, 160, y, Font::Title, theme::kText, Align::Center);
@@ -351,7 +369,7 @@ void drawOpening(Canvas& canvas, const GameEntry& game, const std::string& title
         canvas.text(line, 138, y, Font::Body, theme::kText);
         y += 19;
     }
-    canvas.text(say("Starting game…", "Iniciando jogo…"), 138, y + 3, Font::Small, theme::kTextSecondary);
+    canvas.text(say("Starting game...", "Iniciando jogo..."), 138, y + 3, Font::Small, theme::kTextSecondary);
     canvas.outline(20, 164, 280, 12, 6, theme::kDivider, theme::kBackground);
     // A light that crosses the track, clipped at both ends.
     constexpr int kTrackX = 23, kTrackW = 274, kLight = 90;
@@ -396,8 +414,8 @@ void drawScreens(Canvas& canvas, const Browser& browser, const Status& status) {
                                : status.saveFailed      ? say("Could not save to the SD card", "Não consegui salvar no cartão")
                                                         : "";
     if (!notice.empty()) {
-        canvas.roundRect(kMargin, 204, kRowW, 32, 4, theme::kWarning);
-        canvas.text(notice, 160, 220, Font::Small, theme::kOnAccent, Align::Center, kRowW - 16);
+        canvas.roundRect(kMargin, kNoticeY, kRowW, 32, 4, theme::kWarning);
+        canvas.text(notice, 160, kNoticeY + 16, Font::Small, theme::kOnAccent, Align::Center, kRowW - 16);
     }
     canvas.endFrame();
 }
@@ -409,6 +427,13 @@ bool onLetters(const Browser& browser, int x, int y) {
 bool onList(const Browser& browser, int x, int y) {
     return browser.screen() == Screen::Library && x >= kMargin && x < kMargin + rowWidth(browser) && y >= kRowY && y < kFooterLine;
 }
+
+const GameEntry* gameAt(const Browser& browser, int x, int y) {
+    const std::size_t index = browser.firstVisible() + static_cast<std::size_t>(std::max(0, y - kRowY) / kRowStep);
+    return onList(browser, x, y) && index < browser.games().size() ? browser.games()[index] : nullptr;
+}
+
+bool onNotice(const Status& status, int y) { return (!status.notice.empty() || status.saveFailed) && y >= kNoticeY; }
 
 int dragList(Browser& browser, int up) {
     const int rows = up / kRowStep;
