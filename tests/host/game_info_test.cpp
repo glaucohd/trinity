@@ -20,7 +20,11 @@ void testGameInfo() {
     assert(fireRed && fireRed->year == "2004" && fireRed->players == "5" && fireRed->genre == "RPG" && fireRed->developer == "Game Freak");
     assert(!findGameInfo(table, "") && !findGameInfo(table, "AGB-") && !findGameInfo(table, "NTR-BPRE") && !findGameInfo("", "AGB-BPRE"));
     std::istringstream lines(table);
+    std::string previous;
     for (std::string line; std::getline(lines, line);) {  // every genre in use has an English name
+        const std::string code = line.substr(0, 4);
+        assert(previous < code && findGameInfo(table, "AGB-" + code)->year == findGameInfo(line, "AGB-" + code)->year);  // sorted, and every one is found
+        previous = code;
         const std::string genre = findGameInfo(line, "AGB-" + line.substr(0, 4))->genre;
         const bool same = genre.empty() || genre == "RPG" || genre == "Pinball" || genre == "Casual";
         assert((genreName(genre) == genre) == same);

@@ -6,6 +6,7 @@
 #include <cstdlib>
 #include <fstream>
 #include <iterator>
+#include <sstream>
 #include <string>
 
 #include "domain/box_name.hpp"
@@ -19,6 +20,11 @@ void testCoverDownload() {
     assert(findBoxName(table, "AGB-BPRE") == "Pokemon - FireRed Version (USA, Europe)");
     assert(findBoxName(table, "AGB-0000").empty());  // homemade games share it
     assert(findBoxName(table, "AGB-ZZZZ").empty() && findBoxName(table, "NTR-BPRE").empty() && findBoxName(table, "").empty());
+    std::istringstream lines(table);
+    std::string previous;
+    for (std::string line; std::getline(lines, line); previous = line.substr(0, 4)) {  // sorted, and every one is found
+        assert(previous < line.substr(0, 4) && findBoxName(table, "AGB-" + line.substr(0, 4)) == line.substr(5));
+    }
     assert(findBoxName("AAAA|One\nBBBB|Two", "AGB-BBBB") == "Two" && findBoxName("AAAA", "AGB-AAAA").empty());
 
     // Left half red, right half blue, one green pixel's worth in the top left corner.

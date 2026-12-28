@@ -14,7 +14,7 @@ struct GameInfo {
     std::string developer;
 };
 
-// The table is assets/data/games.txt: one "BPRE|2004|5|RPG|Game Freak" per line. The code is a GameEntry's: "AGB-BPRE".
+// The table is assets/data/games.txt: one "BPRE|2004|5|RPG|Game Freak" per line, sorted. The code is a GameEntry's: "AGB-BPRE".
 std::optional<GameInfo> findGameInfo(std::string_view table, std::string_view code);
 
 // The table has the genres in Portuguese. This is the one to show.
