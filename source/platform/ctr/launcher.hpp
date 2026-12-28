@@ -19,11 +19,11 @@ public:
     // `draw` shows one frame and waits for the screen; it is called for as long as Trinity keeps the console.
     // Preferences must be saved before this: a GBA game takes over from inside it.
     // Returns what to tell the player if the game cannot be opened; empty means: exit now.
-    std::string open(const GameEntry& game, const std::function<void()>& draw) const;
+    std::string open(const GameEntry& game, const std::function<void()>& draw, const std::function<void()>& leave) const;
 
 private:
-    std::string start(const GameEntry& game, const std::function<void()>& draw) const;
-    std::string openGba(const std::string& path, const std::function<void()>& draw) const;
+    std::string start(const GameEntry& game, const std::function<void()>& draw, const std::function<void()>& leave) const;
+    std::string openGba(const std::string& path, const std::function<void()>& draw, const std::function<void()>& leave) const;
 
     ConsoleInfo console_;
     GbaEngineFiles engine_;

@@ -97,24 +97,24 @@ Launcher::Launcher(const ConsoleInfo& console) : console_(console), engine_(kEng
     if (!engine_.clean()) log("sobrou arquivo da abertura anterior");  // open() checks again and tells the player
 }
 
-std::string Launcher::open(const GameEntry& game, const std::function<void()>& draw) const {
+std::string Launcher::open(const GameEntry& game, const std::function<void()>& draw, const std::function<void()>& leave) const {
     openedAt = svcGetSystemTick();
     log("versao " TRINITY_VERSION ", abrir " + game.path);
     log("imagens das telas em " + pictureAddresses());
-    const std::string problem = start(game, draw);
+    const std::string problem = start(game, draw, leave);
     log(problem.empty() ? "saindo para o jogo" : problem);
     return problem;
 }
 
-std::string Launcher::start(const GameEntry& game, const std::function<void()>& draw) const {
+std::string Launcher::start(const GameEntry& game, const std::function<void()>& draw, const std::function<void()>& leave) const {
     if (game.availability == Availability::Invalid) return say("The file is unreadable: it cannot be opened", "O arquivo está ilegível: não dá para abrir");
     if (game.availability == Availability::Missing) return say("Game not found on the SD card", "Jogo não encontrado no cartão");
     if (const std::string problem = lumaProblem(console_); !problem.empty()) return problem;
     if (!engine_.externalFirmsEnabled()) return say("GBA: turn on \"external FIRMs\" in Luma", "GBA: ligue \"external FIRMs\" no Luma");
-    return openGba(game.path, draw);
+    return openGba(game.path, draw, leave);
 }
 
-std::string Launcher::openGba(const std::string& path, const std::function<void()>& draw) const {
+std::string Launcher::openGba(const std::string& path, const std::function<void()>& draw, const std::function<void()>& leave) const {
     bool isNew = false;
     if (R_FAILED(APT_CheckNew3DS(&isNew))) return say("Could not tell the console model", "Não consegui saber o modelo do console");
     if (const Result result = pmAppInit(); R_FAILED(result)) {
@@ -137,6 +137,8 @@ std::string Launcher::openGba(const std::string& path, const std::function<void(
     if (problem.empty()) {
         alignas(4) static const u8 params[kFirmParamsSize] = {};  // the engine reads the game from its own file
         log(isNew ? "motor New 3DS gravado, pedindo a troca" : "motor Old 3DS gravado, pedindo a troca");
+        leave();
+        draw(), draw();  // the second waits for the first to reach the screen, where it stays during the switch
         const Result result = PMAPP_LaunchFIRMSetParams(kAgbFirm, sizeof(params), params);
         if (R_SUCCEEDED(result)) {
             // The system now closes every application. Leave when asked, without jumping anywhere else.

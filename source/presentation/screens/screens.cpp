@@ -330,7 +330,7 @@ void drawAbout(Canvas& canvas, const Status& status) {
 }
 
 // Moves for as long as Trinity is in charge. No percentage: nobody knows how long the switch takes.
-void drawOpening(Canvas& canvas, const GameEntry& game, const std::string& title, int frame) {
+void drawOpening(Canvas& canvas, const GameEntry& game, const std::string& title, int frame, bool leaving) {
     stepLine(canvas, 12, 214, 308, 26, theme::kAccent);
     canvas.icon(Icon::Slashes, 281, 5, theme::kAccent);
     canvas.cover(game.code, 72, 98, 104, 0);
@@ -342,6 +342,12 @@ void drawOpening(Canvas& canvas, const GameEntry& game, const std::string& title
         y += 19;
     }
     canvas.text(say("Starting game...", "Iniciando jogo..."), 138, y + 3, Font::Small, theme::kTextSecondary);
+    if (leaving) {  // no bar: it would stop halfway and look like a crash
+        canvas.text(say("Entering GBA mode", "Entrando no modo GBA"), 160, 169, Font::Body, theme::kText, Align::Center);
+        canvas.text(say("The screen stays still for a few seconds.", "A tela fica parada por alguns segundos."), 160, 189, Font::Small, theme::kTextSecondary, Align::Center);
+        canvas.icon(Icon::Slashes, 12, 213, theme::kAccent);
+        return stepLine(canvas, 12, 86, 308, 227, theme::kAccent);
+    }
     canvas.outline(20, 164, 280, 12, 6, theme::kDivider, theme::kBackground);
     // A light that crosses the track, clipped at both ends.
     constexpr int kTrackX = 23, kTrackW = 274, kLight = 90;
@@ -371,7 +377,7 @@ void drawScreens(Canvas& canvas, const Browser& browser, const Status& status) {
     drawTop(canvas, browser, status);
     canvas.beginBottom();
     if (status.opening && browser.selected()) {
-        drawOpening(canvas, *browser.selected(), browser.title(browser.selectedIndex()), status.openingFrame);
+        drawOpening(canvas, *browser.selected(), browser.title(browser.selectedIndex()), status.openingFrame, status.leaving);
     } else if (status.readTotal > 0) {
         drawWait(canvas, status);
     } else if (browser.screen() == Screen::About) {

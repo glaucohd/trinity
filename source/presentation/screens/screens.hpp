@@ -30,6 +30,7 @@ struct Status {
     bool readAgain = false;           // some games were known already: only the new ones are read
     bool saveFailed = false;
     bool opening = false;           // a game was chosen and is being opened
+    bool leaving = false;           // from here on nothing of ours runs until the engine starts: the last picture stays
     int letterFrames = 0;           // how long the letter just touched stays on the list
     int openingFrame = 0;           // moves the bar
     std::string notice;             // why a game did not open; cleared by the next press

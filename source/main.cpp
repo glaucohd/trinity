@@ -314,7 +314,8 @@ int main() {
             const auto recent = library.recent();
             library.markPlayed(game->id);
             save();  // the game may take over from inside open()
-            status.notice = launcher.open(*game, draw);
+            status.notice = launcher.open(*game, draw, [&] { status.leaving = true; });
+            status.leaving = false;
             if (status.notice.empty()) break;
             library.setRecent(recent);  // it was not played after all
             saveHidden = false, status.saveFailed = unsaved() && !save();
