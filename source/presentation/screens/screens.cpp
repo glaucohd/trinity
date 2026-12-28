@@ -204,6 +204,8 @@ void drawLibrary(Canvas& canvas, const Browser& browser, const Status& status) {
             canvas.roundRect(kMargin, y, width, kRowH, 2, theme::kSelected);
             canvas.rect(kMargin, y, 5, kRowH, theme::kAccent);
         }
+        const bool last = row + 1 == Browser::kVisibleRows || index + 1 == games.size();
+        if (!last && !selected && index + 1 != browser.selectedIndex()) canvas.rect(kMargin, y + kRowH, width, 1, theme::kDivider);  // the chosen row needs none
         int end = kMargin + width - 8;
         if (game.favorite) canvas.icon(Icon::Star, end -= 15, y + 5, theme::kAccent), end -= 5;
         if (hasSave(status, game)) {
