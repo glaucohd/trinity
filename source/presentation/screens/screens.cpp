@@ -372,7 +372,8 @@ void drawOpening(Canvas& canvas, const GameEntry& game, const std::string& title
     }
     if (!leaving) canvas.text(say("Starting game...", "Iniciando jogo..."), 138, y + 3, Font::Small, theme::kTextSecondary);
     if (leaving) {  // no bar: it would stop halfway and look like a crash
-        canvas.text(say("Opening the game", "Abrindo o jogo"), 160, 174, Font::Body, theme::kText, Align::Center);
+        canvas.text(say("Opening the game", "Abrindo o jogo"), 160, 168, Font::Body, theme::kText, Align::Center);
+        canvas.text(say("Please wait...", "Aguarde..."), 160, 189, Font::Small, theme::kTextSecondary, Align::Center);
         canvas.icon(Icon::Slashes, 12, 213, theme::kAccent);
         return stepLine(canvas, 12, 86, 308, 227, theme::kAccent);
     }
