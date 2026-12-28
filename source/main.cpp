@@ -211,9 +211,11 @@ int main() {
         next.language = trinity::language;
         return next;
     };
+    bool cardBehind = false;  // a writing failed, maybe halfway: it has to be done again even if the player changed back
     // The writing that just ended. Only what reached the card counts as saved.
     const auto finishWriting = [&] {
         const bool saved = writer.finish();
+        cardBehind = !saved;
         if (saved) preferences = writer.writing();
         return saved;
     };
@@ -247,7 +249,7 @@ int main() {
     // What the player set on purpose and the card does not have yet.
     const auto unsaved = [&] {
         const trinity::Preferences& last = writer.idle() ? preferences : writer.writing();
-        return library.favorites() != last.favorites || library.recent() != last.recent || downloadCovers != last.downloadCovers ||
+        return (writer.idle() && cardBehind) || library.favorites() != last.favorites || library.recent() != last.recent || downloadCovers != last.downloadCovers ||
                trinity::language != last.language;
     };
     status.console = trinity::ctr::probeConsole();
@@ -277,6 +279,7 @@ int main() {
         touchPosition finger;
         hidTouchRead(&finger);
         const bool dismissed = (hidKeysDown() & KEY_TOUCH) && status.notice.empty() && trinity::onNotice(status, finger.py);  // it covers buttons: a tap takes it away
+        const auto favorites = pressed ? library.favorites() : std::vector<std::string>();
         if (status.readTotal > 0) gesture = {};
         else readInput(browser, status);  // the list is still changing under the player's fingers
         if (hidKeysDown() & KEY_START) break;
@@ -339,6 +342,7 @@ int main() {
         // After a failure every press tries again, and the notice stays until the card takes it or a tap hides it.
         if (pressed) {
             if (dismissed) saveHidden = true, status.saveFailed = false;
+            if (library.favorites() != favorites) saveHidden = false;  // a new failure is news
             saveAsked = saveAsked || unsaved();
         }
 
@@ -450,6 +454,8 @@ int main() {
             status.saveGoes = saved && !shared;
             status.saveShared = saved && shared;
             status.twinFolder = library.folderApart(*chosen);
+            const std::size_t root = chosen->path.find('/');  // after "sdmc:"
+            status.folder = root == std::string::npos ? "/" : chosen->path.substr(root, chosen->path.rfind('/') + 1 - root);
             struct stat file{};
             const bool sized = stat(chosen->path.c_str(), &file) == 0;
             status.fileSize = sized ? std::to_string(std::max<long long>(1, (file.st_size + 524288LL) / 1048576)) + " MB" : "";

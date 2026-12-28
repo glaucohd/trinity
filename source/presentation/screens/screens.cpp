@@ -268,14 +268,41 @@ void drawValueRow(Canvas& canvas, const char* label, const std::string& value, i
     canvas.rect(kMargin, y + 26, kRowW, 1, theme::kDivider);
 }
 
+// A path in up to `most` lines, broken anywhere. If it is longer, the start is what goes.
+std::vector<std::string> pathLines(const Canvas& canvas, const std::string& path, int width, std::size_t most) {
+    std::vector<std::string> lines(1);
+    for (std::size_t at = 0; at < path.size();) {
+        std::size_t next = at + 1;
+        while (next < path.size() && (static_cast<unsigned char>(path[next]) & 0xC0) == 0x80) ++next;  // a whole letter
+        const std::string letter = path.substr(at, next - at);
+        if (canvas.textWidth(lines.back() + letter, Font::Small) > width) lines.emplace_back();
+        lines.back() += letter;
+        at = next;
+    }
+    if (lines.size() > most) {
+        lines.erase(lines.begin(), lines.end() - static_cast<std::ptrdiff_t>(most));
+        lines.front() = "..." + lines.front();
+    }
+    return lines;
+}
+
 void drawErase(Canvas& canvas, const GameEntry& game, const Status& status) {
     const std::string from = say("Delete from ", "Apagar de ");
     drawTitle(canvas, status.twinFolder.empty() ? say("Delete game", "Apagar jogo")
                                                 : from + status.twinFolder);
-    int y = 58;
-    for (const std::string& line : canvas.wrap(game.displayName, Font::Title, kRowW - 20, 2)) {
-        canvas.text(line, 160, y, Font::Title, theme::kText, Align::Center);
-        y += 24;
+    if (status.twinFolder.empty()) {
+        int y = 58;
+        for (const std::string& line : canvas.wrap(game.displayName, Font::Title, kRowW - 20, 2)) {
+            canvas.text(line, 160, y, Font::Title, theme::kText, Align::Center);
+            y += 24;
+        }
+    } else {  // there is another one of the same name: the whole path leaves no doubt
+        canvas.text(game.displayName, 160, 52, Font::Body, theme::kText, Align::Center, kRowW - 20);
+        int y = 71;
+        for (const std::string& line : pathLines(canvas, status.folder, kRowW - 20, 2)) {
+            canvas.text(line, 160, y, Font::Small, theme::kTextSecondary, Align::Center);
+            y += 15;
+        }
     }
     const std::string freed = status.fileSize.empty() ? "" : " (" + status.fileSize + ")";
     canvas.text(say("The game", "O jogo") + freed + (status.saveGoes ? say(" and its save will be deleted.", " e o save serão apagados.") : say(" will be deleted.", " será apagado.")), 160, 158, Font::Small,
