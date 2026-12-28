@@ -24,8 +24,7 @@ Nintendo usou nos jogos de GBA que lançou para o 3DS.
 - **Um emulador** imita o Game Boy Advance por programa.
 - **O Trinity** liga esse modo nativo e entrega o jogo a ele. Quem roda o jogo é o próprio hardware do console.
 
-É por isso que o console reinicia ao sair do jogo, e que não há save state nem avanço rápido: no modo GBA, o sistema do 3DS
-não fica rodando por trás.
+É por isso que não há save state nem avanço rápido: esses são recursos de emulador.
 
 Quem liga o modo GBA é o motor [open_agb_firm](https://github.com/profi200/open_agb_firm), com remendos nossos. O Trinity
 coloca na frente dele um aplicativo do menu HOME: escolha o jogo pela capa, aperte A e jogue.
