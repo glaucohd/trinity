@@ -26,7 +26,8 @@ Nintendo usou nos jogos de GBA que lançou para o 3DS.
 - **Um emulador** imita o Game Boy Advance por programa.
 - **O Trinity** liga esse modo nativo e entrega o jogo a ele. Quem roda o jogo é o próprio hardware do console.
 
-É por isso que não há save state nem avanço rápido: esses são recursos de emulador.
+É por isso que não há save state nem avanço rápido: esses são recursos de emulador. Jogos de Game Boy e Game Boy Color
+também não rodam aqui.
 
 Quem liga o modo GBA é o motor [open_agb_firm](https://github.com/profi200/open_agb_firm), com remendos nossos. O Trinity
 coloca na frente dele um aplicativo do menu HOME: escolha o jogo pela capa, aperte A e jogue.
@@ -34,14 +35,6 @@ coloca na frente dele um aplicativo do menu HOME: escolha o jogo pela capa, aper
 - Capas baixadas sozinhas pelo Wi-Fi.
 - Abas Recentes, Jogos e Favoritos, com atalho por letra.
 - Painel durante o jogo: brilho, bateria, hora e tamanho da tela.
-
-| | Trinity | open_agb_firm | Jogo em `.cia` | Emuladores de GBA |
-|---|---|---|---|---|
-| Como roda | **Nativo, no hardware** | Nativo, no hardware | Nativo, no hardware | Emulador |
-| Precisa converter o jogo | **Não** | Não | Sim, um por um | Não |
-| Como abre | Menu HOME | START ao ligar | Um ícone por jogo | Varia |
-| Save state e avanço rápido | Não | Não | Não | Em geral, sim |
-| Game Boy e Game Boy Color | Não | Não | Não | Alguns |
 
 ## Instalar
 

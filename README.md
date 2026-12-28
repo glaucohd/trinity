@@ -28,7 +28,8 @@ feature Nintendo used for the GBA games it released on the 3DS.
 - **An emulator** imitates the Game Boy Advance in software.
 - **Trinity** turns that native mode on and hands the game to it. The console's own hardware runs the game.
 
-That is why there are no save states or fast forward: those are emulator features.
+That is why there are no save states or fast forward: those are emulator features. Game Boy and Game Boy Color games do not
+run here either.
 
 The GBA mode is started by the [open_agb_firm](https://github.com/profi200/open_agb_firm) engine, with our patches. Trinity
 puts a HOME Menu app in front of it: pick a game by its cover, press A and play.
@@ -36,14 +37,6 @@ puts a HOME Menu app in front of it: pick a game by its cover, press A and play.
 - Covers downloaded automatically over Wi-Fi.
 - Recent, Games and Favorites tabs, with letter shortcuts.
 - In-game panel: brightness, battery, clock and screen size.
-
-| | Trinity | open_agb_firm | Game as `.cia` | GBA emulators |
-|---|---|---|---|---|
-| How it runs | **Native, on hardware** | Native, on hardware | Native, on hardware | Emulator |
-| Games must be converted | **No** | No | Yes, one by one | No |
-| How it opens | HOME Menu | Holding START at power on | One icon per game | Varies |
-| Save states and fast forward | No | No | No | Usually |
-| Game Boy and Game Boy Color | No | No | No | Some |
 
 ## Install
 
