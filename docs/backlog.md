@@ -8,13 +8,12 @@
 
 ## Antes de publicar
 
-Parado em 28/12/2026 na 0.7.8, enviada para o 3DS do Glauco e ainda sem resposta do teste.
+Em 28/12/2026 o Glauco testou a 0.7.8 no Old 3DS dele e aprovou, sem detalhar cada item.
 
-- Conferir no console: idioma sem travada, tela "Abrindo o jogo", artefatos na troca, save depois do HOME, Gunstar.
-- Revisão da 0.7.7: o agy liberou; o Codex pediu, em casos raros:
-  - favorito que se perde sem aviso se o jogo abrir ou o menu fechar logo depois e o cartão recusar a gravação;
-  - pedir nova confirmação se outra cópia do jogo for achada no instante em que se confirma apagar;
-  - pastas muito longas e parecidas ainda podem esconder a diferença (`pathLines`), e a primeira linha passa da margem.
+- Confirmar com ele: idioma sem travada, artefatos na troca, save depois do HOME, Gunstar.
+- Ver no console as correções da branch `fix/rare-losses` (o Codex liberou para teste; ainda não vistas no emulador):
+  aviso quando o cartão recusa um favorito, nova pergunta se as cópias mudarem ao apagar, pastas longas.
+  Fechar pelo HOME ou POWER não mostra aviso: insiste uma vez e anota no log.
 - Regravar os GIFs do README com o visual novo e em inglês.
 - Juntar os textos completos das licenças que vão com o `.cia`.
 
