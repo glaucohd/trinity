@@ -65,6 +65,8 @@ Canvas::Canvas() {
     text_ = C2D_TextBufNew(kGlyphsPerFrame);
     ui_ = loadSheet(ui_t3x, ui_t3x_size);
     covers_ = loadSheet(covers_t3x, covers_t3x_size);
+    // The box fills its texture: past the edge comes the edge again, not citro2d's transparent border.
+    if (covers_) C3D_TexSetWrap(C2D_SpriteSheetGetImage(covers_, covers_idx).tex, GPU_CLAMP_TO_EDGE, GPU_CLAMP_TO_EDGE);
     fonts_[index(Font::Title)] = C2D_FontLoadFromMem(title_bcfnt, title_bcfnt_size);
     fonts_[index(Font::Body)] = C2D_FontLoadFromMem(body_bcfnt, body_bcfnt_size);
     fonts_[index(Font::Small)] = C2D_FontLoadFromMem(small_bcfnt, small_bcfnt_size);
