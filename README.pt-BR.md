@@ -40,7 +40,6 @@ coloca na frente dele um aplicativo do menu HOME: escolha o jogo pela capa, aper
 | Como roda | **Nativo, no hardware** | Nativo, no hardware | Nativo, no hardware | Emulador |
 | Precisa converter o jogo | **Não** | Não | Sim, um por um | Não |
 | Como abre | Menu HOME | START ao ligar | Um ícone por jogo | Varia |
-| Sair do jogo | Reinicia o console | Desliga o console | Volta ao HOME | Varia |
 | Save state e avanço rápido | Não | Não | Não | Em geral, sim |
 | Game Boy e Game Boy Color | Não | Não | Não | Alguns |
 

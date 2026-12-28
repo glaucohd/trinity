@@ -42,7 +42,6 @@ puts a HOME Menu app in front of it: pick a game by its cover, press A and play.
 | How it runs | **Native, on hardware** | Native, on hardware | Native, on hardware | Emulator |
 | Games must be converted | **No** | No | Yes, one by one | No |
 | How it opens | HOME Menu | Holding START at power on | One icon per game | Varies |
-| Leaving a game | Restarts the console | Powers the console off | Back to HOME | Varies |
 | Save states and fast forward | No | No | No | Usually |
 | Game Boy and Game Boy Color | No | No | No | Some |
 
