@@ -56,6 +56,7 @@ public:
     // The folder of a game that shares its name, from where it stops being equal to the folders of the others:
     // "USA/GBA" for "/roms/USA/GBA" and "/roms/EUR/GBA". Empty if no other game has that name.
     std::string folderApart(const GameEntry& game) const;
+    std::set<std::string> twins(const GameEntry& game) const;  // ids of the others of the same name
     // Where wholeFolder() of a game stops being equal to that of each other game of the same name. Sorted, once each.
     std::vector<std::size_t> foldersPart(const GameEntry& game) const;
     // Sorted by indexLetter, then by name, case-insensitive for ASCII, id as the tie-breaker. Valid until the next change.

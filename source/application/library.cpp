@@ -163,6 +163,14 @@ std::string Library::folderApart(const GameEntry& game) const {
     return "..." + folder.substr(from);
 }
 
+std::set<std::string> Library::twins(const GameEntry& game) const {
+    std::set<std::string> ids;
+    for (const GameEntry& other : entries_) {
+        if (sharesName(other, game)) ids.insert(other.id);
+    }
+    return ids;
+}
+
 std::vector<std::size_t> Library::foldersPart(const GameEntry& game) const {
     const std::string folder = wholeFolder(game.path);
     std::set<std::size_t> marks;

@@ -272,6 +272,7 @@ int main() {
     std::string described;  // id of the game that status.info is about
     bool saveAsked = false;   // to be written as soon as the writer is free
     bool saveHidden = false;  // the player already read that the card does not take the preferences
+    std::set<std::string> twins;  // the other copies the question was about
     bool asked = false;    // the question about deleting it is on the screen
     hidSetRepeatParameters(18, 6);
     hidScanInput();  // the A that opened Trinity may still be down: it must not open a game
@@ -382,7 +383,7 @@ int main() {
 
         // What the question about deleting says. Returns whether it is not what it said before.
         const auto readQuestion = [&](const trinity::GameEntry& entry) {
-            const auto before = std::make_tuple(status.saveGoes, status.saveShared, status.folderMarks);
+            const auto before = std::make_tuple(status.saveGoes, status.saveShared, twins);
             const bool saved = trinity::hasSaveFiles(kSaveFolder, entry.path);
             const bool shared = library.sharesSaveName(entry);
             status.saveGoes = saved && !shared;
@@ -390,7 +391,8 @@ int main() {
             status.twinFolder = library.folderApart(entry);
             status.folder = trinity::wholeFolder(entry.path);
             status.folderMarks = library.foldersPart(entry);
-            return before != std::make_tuple(status.saveGoes, status.saveShared, status.folderMarks);
+            twins = library.twins(entry);
+            return before != std::make_tuple(status.saveGoes, status.saveShared, twins);
         };
         if (browser.takeEraseRequest()) {
             const trinity::GameEntry gone = *browser.selected();  // a copy: the library is about to forget it

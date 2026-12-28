@@ -87,6 +87,15 @@ void testLibrary() {
     assert(window({"/roms/Game.gba", "/roms/gba/Game.gba"}, 4) == "/roms/");
     assert(window({"/a/b/Game.gba", "/a/c/Game.gba"}, 40) == "/a/b/" && wholeFolder("Game.gba") == "/");
     assert(window({"/" + wide + "çççx/Game.gba", "/" + wide + "çççy/Game.gba"}, 3) == "...ççx/");
+    {   // A new copy that changes neither where the folders part nor the shared save is still another copy.
+        Library repeated;
+        for (const char* path : {"/roms/A/USA/Game.gba", "/roms/B/USA/Game.gba", "/else/B/USA/Game.gba"}) repeated.upsert({path, Platform::Gba, "Game", path});
+        const GameEntry first = *repeated.find("/roms/A/USA/Game.gba");
+        const auto marks = repeated.foldersPart(first);
+        const auto twins = repeated.twins(first);
+        repeated.upsert({"/else/A/USA/Game.gba", Platform::Gba, "Game", "/else/A/USA/Game.gba"});
+        assert(repeated.foldersPart(first) == marks && repeated.twins(first) != twins && twins.size() == 2);
+    }
     const std::size_t before = library.size();
     library.forget("gone");
     library.forget("never there");

@@ -295,7 +295,7 @@ std::vector<std::string> pathLines(const Canvas& canvas, const std::string& path
 std::vector<std::string> folderLines(const Canvas& canvas, const Status& status, int width) {
     constexpr std::size_t kLines = 2;
     std::vector<std::string> lines = pathLines(canvas, status.folder, width, kLines + 1);
-    for (std::size_t letters = 48; lines.size() > kLines && letters >= 4; letters -= 2) {
+    for (std::size_t letters = 48; lines.size() > kLines && letters >= 1; letters -= letters > 8 ? 4 : 1) {
         lines = pathLines(canvas, aroundMarks(status.folder, status.folderMarks, letters), width, kLines + 1);
     }
     return lines.size() > kLines ? pathLines(canvas, status.folder, width, kLines) : lines;
