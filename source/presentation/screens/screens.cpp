@@ -111,8 +111,6 @@ void drawTop(Canvas& canvas, const Browser& browser, const Status& status) {
     stepLine(canvas, 174, 322, 388, 28, theme::kAccent);
     canvas.icon(Icon::Slashes, 360, 6, theme::kAccent);
 
-    canvas.icon(Icon::Slashes, 12, 217, theme::kAccent);
-
     if (status.readTotal > 0) return drawReading(canvas, status);
     const GameEntry* game = browser.selected();
     if (!game) {
@@ -138,8 +136,8 @@ void drawTop(Canvas& canvas, const Browser& browser, const Status& status) {
     const std::string problem = problemOf(*game);
     canvas.text(problem.empty() ? describe(*game, status) : problem, 200, 206, Font::Small,
                 problem.empty() ? theme::kTextSecondary : theme::kWarning, Align::Center);
-    canvas.text(say("SELECT: settings", "SELECT: ajustes"), 46, 227, Font::Small, theme::kTextSecondary);
-    canvas.text(std::to_string(browser.selectedIndex() + 1) + say(" of ", " de ") + std::to_string(browser.games().size()), 388, 227, Font::Small,
+    canvas.text(say("SELECT: settings", "SELECT: ajustes"), 14, 227, Font::Small, theme::kTextSecondary);
+    canvas.text(std::to_string(browser.selectedIndex() + 1) + say(" of ", " de ") + std::to_string(browser.games().size()), 386, 227, Font::Small,
                 theme::kTextSecondary, Align::Right);
 }
 
