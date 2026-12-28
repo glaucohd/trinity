@@ -1,45 +1,53 @@
-# Componentes de terceiros
+# Third-party components
 
-O `.3dsx` é ligado estaticamente a estas bibliotecas do devkitPro, na versão da imagem fixada no `Makefile`:
+The app is statically linked with these devkitPro libraries, in the versions of the image pinned in the `Makefile`:
 
-| Componente | Versão | Licença |
+| Component | Version | License |
 |---|---|---|
 | libctru | 2.7.0 | zlib |
 | citro3d | 1.7.1 | zlib |
 | citro2d | 1.7.0 | zlib |
-| curl | 8.4.0 | curl (MIT) |
+| curl | 8.4.0 | curl (MIT style) |
 | mbedTLS | 2.28.8 | Apache-2.0 |
 | libpng | 1.6.53 | libpng-2.0 |
 | zlib | 1.3.1 | zlib |
 
-Também entram newlib e o runtime do GCC, com as licenças distribuídas no devkitARM.
-A fonte Figtree (Copyright 2022 The Figtree Project Authors, commit `032dfa7f`) vai embutida sob a SIL Open Font
-License 1.1; o texto está em `assets/fonts/OFL.txt`.
+It also includes newlib and the GCC runtime, under the licenses distributed with devkitARM.
 
-O console em pixel art veio do kit visual do autor, e o nome sob a tela foi redesenhado aqui. O ícone é nosso
-(`tools/assets/make_icon.py`). "Game Boy
-Advance" é marca da Nintendo, usada só para identificar a plataforma.
+## GBA engine
 
-O motor de GBA tem os próprios avisos: open_agb_firm e libn3ds, GPL-3.0, com os remendos de `gba/patches/`.
+[open_agb_firm](https://github.com/profi200/open_agb_firm) and [libn3ds](https://github.com/profi200/libn3ds), GPL-3.0, with
+the patches in `gba/patches/`. They have their own notices.
 
-## Oxanium
+## Fonts
 
-Letras da marca TRINITY (`assets/fonts/Oxanium.ttf`), de The Oxanium Project Authors, https://github.com/sevmeyer/oxanium. SIL Open Font License 1.1: `assets/fonts/OFL-Oxanium.txt`.
+- **Figtree**, Copyright 2022 The Figtree Project Authors, commit `032dfa7f`. SIL Open Font License 1.1: `assets/fonts/OFL.txt`.
+- **Oxanium**, by The Oxanium Project Authors, https://github.com/sevmeyer/oxanium, for the TRINITY lettering
+  (`assets/fonts/Oxanium.ttf`). SIL Open Font License 1.1: `assets/fonts/OFL-Oxanium.txt`.
 
-## Dados dos jogos
+## Game data
 
-`assets/data/games.txt` (ano, jogadores, gênero e produtora) foi montado por `tools/metadata/make_games.py` a partir do
-libretro-database, https://github.com/libretro/libretro-database, commit `75b018f6`. Licença CC BY-SA 4.0,
-https://creativecommons.org/licenses/by-sa/4.0/. Mudanças: só GBA, reunido por código do jogo, gêneros em português.
+`assets/data/games.txt` (year, players, genre and developer) was built by `tools/metadata/make_games.py` from
+libretro-database, https://github.com/libretro/libretro-database, commit `75b018f6`. License: CC BY-SA 4.0,
+https://creativecommons.org/licenses/by-sa/4.0/. Changes: GBA only, grouped by game code, genres in Portuguese.
 
-## makerom (3DSGuy, MIT)
-A abertura "Homebrew" do pacote vem do makerom. `cia/logo.bin`, desligado por padrão, parte da abertura "homebrew" do makerom v0.19.0: estrutura e tempos dela, arte nossa (`cia/make_logo.py`).
+## Covers
 
-## Capas
-`assets/data/boxes.txt` tem só nomes de arquivos do libretro-thumbnails, ligados ao código do jogo por
-`tools/metadata/make_boxes.py` com os dados do no-intro que estão no libretro-database (CC BY-SA 4.0). As imagens não estão
-aqui: o console baixa cada uma para o próprio cartão. Os direitos delas são dos donos dos jogos.
-`assets/data/roots.pem` traz autoridades certificadoras da lista da Mozilla (MPL-2.0).
+`assets/data/boxes.txt` only has file names from libretro-thumbnails, matched to game codes by
+`tools/metadata/make_boxes.py` with the No-Intro data in libretro-database (CC BY-SA 4.0). The images are not here: the
+console downloads each one to its own SD card. They belong to the owners of the games.
 
-## pycgfx (skyfloogle, MIT)
-Converteu `cia/banner_model.py` em `cia/banner.cgfx`, https://github.com/skyfloogle/pycgfx. O programa não vai no pacote.
+`assets/data/roots.pem` has certificate authorities from Mozilla's list (MPL-2.0).
+
+## Packaging tools
+
+- **makerom** (3DSGuy, MIT), https://github.com/3DSGuy/Project_CTR. The "Homebrew" start-up logo of the package comes from it.
+  `cia/logo.bin`, off by default, starts from the "homebrew" logo of makerom v0.19.0: its structure and timing, with our own
+  art (`cia/make_logo.py`).
+- **pycgfx** (skyfloogle, MIT), https://github.com/skyfloogle/pycgfx. It converted `cia/banner_model.py` into
+  `cia/banner.cgfx`. The program itself is not in the package.
+
+## Art and trademarks
+
+The pixel art console comes from the author's visual kit, and the name under its screen was redrawn here. The icon is our own
+(`tools/assets/make_icon.py`). "Game Boy Advance" is a trademark of Nintendo, used only to identify the platform.
