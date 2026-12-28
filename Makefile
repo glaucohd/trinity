@@ -1,7 +1,7 @@
 # Trinity. Default target needs devkitARM; `make docker` runs it in the pinned image.
 TITLE   := Trinity
 # Raise it for every .cia that goes to a console: FBI shows it. Up to 63.63.15.
-VERSION := 0.7.1
+VERSION := 0.7.2
 NAME    := Trinity
 BUILD   := build
 IMAGE   := devkitpro/devkitarm@sha256:116afba8df8453961de2936ffab20dd441edf4d682856c1ec8b0e53d7ed0bbf5
@@ -79,7 +79,7 @@ $(OUT).elf: $(OBJECTS)
 	    -lcurl -lmbedtls -lmbedx509 -lmbedcrypto -lpng -lz -lctru -lm -o $@
 
 $(OUT).smdh: assets/branding/icon.png Makefile
-	$(TOOL)/smdhtool --create "$(TITLE)" "GBA library" "Glauco Nascimento" $< $@
+	$(TOOL)/smdhtool --create "$(TITLE)" "GBA library" "glaucohd" $< $@
 
 $(OUT).3dsx: $(OUT).elf $(OUT).smdh
 	$(TOOL)/3dsxtool $< $@ --smdh=$(OUT).smdh
