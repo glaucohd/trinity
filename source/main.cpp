@@ -196,8 +196,6 @@ int main() {
         library.upsert(std::move(game));
     }
     trinity::Browser browser(library, preferences.selectedId);
-    browser.selectTab(trinity::Browser::kRecentTab);
-    if (browser.games().empty()) browser.selectTab(trinity::Browser::kGamesTab);
     trinity::RomScanner scanner(preferences.gbaFolders, std::move(known));
     bool listChecked = false;  // against the card
 
