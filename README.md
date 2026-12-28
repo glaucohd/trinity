@@ -123,20 +123,12 @@ Mais: [arquitetura](docs/architecture.md) · [motor](gba/README.md) · [testes](
 
 ## Créditos
 
-O Trinity só existe por causa do trabalho destas pessoas:
+O coração do Trinity é o **[open_agb_firm](https://github.com/profi200/open_agb_firm)**, de **profi200**, **derrek**, **d0k3** e colaboradores. É ele que
+faz os jogos rodarem direto no hardware do 3DS. Usamos também o trabalho do [fork de Igor-Domin](https://github.com/Igor-Domin/open_agb_firm), que
+mostrou como abrir o motor pelo menu do 3DS e voltar pelo HOME. Obrigado!
 
-| Quem | O que fez |
-|---|---|
-| **profi200**, **derrek**, **d0k3** e quem contribui com o [open_agb_firm](https://github.com/profi200/open_agb_firm) e a [libn3ds](https://github.com/profi200/libn3ds) | O motor que roda os jogos no hardware: a parte mais difícil de tudo isto |
-| **Igor-Domin** | O [fork](https://github.com/Igor-Domin/open_agb_firm) que mostrou como abrir o motor pelo menu do 3DS e voltar pelo HOME |
-| **[LumaTeam](https://github.com/LumaTeam/Luma3DS)** | O Luma3DS, que carrega o motor |
-| **[devkitPro](https://github.com/devkitPro)** | As ferramentas e bibliotecas para criar programas de 3DS |
-| **[libretro](https://github.com/libretro)** e **No-Intro** | Os dados dos jogos e o acervo de capas |
-| **[3DSGuy](https://github.com/3DSGuy/Project_CTR)** | O makerom, que monta o pacote |
-| **[skyfloogle](https://github.com/skyfloogle/pycgfx)** | O pycgfx, que converteu o banner em 3D |
-
-Nenhum deles participa do Trinity nem responde por ele. Se algo der errado aqui, avise neste repositório, não no deles.
-Versões e licenças estão em [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Eles não participam do Trinity nem respondem por ele. Se algo der errado aqui, avise neste repositório, não no deles.
+As demais ferramentas e bibliotecas, com suas licenças, estão em [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Licença
 
