@@ -41,6 +41,15 @@ public:
     void text(const std::string& value, int x, int middle, Font font, u32 color, Align align = Align::Left,
               int maxWidth = 400);
     int textWidth(const std::string& value, Font font) const;
+    // A text ready to be drawn: already cut and measured, so that whoever needs the width does not measure it again.
+    struct Line {
+        std::string text;
+        C2D_Font font;  // null: the console's own
+        float scale;
+        int width;
+    };
+    Line line(const std::string& value, Font font, int maxWidth) const;
+    void text(const Line& line, int x, int middle, Font font, u32 color, Align align = Align::Left);
     std::vector<std::string> wrap(const std::string& value, Font font, int maxWidth, std::size_t maxLines) const;
 
     void icon(Icon icon, int x, int y, u32 color);
@@ -60,7 +69,7 @@ public:
 
 private:
     C2D_Font fontFor(const std::string& value, Font font, float& scale) const;
-    std::string fit(const std::string& value, Font font, int maxWidth) const;
+    Line measure(std::string value, Font font) const;
     void sprite(std::size_t index, int x, int y, u32 color, bool flipX = false, bool flipY = false);
 
     C3D_RenderTarget* top_ = nullptr;

@@ -128,9 +128,8 @@ void drawTop(Canvas& canvas, const Browser& browser, const Status& status) {
     drawCarousel(canvas, browser, status.carousel);
 
     constexpr int kMost = 300, kStar = 24;
-    const auto lines = canvas.wrap(browser.title(browser.selectedIndex()), Font::Body, game->favorite ? kMost - kStar : kMost, 1);
-    const std::string name = lines.empty() ? "" : lines.front();
-    const int width = canvas.textWidth(name, Font::Body) + (game->favorite ? kStar : 0);
+    const Canvas::Line name = canvas.line(browser.title(browser.selectedIndex()), Font::Body, game->favorite ? kMost - kStar : kMost);
+    const int width = name.width + (game->favorite ? kStar : 0);
     canvas.text(name, 200 - width / 2, 188, Font::Body, theme::kText);
     if (game->favorite) canvas.icon(Icon::Star, 200 + width / 2 - 15, 180, theme::kAccent);
     const std::string problem = problemOf(*game);

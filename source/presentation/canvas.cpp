@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <utility>
 
 #include "covers.h"
 #include "presentation/theme.hpp"
@@ -142,7 +143,7 @@ C2D_Font Canvas::fontFor(const std::string& value, Font font, float& scale) cons
     return nullptr;  // system font
 }
 
-int Canvas::textWidth(const std::string& value, Font font) const {
+Canvas::Line Canvas::measure(std::string value, Font font) const {
     float scale = 1.0f;
     const C2D_Font used = fontFor(value, font, scale);
     float width = 0.0f;
@@ -154,16 +155,17 @@ int Canvas::textWidth(const std::string& value, Font font) const {
         width += C2D_FontGetCharWidthInfo(used, C2D_FontGlyphIndexFromCodePoint(used, code))->charWidth * scale;
         next += units;
     }
-    return static_cast<int>(width + 0.5f);
+    return {std::move(value), used, scale, static_cast<int>(width + 0.5f)};
 }
 
-std::string Canvas::fit(const std::string& value, Font font, int maxWidth) const {
-    if (textWidth(value, font) <= maxWidth) return value;
+int Canvas::textWidth(const std::string& value, Font font) const { return measure(value, font).width; }
+
+Canvas::Line Canvas::line(const std::string& value, Font font, int maxWidth) const {
+    Line whole = measure(value, font);
+    if (whole.width <= maxWidth) return whole;
     // One pass: remember the last character after which the ellipsis still fits.
-    float scale = 1.0f;
-    const C2D_Font used = fontFor(value, font, scale);
     const auto widthOf = [&](u32 code) {
-        return C2D_FontGetCharWidthInfo(used, C2D_FontGlyphIndexFromCodePoint(used, code))->charWidth * scale;
+        return C2D_FontGetCharWidthInfo(whole.font, C2D_FontGlyphIndexFromCodePoint(whole.font, code))->charWidth * whole.scale;
     };
     float width = widthOf(0x2026);
     std::size_t end = 0;
@@ -177,7 +179,7 @@ std::string Canvas::fit(const std::string& value, Font font, int maxWidth) const
     }
     std::string cut = value.substr(0, end);
     while (!cut.empty() && cut.back() == ' ') cut.pop_back();
-    return cut + kEllipsis;
+    return measure(cut + kEllipsis, font);  // without the letters that were cut, it may be another font
 }
 
 std::vector<std::string> Canvas::wrap(const std::string& value, Font font, int maxWidth, std::size_t maxLines) const {
@@ -185,7 +187,7 @@ std::vector<std::string> Canvas::wrap(const std::string& value, Font font, int m
     std::size_t start = 0;
     while (start < value.size()) {
         if (lines.size() + 1 == maxLines) {
-            lines.push_back(fit(value.substr(start), font, maxWidth));
+            lines.push_back(line(value.substr(start), font, maxWidth).text);
             break;
         }
         std::size_t end = value.find(' ', start);
@@ -196,28 +198,26 @@ std::vector<std::string> Canvas::wrap(const std::string& value, Font font, int m
             if (textWidth(value.substr(start, next - start), font) > maxWidth) break;
             end = next;
         }
-        lines.push_back(fit(value.substr(start, end - start), font, maxWidth));
+        lines.push_back(line(value.substr(start, end - start), font, maxWidth).text);
         start = end + 1;
     }
     return lines;
 }
 
 void Canvas::text(const std::string& value, int x, int middle, Font font, u32 color, Align align, int maxWidth) {
-    const std::string shown = fit(value, font, maxWidth);
-    if (align != Align::Left) {
-        const int width = textWidth(shown, font);
-        x -= align == Align::Center ? width / 2 : width;
-    }
-    float scale = 1.0f;
-    const C2D_Font used = fontFor(shown, font, scale);
+    text(line(value, font, maxWidth), x, middle, font, color, align);
+}
+
+void Canvas::text(const Line& line, int x, int middle, Font font, u32 color, Align align) {
+    if (align != Align::Left) x -= align == Align::Center ? line.width / 2 : line.width;
     // Centre the capitals, not the line box, or labels look low inside their pills.
-    const int ascent = static_cast<int>(C2D_FontGetInfo(used)->ascent * scale + 0.5f);
+    const int ascent = static_cast<int>(C2D_FontGetInfo(line.font)->ascent * line.scale + 0.5f);
     const int capital = (kPixels[index(font)] * 7 + 5) / 10;
     C2D_Text parsed;
-    C2D_TextFontParse(&parsed, used, text_, shown.c_str());
+    C2D_TextFontParse(&parsed, line.font, text_, line.text.c_str());
     C2D_TextOptimize(&parsed);
     // citro2d stretches every font to 30 px cells; undo that so the size on screen is the one we baked.
-    const float drawn = scale * C2D_FontGetInfo(used)->tglp->cellHeight / 30.0f;
+    const float drawn = line.scale * C2D_FontGetInfo(line.font)->tglp->cellHeight / 30.0f;
     C2D_DrawText(&parsed, C2D_WithColor, x, middle - ascent + (capital + 1) / 2, 0.0f, drawn, drawn, color);
 }
 
