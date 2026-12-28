@@ -40,7 +40,7 @@ void testGbaEngineFiles() {
     assert(files.prepare(data, firm.size()) && ahead().empty() && readFile(paths.firm) == firm && files.clean() && !exists(paths.firm) && nothingLeft());
     assert(ahead().empty() && readFile(paths.firm) == firm && files.clean() && nothingLeft());  // no copy: written now
     writeFile(paths.temp, "estragado");
-    assert(!ahead().empty() && !exists(paths.firm) && nothingLeft());
+    assert(ahead().empty() && readFile(paths.firm) == firm && files.clean() && nothingLeft());  // damaged: written again
     assert(files.prepare(data, firm.size()) && files.clean() && nothingLeft());
 
     // Someone else's file: refused, and kept.

@@ -127,12 +127,15 @@ std::string GbaEngineFiles::install(const std::string& romPath, const std::strin
         romPath.find_first_of("\r\n\t") != std::string::npos) {
         return say("This file name is not accepted", "Esse nome de arquivo não é aceito");
     }
-    prepared = prepared && look(paths_.temp) == Presence::Present;
+    Fingerprint print;
+    print.add(firm, size);
+    if (prepared) {  // some time went by: a damaged copy must never get the final name
+        const auto kept = fingerprint(paths_.temp);
+        prepared = kept && kept->text() == print.text();
+    }
     if (!(prepared ? cleanLaunch() : clean())) return say("Could not prepare the SD card", "Não consegui preparar o cartão");
     if (look(paths_.firm) != Presence::Absent) return clean(), say("There is another agb.firm in the luma folder", "Já existe outro agb.firm na pasta luma");
 
-    Fingerprint print;
-    print.add(firm, size);
     // The note goes before the file it describes, and the file arrives whole through a rename: whenever the console
     // loses power, the next start knows what is ours.
     if ((prepared || prepare(firm, size)) && store(paths_.launch, romPath + "\n" + clock + "\n" + say("en", "pt") + "\n") && store(paths_.note, print.text()) &&
