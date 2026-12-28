@@ -79,7 +79,7 @@ $(OUT).elf: $(OBJECTS)
 	    -lcurl -lmbedtls -lmbedx509 -lmbedcrypto -lpng -lz -lctru -lm -o $@
 
 $(OUT).smdh: assets/branding/icon.png Makefile
-	$(TOOL)/smdhtool --create "$(TITLE)" "Biblioteca GBA" "Glauco Nascimento" $< $@
+	$(TOOL)/smdhtool --create "$(TITLE)" "Biblioteca GBA" "glaucohd" $< $@
 
 $(OUT).3dsx: $(OUT).elf $(OUT).smdh
 	$(TOOL)/3dsxtool $< $@ --smdh=$(OUT).smdh

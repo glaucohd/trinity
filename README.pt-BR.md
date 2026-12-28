@@ -7,7 +7,7 @@
 <p align="center"><b>Seus jogos de Game Boy Advance no Nintendo 3DS, rodando de verdade. Não é emulador.</b></p>
 
 <p align="center"><img src="docs/images/brasil.png" width="100" alt="Bandeira do Brasil em pixel art"><br>
-<b>Projeto brasileiro</b>, feito por <a href="https://github.com/glaucohd">Glauco Nascimento</a></p>
+<b>Projeto brasileiro</b>, feito por <a href="https://github.com/glaucohd">glaucohd</a>, dev mobile há mais de 8 anos</p>
 
 <p align="center"><b>Não precisa converter nada.</b> Copie o arquivo <code>.gba</code> para o cartão, escolha na tela e jogue.</p>
 

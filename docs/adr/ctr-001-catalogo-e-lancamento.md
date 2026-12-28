@@ -26,7 +26,7 @@
 
 ## Decisão
 `CtrCatalogAdapter` só leitura com AM e FS, e classificação pura em `domain`, testada com fixtures. Só `00040000` e
-`00040002` aparecem na biblioteca. Jogar usa o E1 a pedido do Glauco (26/12/2026): confirma o título com
+`00040002` aparecem na biblioteca. Jogar usa o E1 a pedido do autor (26/12/2026): confirma o título com
 `AM_GetTitleInfo`, chama `aptSetChainloader` e sai. Jogos de DS usam o mesmo salto para o TWiLight Menu++. Falta de update ou DLC nunca bloqueia.
 
 DLC presente significa conteúdo instalado, não direito de uso. Homebrew instalado também usa `00040000` e pode aparecer

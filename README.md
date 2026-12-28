@@ -7,7 +7,7 @@
 <p align="center"><b>Your Game Boy Advance games running natively on the Nintendo 3DS. Not an emulator.</b></p>
 
 <p align="center"><img src="docs/images/brasil.png" width="100" alt="Pixel art flag of Brazil"><br>
-<b>Made in Brazil</b> by <a href="https://github.com/glaucohd">Glauco Nascimento</a></p>
+<b>Made in Brazil</b> by <a href="https://github.com/glaucohd">glaucohd</a>, a mobile developer for more than 8 years</p>
 
 <p align="center"><b>No conversion needed.</b> Copy the <code>.gba</code> file to the SD card, pick it on screen and play.</p>
 

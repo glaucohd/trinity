@@ -1,6 +1,6 @@
 # ADR-002: saída segura do GBA
 
-**Estado:** implementado em `gba/`, a pedido do Glauco. Abrir, sair e salvar funcionaram em um Old 3DS em 27/12/2026.
+**Estado:** implementado em `gba/`, a pedido do autor. Abrir, sair e salvar funcionaram em um Old 3DS em 27/12/2026.
 
 | Opção | Escolhe ROM | HOME sai | Save conferido | Volta sozinho |
 |---|---|---|---|---|
