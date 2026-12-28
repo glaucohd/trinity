@@ -5,6 +5,7 @@
 #include <utility>
 
 #include "covers.h"
+#include "infrastructure/storage/cover_file.hpp"
 #include "presentation/theme.hpp"
 #include "ui.h"
 
@@ -22,6 +23,7 @@ constexpr std::size_t kGlyphsPerFrame = 2048;
 constexpr int kPixels[] = {23, 16, 12};
 constexpr float kSystemFontPixels = 25.0f;
 constexpr float kAssetScale = 0.5f;
+constexpr float kSharper = -0.4f;  // chosen by eye
 constexpr const char* kEllipsis = "…";
 
 std::size_t index(Font font) { return static_cast<std::size_t>(font); }
@@ -66,10 +68,20 @@ Canvas::Canvas() {
     ui_ = loadSheet(ui_t3x, ui_t3x_size);
     covers_ = loadSheet(covers_t3x, covers_t3x_size);
     // The box fills its texture: past the edge comes the edge again, not citro2d's transparent border.
-    if (covers_) C3D_TexSetWrap(C2D_SpriteSheetGetImage(covers_, covers_idx).tex, GPU_CLAMP_TO_EDGE, GPU_CLAMP_TO_EDGE);
+    if (covers_) {
+        C3D_Tex* box = C2D_SpriteSheetGetImage(covers_, covers_idx).tex;
+        C3D_TexSetWrap(box, GPU_CLAMP_TO_EDGE, GPU_CLAMP_TO_EDGE);
+        smooth(box);
+    }
     fonts_[index(Font::Title)] = C2D_FontLoadFromMem(title_bcfnt, title_bcfnt_size);
     fonts_[index(Font::Body)] = C2D_FontLoadFromMem(body_bcfnt, body_bcfnt_size);
     fonts_[index(Font::Small)] = C2D_FontLoadFromMem(small_bcfnt, small_bcfnt_size);
+}
+
+// Between the whole picture and its half, as close to the size on the screen as it gets. The bias keeps the large one crisp.
+void Canvas::smooth(C3D_Tex* texture) {
+    C3D_TexSetFilterMipmap(texture, GPU_LINEAR);
+    C3D_TexSetLodBias(texture, kSharper);
 }
 
 Canvas::~Canvas() {
@@ -281,13 +293,15 @@ bool Canvas::roomForCover(const std::vector<std::string>& inUse) const {
 }
 
 void Canvas::loadCover(const std::string& code, const std::vector<u8>& pixels, const std::vector<std::string>& inUse) {
-    if (pixels.size() != 256 * 256 * sizeof(u16) || hasCover(code)) return;
+    if (pixels.size() != kCoverWithHalf || hasCover(code)) return;
     for (Picture& picture : pictures_) {
         if (!replaceable(picture, inUse)) continue;
         picture.code.clear();
         if (!picture.texture.data) {
-            if (!C3D_TexInit(&picture.texture, 256, 256, GPU_RGB565)) return;  // out of memory: the drawn box stays
+            const C3D_TexInitParams whole = {256, 256, 1, GPU_RGB565, GPU_TEX_2D, false};  // and its half
+            if (!C3D_TexInitWithParams(&picture.texture, nullptr, whole)) return;  // out of memory: the drawn box stays
             C3D_TexSetFilter(&picture.texture, GPU_LINEAR, GPU_LINEAR);
+            smooth(&picture.texture);
         }
         std::copy(pixels.begin(), pixels.end(), static_cast<u8*>(picture.texture.data));
         C3D_TexFlush(&picture.texture);

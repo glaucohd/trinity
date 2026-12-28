@@ -1,2 +1,2 @@
--f rgba8 -z auto
+-f rgba8 -m box -z auto
 box.png

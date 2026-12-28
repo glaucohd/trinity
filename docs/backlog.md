@@ -18,13 +18,14 @@ Em 28/12/2026 o Glauco testou a 0.7.8 no Old 3DS dele e aprovou, sem detalhar ca
 - Juntar os textos completos das licenças que vão com o `.cia`.
 - Gerar o instalador sempre com `TRINITY_BANNER=3d make cia`: sem isso, o banner animado do menu HOME vira o parado.
 
-## Otimizações (branch `perf/low-risk`, ainda sem versão)
+## Otimizações (0.8.0)
 
 Cinco otimizações e a tela de ajustes com um tamanho de letra só. Codex e agy liberaram para teste; no emulador, as outras
-oito telas ficaram idênticas à 0.7.9. Nada medido no console. Esperando o Glauco testar a 0.7.9 no 3DS dele.
+oito telas ficaram idênticas à 0.7.9. Nada medido no console. A 0.8.0
+junta isso à 0.7.11 e a uma cópia pela metade de cada capa, só na memória, para as letras não serrilharem. Esperando o
+Glauco testar no 3DS dele.
 
 Para depois, com o ok dele:
-- Versão menor e suavizada de cada capa na memória (mipmap): hoje, ao encolher de 256 para 134 e 100, as letras serrilham.
 - Não redesenhar as telas quando nada muda (bateria). Risco médio: uma mudança esquecida deixa a tela desatualizada.
 - Ler a lista mais rápido quando o jogador aperta A antes de ela terminar. Risco médio.
 - Não mexer: conferência do save, das preferências, de apagar jogo e do motor gravado.

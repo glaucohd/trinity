@@ -20,6 +20,28 @@ std::vector<std::uint8_t> readCover(const std::string& path) {
     return bytes;
 }
 
+void addHalf(std::vector<std::uint8_t>& pixels) {
+    constexpr std::size_t kSide = 256, kTiles = kSide / 8, kWhole = kSide * kSide * 2;
+    if (pixels.size() != kWhole) return;
+    pixels.resize(kCoverWithHalf);
+    // In Z order each four pixels in a row are a square of 2 x 2, and each tile becomes a quarter of a new one.
+    for (std::size_t tile = 0; tile < kTiles * kTiles; ++tile) {
+        const std::size_t x = tile % kTiles, y = tile / kTiles;
+        const std::size_t to = (y / 2 * (kTiles / 2) + x / 2) * 64 + (y % 2 * 2 + x % 2) * 16;
+        for (std::size_t square = 0; square < 16; ++square) {
+            unsigned r = 2, g = 2, b = 2;  // rounds to the nearest
+            for (std::size_t i = 0; i < 4; ++i) {
+                const std::size_t at = (tile * 64 + square * 4 + i) * 2;
+                const unsigned color = pixels[at] | pixels[at + 1] << 8;
+                r += color >> 11, g += color >> 5 & 63, b += color & 31;
+            }
+            const unsigned color = r / 4 << 11 | g / 4 << 5 | b / 4;
+            pixels[kWhole + (to + square) * 2] = color & 255;
+            pixels[kWhole + (to + square) * 2 + 1] = color >> 8;
+        }
+    }
+}
+
 bool boxShaped(int width, int height) {
     return width >= 32 && height >= 32 && width <= height * 2 && height <= width * 2;
 }

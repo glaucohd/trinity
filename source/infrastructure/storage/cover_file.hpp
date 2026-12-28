@@ -11,6 +11,11 @@ namespace trinity {
 // Empty if the file is missing or is not exactly that.
 std::vector<std::uint8_t> readCover(const std::string& path);
 
+// Adds the same picture at half the size, 128 x 128, right after the pixels of readCover: the GPU skips pixels when it
+// draws the whole one much smaller, and small letters break. Leaves anything else as it is.
+void addHalf(std::vector<std::uint8_t>& pixels);
+constexpr std::size_t kCoverWithHalf = 256 * 256 * 2 * 5 / 4;
+
 // Almost square, as the front of a GBA box is, and not tiny.
 bool boxShaped(int width, int height);
 

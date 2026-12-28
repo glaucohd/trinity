@@ -83,6 +83,7 @@ private:
         C3D_Tex texture;
         u32 drawnAt;  // number of the last frame it was in
     };
+    static void smooth(C3D_Tex* texture);
     bool replaceable(const Picture& picture, const std::vector<std::string>& inUse) const;
 
     std::array<Picture, 9> pictures_ = {};

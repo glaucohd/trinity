@@ -31,6 +31,7 @@ void CoverReader::request(const std::string& code) {
         LightEvent_Signal(&wake_);
     } else {  // no memory for a thread: slower, but the covers still show
         pixels_ = readCover(folder_ + "/" + code_ + ".cover");
+        addHalf(pixels_);
         state_ = State::Ready;
     }
 }
@@ -46,6 +47,7 @@ void CoverReader::run() {
         LightEvent_Wait(&wake_);
         if (stopping_) return;
         pixels_ = readCover(folder_ + "/" + code_ + ".cover");
+        addHalf(pixels_);
         state_ = State::Ready;
     }
 }
