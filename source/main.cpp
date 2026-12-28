@@ -56,6 +56,7 @@ constexpr Binding kRepeated[] = {
 
 constexpr std::size_t kLongRead = 12;        // new games from which the player is told to wait
 constexpr std::size_t kEntriesPerFrame = 4;  // keeps the interface responsive on a slow card
+constexpr std::size_t kMostTwins = 12;       // copies of a game whose differences always fit in the question about deleting one
 constexpr const char* kCoverFolder = "sdmc:/trinity/boxes";
 constexpr const char* kSaveFolder = "sdmc:/3ds/open_agb_firm/saves";
 constexpr const char* kConfigFolder = "sdmc:/trinity/config";
@@ -272,6 +273,7 @@ int main() {
     std::string described;  // id of the game that status.info is about
     bool saveAsked = false;   // to be written as soon as the writer is free
     bool saveHidden = false;  // the player already read that the card does not take the preferences
+    bool saveTold = false;    // the failure was on the screen, and not under another notice
     std::set<std::string> twins;  // the other copies the question was about
     bool asked = false;    // the question about deleting it is on the screen
     hidSetRepeatParameters(18, 6);
@@ -295,11 +297,11 @@ int main() {
         else if (status.letterFrames > 0) --status.letterFrames;
         if (pressed) status.notice.clear();
         // The player was told that the card does not take the changes: from then on nothing stops them.
-        const bool told = status.saveFailed || saveHidden;
+        const bool told = saveTold || saveHidden;
         if (hidKeysDown() & KEY_START) {
             settle();
             if (told || !unsaved() || save()) break;
-            status.saveFailed = true;
+            status.saveFailed = saveTold = true;
             status.notice = trinity::say("Changes not saved. START leaves anyway.", "Não salvou as mudanças. START sai mesmo assim.");
         }
         stillFrames = hidKeysHeld() != 0 || !status.carousel.settled() ? 0 : std::min(stillFrames + 1, 1000);
@@ -348,6 +350,7 @@ int main() {
             library.markPlayed(game->id);
             // The game may take over from inside open(): this is the last chance to save, and to say that it failed.
             if (!save() && matters && !told) {
+                saveTold = true;
                 status.notice = trinity::say("Changes not saved. A plays anyway.", "Não salvou as mudanças. A joga mesmo assim.");
             } else {
                 status.notice = launcher.open(*game, draw, [&] { status.leaving = true; });
@@ -403,6 +406,8 @@ int main() {
             } else if (readQuestion(gone)) {  // the scan found or lost a copy just now: the answer was to another question
                 browser.handle(trinity::Action::Erase);
                 status.notice = trinity::say("The list changed. Check and confirm again.", "A lista mudou. Confira e confirme de novo.");
+            } else if (twins.size() > kMostTwins) {
+                status.notice = trinity::say("Too many copies: delete it on a computer.", "Cópias demais: apague pelo computador.");
             } else if (unlink(gone.path.c_str()) != 0 && errno != ENOENT) {
                 trinity::appendLog(kLogFile, "apagar " + gone.path + ": erro " + std::to_string(errno));
                 status.notice = trinity::say("Could not delete the game.", "Não consegui apagar o jogo.");
@@ -491,6 +496,8 @@ int main() {
         }
         asked = asking;
         trinity::drawScreens(canvas, browser, status);
+        if (!status.saveFailed) saveTold = false;
+        else if (status.notice.empty()) saveTold = true;
         watch.end();
     }
     covers.cancel();
