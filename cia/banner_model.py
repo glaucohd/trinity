@@ -24,7 +24,7 @@ scene.render.fps = 30
 art = bpy.data.images.load(str(ROOT / "assets/branding/gba-trinity.png"))
 W, H = art.size
 flat_art = list(art.pixels)  # rows from the bottom
-PIXEL = 27 / W
+PIXEL = 22 / W
 FRONT, BACK = 11, 10  # from the seam to each face
 
 
@@ -221,28 +221,19 @@ handheld.parent, spin.parent = spin, frame
 
 # The mesh is built lying down and `frame` stands it up: turning around is then a turn over the last axis of the
 # console's angles, the only one that can go all the way without the other two jumping.
-LENGTH = 312
+LENGTH = 360
 
 
-def curve(t, t0, t1, a0, a1, v0, v1):
-    s, d = (t - t0) / (t1 - t0), t1 - t0
-    return ((2 * s ** 3 - 3 * s ** 2 + 1) * a0 + (s ** 3 - 2 * s ** 2 + s) * d * v0 +
-            (3 * s ** 2 - 2 * s ** 3) * a1 + (s ** 3 - s ** 2) * d * v1)
+def turn_at(part):
+    """Degrees at a part of the loop, from 0 to 1: one turn that never stops, slow in front and quicker behind."""
+    return 360 * part - 0.8 * 360 / math.tau * math.sin(math.tau * part)
 
 
-def turn_at(t):
-    """Degrees: two swings seen from the front, then one quick turn that starts and ends at the swing's pace."""
-    pace = 24 * math.tau / 4
-    if t <= 8:
-        return 24 * math.sin(math.tau * t / 4)
-    return curve(t, 8, LENGTH / 30, 0, 360, pace, pace)
-
-
-for number in range(0, LENGTH + 1, 3):
+for number in range(LENGTH + 1):  # a key on every frame: between keys the menu goes in a straight line
     phase = math.tau * number / LENGTH
-    frame.rotation_euler = (math.radians(90 + 7 * math.sin(phase * 2)), 0, 0)
-    frame.location = (0, 0, 1 + 0.35 * math.sin(phase * 2))
-    spin.rotation_euler = (0, math.radians(turn_at(number / 30)), 0)
+    frame.rotation_euler = (math.radians(90 + 4 * math.sin(phase * 2)), 0, 0)
+    frame.location = (0, 0, 1 + 0.25 * math.sin(phase * 2))
+    spin.rotation_euler = (0, math.radians(turn_at(number / LENGTH)), 0)
     frame.keyframe_insert("rotation_euler", frame=number)
     frame.keyframe_insert("location", frame=number)
     spin.keyframe_insert("rotation_euler", frame=number)
@@ -273,7 +264,7 @@ if len(args) > 1:
     scene.world.node_tree.nodes["Background"].inputs[0].default_value = (0.5, 0.5, 0.6, 1)
     scene.view_settings.view_transform = "Standard"
     scene.render.resolution_x, scene.render.resolution_y = 800, 480
-    for number in (0, 30, 90, 258, 276, 294):
+    for number in (0, 60, 120, 180, 240, 300):
         scene.frame_set(number)
         scene.render.filepath = args[1].replace(".png", f"-{number}.png")
         bpy.ops.render.render(write_still=True)
