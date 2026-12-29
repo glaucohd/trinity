@@ -104,7 +104,71 @@ for x, y in solid:
         height = -2
     back[x, y] = height + 2 * bevel[x, y] - 4
 
+
+
+def soften(shape):
+    """Where the corners of the outline go, so that its stairs become slopes. Everything inside stays on the grid."""
+    follow = {}
+    for x, y in shape:  # walks with the shape on its right
+        for (a, b), start, end in (((0, -1), (x, y), (x + 1, y)), ((1, 0), (x + 1, y), (x + 1, y + 1)),
+                                   ((0, 1), (x + 1, y + 1), (x, y + 1)), ((-1, 0), (x, y + 1), (x, y))):
+            if (x + a, y + b) not in shape:
+                follow[start] = end
+    moved, left = {}, dict(follow)
+    while left:
+        first = next(iter(left))
+        loop, at = [], first
+        while at in left:
+            loop.append(at)
+            at = left.pop(at)
+        size = len(loop)
+        weights = {step: math.exp(-(step / SOFT) ** 2 / 2) for step in range(-6, 7)}
+        total = sum(weights.values())
+        for i, (x, y) in enumerate(loop):
+            before, after = loop[i - 1], loop[(i + 1) % size]
+            if before[0] == after[0] or before[1] == after[1]:
+                continue
+            moved[x, y] = tuple(sum(loop[(i + step) % size][axis] * weight for step, weight in weights.items()) / total for axis in (0, 1))
+    return moved
+
+
+SOFT = 1.8
+moved = soften(solid)
+for x, y in moved:  # the narrow light plastic loses its shape when softened
+    if plastic & {(x - 1, y - 1), (x, y - 1), (x - 1, y), (x, y)}:
+        moved[x, y] = (x, y)
 corners, faces, places = [], [], []
+
+
+def splits(xa, ya, xb, yb):
+    """Whether a moved corner lies between the ends of a straight line: the line has to stop there."""
+    if xa == xb:
+        return any((xa, y) in moved for y in range(min(ya, yb) + 1, max(ya, yb)))
+    return any((x, ya) in moved for x in range(min(xa, xb) + 1, max(xa, xb)))
+
+
+def bend(x, y):
+    """A corner of the grid after softening. Those along a straight piece of the outline stay on the line between its ends."""
+    if (x, y) in moved:
+        return moved[x, y]
+    for a, b in ((1, 0), (0, 1)):
+        ends = []
+        for way in (-1, 1):
+            i, j = x, y
+            while (i, j) not in moved:
+                k, l = (i + a * way, j + b * way)
+                # the piece between both points belongs to the outline when only one of its sides is solid
+                sides = ((min(i, k), j - 1), (min(i, k), j)) if a else ((i - 1, min(j, l)), (i, min(j, l)))
+                if (sides[0] in solid) == (sides[1] in solid):
+                    break
+                i, j = k, l
+            else:
+                ends.append((i, j))
+        if len(ends) == 2:
+            (i, j), (k, l) = ends
+            part = (x - i + y - j) / (k - i + l - j)
+            return tuple(u + (v - u) * part for u, v in zip(moved[i, j], moved[k, l]))
+    return x, y
 
 
 def quad(points, spots, outside):
@@ -115,8 +179,14 @@ def quad(points, spots, outside):
     if sum(n * o for n, o in zip(normal, outside)) < 0:
         points, spots = points[::-1], spots[::-1]
     faces.append(tuple(range(len(corners), len(corners) + 4)))
-    corners.extend(((x - W / 2) * PIXEL, (H / 2 - y) * PIXEL, -z * PIXEL) for x, y, z in points)
+    for x, y, z in points:
+        x, y = bend(x, y)
+        corners.append(((x - W / 2) * PIXEL, (H / 2 - y) * PIXEL, -z * PIXEL))
     places.extend((u / 256, 1 - v / 256) for u, v in spots)
+
+
+def whole(x0, y0, x1, y1):
+    return not (splits(x0, y0, x1, y0) or splits(x0, y1, x1, y1) or splits(x0, y0, x0, y1) or splits(x1, y0, x1, y1))
 
 
 def rectangles(height):
@@ -125,9 +195,9 @@ def rectangles(height):
         if (x, y) not in rest:
             continue
         level, right, bottom = height[x, y], x, y
-        while (right + 1, y) in rest and height[right + 1, y] == level:
+        while (right + 1, y) in rest and height[right + 1, y] == level and whole(x, y, right + 2, y + 1):
             right += 1
-        while all((i, bottom + 1) in rest and height[i, bottom + 1] == level for i in range(x, right + 1)):
+        while all((i, bottom + 1) in rest and height[i, bottom + 1] == level for i in range(x, right + 1)) and whole(x, y, right + 1, bottom + 2):
             bottom += 1
         rest -= {(i, j) for i in range(x, right + 1) for j in range(y, bottom + 1)}
         yield x, y, right + 1, bottom + 1, level
@@ -147,6 +217,8 @@ def face(height, place, row, behind):
     for x0, y0, x1, y1, level in rectangles(height):
         quad([place(x0, y0, level), place(x1, y0, level), place(x1, y1, level), place(x0, y1, level)],
              [(x0, row + y0), (x1, row + y0), (x1, row + y1), (x0, row + y1)], (0, 0, 1 if behind else -1))
+    ends = {(W - x if behind else x, y) for x, y in moved}
+    flipped = {(y, x) for x, y in ends}
     for a, b in AROUND:  # steps between neighbors, joined while they are alike
         lines = {}
         for (x, y), high in height.items():
@@ -158,10 +230,10 @@ def face(height, place, row, behind):
             run.sort()
             while run:
                 size = 1
-                while size < len(run) and run[size] == run[0] + size:
+                side = fixed + (1 if a + b > 0 else 0)
+                while size < len(run) and run[size] == run[0] + size and (side, run[size]) not in (ends if a else flipped):
                     size += 1
                 start, end, run = run[0], run[0] + size, run[size:]
-                side = fixed + (1 if a + b > 0 else 0)
                 spots = [(side, start), (side, end)] if a else [(start, side), (end, side)]
                 (xa, ya), (xb, yb) = spots
                 quad([place(xa, ya, low), place(xb, yb, low), place(xb, yb, high), place(xa, ya, high)], [spot] * 4, (-a if behind else a, b, 0))
