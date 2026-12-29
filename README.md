@@ -15,7 +15,7 @@
 |---|---|---|
 | <img src="docs/images/carrossel.gif" width="270" alt="Browsing covers and the Recent, Games and Favorites tabs"> | <img src="docs/images/lista.gif" width="270" alt="Jumping by letter and opening the delete confirmation"> | <img src="docs/images/painel.png" width="270" alt="Panel with brightness, screen size, screen off and exit"> |
 
-> **Test version (0.7.8).** Works on an Old 3DS with Luma3DS 13.5. **Never tested on a New 3DS or a 2DS.** The engine runs
+> **Test version (0.8.3).** Works on an Old 3DS with Luma3DS 13.5. **Never tested on a New 3DS or a 2DS.** The engine runs
 > with full access to the console: keep a NAND backup outside the SD card before using it.
 >
 > The app is in English and Brazilian Portuguese. To change it, tap the gear (or press SELECT) and choose it.
