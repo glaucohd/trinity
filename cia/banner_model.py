@@ -140,13 +140,6 @@ for x, y in moved:  # the narrow light plastic loses its shape when softened
 corners, faces, places = [], [], []
 
 
-def splits(xa, ya, xb, yb):
-    """Whether a moved corner lies between the ends of a straight line: the line has to stop there."""
-    if xa == xb:
-        return any((xa, y) in moved for y in range(min(ya, yb) + 1, max(ya, yb)))
-    return any((x, ya) in moved for x in range(min(xa, xb) + 1, max(xa, xb)))
-
-
 def bend(x, y):
     """A corner of the grid after softening. Those along a straight piece of the outline stay on the line between its ends."""
     if (x, y) in moved:
@@ -185,8 +178,20 @@ def quad(points, spots, outside):
     places.extend((u / 256, 1 - v / 256) for u, v in spots)
 
 
+def straight(xa, ya, xb, yb):
+    """Whether a line of the grid is still one line after softening. If not, faces that share a part of it would leave a gap."""
+    size = abs(xb - xa) + abs(yb - ya)
+    (ua, va), (ub, vb) = bend(xa, ya), bend(xb, yb)
+    for step in range(1, size):
+        part = step / size
+        u, v = bend(xa + (xb - xa) * step // size, ya + (yb - ya) * step // size)
+        if abs(u - ua - (ub - ua) * part) + abs(v - va - (vb - va) * part) > 1e-6:
+            return False
+    return True
+
+
 def whole(x0, y0, x1, y1):
-    return not (splits(x0, y0, x1, y0) or splits(x0, y1, x1, y1) or splits(x0, y0, x0, y1) or splits(x1, y0, x1, y1))
+    return straight(x0, y0, x1, y0) and straight(x0, y1, x1, y1) and straight(x0, y0, x0, y1) and straight(x1, y0, x1, y1)
 
 
 def rectangles(height):
@@ -217,8 +222,6 @@ def face(height, place, row, behind):
     for x0, y0, x1, y1, level in rectangles(height):
         quad([place(x0, y0, level), place(x1, y0, level), place(x1, y1, level), place(x0, y1, level)],
              [(x0, row + y0), (x1, row + y0), (x1, row + y1), (x0, row + y1)], (0, 0, 1 if behind else -1))
-    ends = {(W - x if behind else x, y) for x, y in moved}
-    flipped = {(y, x) for x, y in ends}
     for a, b in AROUND:  # steps between neighbors, joined while they are alike
         lines = {}
         for (x, y), high in height.items():
@@ -231,7 +234,7 @@ def face(height, place, row, behind):
             while run:
                 size = 1
                 side = fixed + (1 if a + b > 0 else 0)
-                while size < len(run) and run[size] == run[0] + size and (side, run[size]) not in (ends if a else flipped):
+                while size < len(run) and run[size] == run[0] + size and (straight(side, run[0], side, run[size] + 1) if a else straight(run[0], side, run[size] + 1, side)):
                     size += 1
                 start, end, run = run[0], run[0] + size, run[size:]
                 spots = [(side, start), (side, end)] if a else [(start, side), (end, side)]
